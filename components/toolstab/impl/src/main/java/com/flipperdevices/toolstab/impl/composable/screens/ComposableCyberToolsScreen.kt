@@ -111,6 +111,7 @@ private fun CyberSectionCard(
     }
 }
 
+@Composable
 private fun cyberTextFieldColors() = TextFieldDefaults.outlinedTextFieldColors(
     textColor = NeonGreen,
     focusedBorderColor = NeonGreen,
