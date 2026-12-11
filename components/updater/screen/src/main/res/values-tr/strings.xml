@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_button_cancel">İptal</string>
+    <string name="update_stage_starting_desc">Başlatılıyor</string>
+    <string name="update_stage_subghz_desc">Güncellemeye hazırlanılıyor</string>
+    <string name="update_stage_sync_canceling_desc">Eşitleme iptal ediliyor</string>
+    <string name="update_stage_downloading_desc">Güncelleme sunucusundan indiriliyor</string>
+    <string name="update_stage_uploading_desc">Bellenim Flipper\'a yükleniyor</string>
+    <string name="update_stage_rebooting_desc">Flipper yeniden başlatılıyor</string>
+    <string name="update_stage_update_canceling_desc">Güncelleme iptal ediliyor</string>
+    <string name="update_dialog_title">Bellenim güncellensin mi?</string>
+    <string name="update_dialog_sync_title">Eşitleme duraklatılsın mı?</string>
+    <string name="update_dialog_desc">Yeni bellenim %1$s yüklenecek</string>
+    <string name="update_dialog_sync_desc">Eşitleme sırasında bellenim güncellenemez. Eşitlemenin bitmesini bekleyin veya duraklatın</string>
+    <string name="update_dialog_sync_yes">Duraklat</string>
+    <string name="update_dialog_sync_no">Devam et</string>
+    <string name="update_dialog_yes">Güncelle</string>
+    <string name="update_dialog_no">İptal</string>
+    <string name="update_cancel_dialog_title">Güncelleme durdurulsun mu?</string>
+    <string name="update_cancel_dialog_desc">Flipper önceki bellenim sürümünde kalacak</string>
+    <string name="update_cancel_dialog_yes">Durdur</string>
+    <string name="update_cancel_dialog_no">Devam et</string>
+    <string name="update_screen_title">Flipper\'ınız güncelleniyor</string>
+    <string name="update_screen_title_failed">Güncellenemedi</string>
+    <string name="update_screen_cancel">İptal</string>
+    <string name="update_screen_failed_flipper_title">Flipper\'a bağlanılamıyor</string>
+    <string name="update_screen_failed_flipper_desc">1. Flipper ile Bluetooth bağlantısını kontrol edin\n\n2. Flipper\'ın açık olduğundan emin olun\n\n3. Flipper yanıt vermiyorsa yeniden başlatıp uygulamaya Bluetooth ile bağlayın\n\n4. Bellenim güncellemesini yeniden başlatın</string>
+    <string name="update_screen_failed_flipper_link">[Daha fazla bilgi](https://docs.flipperzero.one/basics/reboot)</string>
+    <string name="update_screen_failed_network_title">Bellenim indirilemedi</string>
+    <string name="update_screen_failed_network_desc">Güncelleme sunucusuna bağlanılamıyor</string>
+    <string name="update_screen_failed_network_btn">Tekrar dene</string>
+    <string name="update_screen_failed_outdated_app_title">Eski mobil uygulama sürümü</string>
+    <string name="update_screen_failed_outdated_app_desc">Flipper\'a bellenim yüklemek için uygulamayı en son sürüme güncelleyin</string>
+    <string name="update_screen_failed_outdated_app_btn">[Google Play\'e git](https://play.google.com/store/apps/details?id=com.flipperdevices.app)</string>
+    <string name="update_screen_failed_int_desc">Flipper\'ın **dahili bellek alanı dolu veya bozuk**. Yer açın veya dahili belleği onarmak için fabrika ayarlarına döndürmeyi deneyin.</string>
+    <string name="update_screen_failed_int_link">[Fabrika ayarlarına sıfırlama nasıl yapılır](https://flipp.dev/storage-repair)</string>
+    <string name="update_screen_failed_int_update_dec">Özel güncellemede bir sorun var</string>
+    <string name="update_screen_whats_new">Yenilikler</string>
+</resources>

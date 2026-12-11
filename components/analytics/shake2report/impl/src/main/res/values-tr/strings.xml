@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shake2report_title">Hata Bildir</string>
+    <string name="shake2report_name">Başlık</string>
+    <string name="shake2report_name_placeholder">Hatayı tek cümleyle anlatın</string>
+    <string name="shake2report_description">Açıklama</string>
+    <string name="shake2report_description_placeholder">Hatayı adımlarıyla, beklenen sonuçla ve gerçekleşen sonuçla ayrıntılı anlatın.\n\nÖrneğin:\n1. Uygulamayı aç\n2. Flipper\'a bağlan\n3. "Arşiv" sekmesini aç\n4. "Sub-GHz" kategorisine dokun\n\nBeklenen sonuç: Sub-GHz anahtarlarımı görüyorum\nGerçekleşen sonuç: Uygulama çöküyor</string>
+    <string name="shake2report_progress_compressing">Kayıtlar sıkıştırılıyor</string>
+    <string name="shake2report_progress_uploading">Rapor yükleniyor</string>
+    <string name="shake2report_btn">Gönder</string>
+    <string name="shake2report_submit_title">Hata bildirildi</string>
+    <string name="shake2report_submit_desc">Uygulamada sorun yaşadığınız için üzgünüz. Lütfen hatayı forumda belgeleyin. Nasıl yapılacağına dair ayrıntılı yönergeler: [https://docs.flipperzero.one/mobile-app/bug-report](https://docs.flipperzero.one/mobile-app/bug-report) \n\nSonrasında ilgileniriz. Ayrıca hatayı uygulamanın dev/beta sürümünde de kontrol edin. Orada oluşmuyorsa zaten düzeltilmiştir.</string>
+    <string name="shake2report_submit_click">Kopyalamak için dokunun:</string>
+    <string name="shake2report_submit_btn">Kapat</string>
+    <string name="shake2report_copy_sentry_title">Sentry rapor kimliği</string>
+    <string name="shake2report_copy_sentry_copy_toast">Panoya kopyalandı</string>
+    <string name="shake2report_add_log">Kayıtları ekle</string>
+    <string name="shake2report_issue_id">Sorun kimliğiniz:</string>
+    <string name="shake2report_copy">Kopyala</string>
+    <string name="shake2report_check_bug">Hatayı uygulamanın Dev/Beta sürümünde kontrol edin. Orada oluşmuyorsa zaten düzelttik.</string>
+    <string name="shake2report_post_forum_title">Rapor başarılı</string>
+    <string name="shake2report_post_forum">Daha hızlı çözebilmemiz için hatayı forumda da paylaşabilirsiniz. [Nasıl yapılacağı burada.](https://flipp.dev/mobile-app-bug-report)</string>
+    <string name="shake2report_error_post_title">Rapor gönderilemedi</string>
+    <string name="shake2report_error_post_forum">Hata uygulamadan bildirilemedi. Daha sonra tekrar deneyin veya daha hızlı çözebilmemiz için forumda paylaşın. [Nasıl yapılacağı burada.](https://flipp.dev/mobile-app-bug-report)</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsnew_title">Yenilikler</string>
+    <string name="whatsnew_empty">Değişiklik günlüğü boş</string>
+    <string name="whatsnew_btn_install">YÜKLE</string>
+    <string name="whatsnew_btn_update">GÜNCELLE</string>
+</resources>

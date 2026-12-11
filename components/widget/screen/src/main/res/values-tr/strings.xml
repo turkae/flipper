@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_options_title">Anahtar seçin</string>
+    <string name="widget_options_favorite_title">Favoriler</string>
+    <string name="widget_options_all_title">Tümü</string>
+    <string name="widget_options_sync_progress">Flipper ile eşitleniyor…</string>
+    <string name="widget_options_content_empty">Henüz anahtarınız yok</string>
+    <string name="widget_options_sync_percent">Eşitleniyor %1$s</string>
+</resources>

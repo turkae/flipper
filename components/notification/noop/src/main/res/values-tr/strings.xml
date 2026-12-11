@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_disabled_title">Bildirimler açık değil</string>
+    <string name="notification_disabled_desc">Bildirimleri açmak için GMS hizmetlerine ve Google Play sürümüne ihtiyacınız var</string>
+</resources>

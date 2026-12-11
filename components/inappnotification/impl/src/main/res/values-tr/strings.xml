@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ready_update_title">Flipper mobil uygulama güncellemesi</string>
+    <string name="ready_update_desc">Uygulamanın yeni sürümü yüklenmeye hazır</string>
+    <string name="ready_update_button">Güncelle</string>
+    <string name="report_app_title">Başarılı</string>
+    <string name="report_app_desc">Uygulama bildirimi gönderildi</string>
+    <string name="hide_app_title">Uygulama gizlendi</string>
+    <string name="hide_app_desc">Bu uygulamayı bir daha görmeyeceksiniz</string>
+    <string name="hide_app_btn">Geri al</string>
+    <string name="started_update_title">Güncelleme başladı…</string>
+    <string name="started_update_desc">İlerlemeyi telefonunuzun bildirim çubuğundan izleyin</string>
+    <string name="error_update_title">Güncellenemedi</string>
+    <string name="error_update_desc">İnternet bağlantınızı kontrol edin veya daha sonra tekrar deneyin</string>
+    <string name="ready_to_update_title">Uygulamaları güncelle</string>
+    <string name="ready_to_update_desc">Flipper\'ınızda yüklü uygulamaların güncellenmesi gerekiyor</string>
+    <string name="ready_to_update_btn">Güncellemeye git</string>
+</resources>

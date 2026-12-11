@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="control_title">Uzaktan kumanda</string>
+    <string name="control_options_screenshot">Ekran görüntüsü</string>
+    <string name="control_options_lock">Flipper\'ı kilitle</string>
+    <string name="control_options_unlock">Flipper\'ın kilidini aç</string>
+    <string name="control_options_dialog_title">Eski bellenim sürümü</string>
+    <string name="control_options_dialog_desc">Bu özelliği kullanmak için Flipper bellenimini güncelleyin</string>
+    <string name="control_options_dialog_btn">Anladım</string>
+    <string name="control_up">Yukarı</string>
+    <string name="control_down">Aşağı</string>
+    <string name="control_left">Sol</string>
+    <string name="control_right">Sağ</string>
+    <string name="control_ok">Tamam</string>
+    <string name="control_back">Geri</string>
+    <string name="control_unlock">Geri</string>
+    <string name="screenshot_export_title">Flipper ekran görüntüsünü paylaş…</string>
+    <string name="flipper_display">Flipper ekranı</string>
+</resources>

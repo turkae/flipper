@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="infrared_tab_remote">Kumanda</string>
+    <string name="infrared_tab_info">Bilgi</string>
+    <string name="infrared_options_favorite_remove">Favorilerden çıkar</string>
+    <string name="infrared_options_favorite_add">Favorilere ekle</string>
+    <string name="infrared_options_edit">Kumandayı düzenle</string>
+    <string name="infrared_options_rename">Kumandayı yeniden adlandır</string>
+    <string name="infrared_options_share">Kumandayı paylaş</string>
+    <string name="infrared_options_how_to_use">Nasıl kullanılır</string>
+    <string name="infrared_options_delete">Kumandayı sil</string>
+    <string name="infrared_buttons_empty">Bu kumanda için henüz düğme kaydedilmedi.\nEklemek için Flipper Zero\'nuzu kullanın.</string>
+    <string name="infrared_dialog_how_to_use_title">Nasıl kullanılır</string>
+    <string name="infrared_dialog_how_to_use_text">Flipper Zero\'yu cihaza doğrultun. Sinyali uzaktan göndermek için telefondan düğmeye dokunun veya basılı tutun</string>
+    <string name="infrared_dialog_how_to_use_btn">Anladım</string>
+    <string name="infrared_title">Anahtar bilgisi</string>
+    <string name="infrared_loading_emulate">Yükleniyor</string>
+    <string name="infrared_update_flipper">Bu özelliği kullanmak için bellenimi güncelleyin</string>
+    <string name="infrared_connect_flipper">Flipper bağlı değil</string>
+</resources>

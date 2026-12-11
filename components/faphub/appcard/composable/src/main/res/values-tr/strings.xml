@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="faphub_catalog_choice_updated_desc">Yeni güncellemeler</string>
+    <string name="faphub_catalog_choice_updated_asc">Eski güncellemeler</string>
+    <string name="faphub_catalog_choice_published_desc">Yeni çıkanlar</string>
+    <string name="faphub_catalog_choice_published_asc">Eski çıkanlar</string>
+    <string name="faphub_catalog_choice_unknown">Bilinmiyor</string>
+    <string name="faphub_catalog_no_apps_title">Henüz uygulama yok</string>
+    <string name="faphub_catalog_no_apps_desc">Bu kategori boş veya Flipper bellenimin için uygulama yok</string>
+</resources>

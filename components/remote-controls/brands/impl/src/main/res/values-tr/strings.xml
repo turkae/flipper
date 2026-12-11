@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brands_title">Marka seçin</string>
+    <string name="infrareds_title">Dosya seçin</string>
+    <string name="brands_subtitle">Kumanda ekle</string>
+    <string name="rcb_search_hint">Marka adı</string>
+    <string name="rcb_step_2">Adım 2 / 3</string>
+</resources>

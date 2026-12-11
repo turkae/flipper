@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nfceditor_sector_title">Sektör: %1$d</string>
+    <string name="nfceditor_title">Dökümü düzenle</string>
+    <string name="nfceditor_btn_save">Kaydet</string>
+    <string name="nfc_card_sector">Sektör</string>
+    <string name="nfc_card_block">Blok</string>
+    <string name="nfc_card_uid">UID</string>
+    <string name="nfc_card_atqa">ATQA</string>
+    <string name="nfc_card_sak">SAK</string>
+    <string name="nfc_card_acess_bits">Erişim bitleri</string>
+    <string name="nfc_card_manufacture_data">Üretici verisi</string>
+    <string name="nfc_card_key_a">Anahtar A</string>
+    <string name="nfc_card_key_b">Anahtar B</string>
+    <string name="nfc_card_title_4k">MIFARE Classic 4K</string>
+    <string name="nfc_card_title_1k">MIFARE Classic 1K</string>
+    <string name="nfc_dialog_title">Değişiklikler kaydedilsin mi?</string>
+    <string name="nfc_dialog_text">Kaydedilmemiş tüm değişiklikler kaybolacak</string>
+    <string name="nfc_dialog_btn_save">Kaydet</string>
+    <string name="nfc_dialog_btn_not_save">Kaydetme</string>
+    <string name="nfc_dialog_btn_save_as">Dökümü farklı kaydet…</string>
+    <string name="nfc_popup_save_as">Dökümü farklı kaydet…</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="faphub_installed_update_all">TÜMÜNÜ GÜNCELLE</string>
+    <string name="faphub_installed_update_cancel">GÜNCELLEMEYİ İPTAL ET</string>
+    <string name="faphub_installed_offline">Güncellemeleri görmek için internete bağlanın</string>
+    <string name="faphub_installed_offline_btn">YÜKLÜ</string>
+    <string name="faphub_installed_empty_desc">Henüz hiç uygulama yüklemediniz</string>
+    <string name="faphub_installed_error_pull_to_refresh">Yenilemek için aşağı çekin</string>
+    <string name="faphub_installed_error_desc">Ağ sorunları nedeniyle uygulamalara göz atılamıyor</string>
+</resources>

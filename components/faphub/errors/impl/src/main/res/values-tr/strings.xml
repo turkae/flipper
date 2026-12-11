@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_error_btn">Tekrar dene</string>
+    <string name="common_error_no_network_title">İnternet bağlantısı yok</string>
+    <string name="common_error_no_network_desc">Uygulamalara erişmek için mobil veriyi veya Wi-Fi\'ı açın</string>
+    <string name="common_error_general_title">Bir şeyler ters gitti</string>
+    <string name="common_error_general_desc">¯\\_(ツ)_/¯\nDaha sonra tekrar deneyin</string>
+    <string name="common_error_no_server_title">Sunucuya bağlanılamadı</string>
+    <string name="common_error_no_server_desc">Uygulamalara göz atılamıyor</string>
+    <string name="common_error_not_found_title">Uygulama bulunamadı</string>
+    <string name="common_error_not_found_desc">Bu uygulama yok veya Uygulama Kataloğu\'ndan kaldırılmış</string>
+    <string name="common_error_wrong_request_title">Sunucu istek hatası</string>
+    <string name="common_error_wrong_request_desc">Uygulamayı en son sürüme güncelleyin</string>
+    <string name="common_error_not_connected_flipper_apps_title">Flipper bağlı değil</string>
+    <string name="common_error_not_connected_flipper_apps_desc">Yüklü uygulamaları görmek için Flipper\'ınızı bağlayın</string>
+    <string name="common_error_firmware_wrong_title">Bellenimle uyumlu değil</string>
+    <string name="common_error_firmware_wrong_desc_1">Bu kategoriye erişmek için en son bellenim sürümünü şu kanaldan yükleyin:</string>
+    <string name="common_error_firmware_wrong_desc_2_green">Release</string>
+    <string name="common_error_firmware_wrong_desc_3">kanalı (Flipper\'ınızda)</string>
+    <string name="common_error_firmware_wrong_btn">Bellenim güncellemesine git</string>
+    <string name="common_error_no_sd_card_title">SD kart yok</string>
+    <string name="common_error_no_sd_card_desc">MicroSD kart takılı değil veya bir sorun var. Çıkarıp tekrar takmayı deneyin.</string>
+</resources>

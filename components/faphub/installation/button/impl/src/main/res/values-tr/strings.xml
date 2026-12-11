@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="faphub_installation_install">YÜKLE</string>
+    <string name="faphub_installation_installed">YÜKLÜ</string>
+    <string name="faphub_installation_open">AÇ</string>
+    <string name="faphub_installation_opening">AÇILIYOR</string>
+    <string name="faphub_installation_update">GÜNCELLE</string>
+    <string name="faphub_installation_canceling">İptal ediliyor</string>
+    <string name="faphub_installation_cancel_desc">İptal</string>
+    <string name="faphub_installation_dialog_flipper_not_connected_title">Flipper bağlı değil</string>
+    <string name="faphub_installation_dialog_flipper_not_connected_desc">Bu uygulamayı yüklemek için Flipper Zero\'nuzu bağlayın</string>
+    <string name="faphub_installation_dialog_flipper_not_connected_btn">Bağlantıya git</string>
+    <string name="faphub_installation_dialog_no_sd_title">SD kart yok</string>
+    <string name="faphub_installation_dialog_no_sd_desc">MicroSD kart takılı değil veya bir sorun var. Çıkarıp tekrar takmayı deneyin.</string>
+    <string name="faphub_installation_dialog_no_sd_btn">Anladım</string>
+</resources>

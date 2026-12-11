@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_field_hint">Ada ve nota göre ara</string>
+    <string name="search_not_found_title">Sonuç bulunamadı</string>
+    <string name="search_not_found_description">Bu ada veya nota sahip anahtar yok</string>
+</resources>

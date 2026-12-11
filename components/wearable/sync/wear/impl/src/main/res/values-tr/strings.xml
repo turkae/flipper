@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keys_category_favorites">Favoriler</string>
+    <string name="keys_category_others">Diğerleri</string>
+    <string name="keys_not_found">Anahtar bulunamadı. Önce mobil uygulamada eşitlemeyi başlatıp bitmesini bekleyin</string>
+    <string name="phone_missing">Gerekli telefon uygulaması eksik, telefonunuza yüklemek için aşağıdaki düğmeye dokunun</string>
+    <string name="install_app">Yükle</string>
+    <string name="install_app_done">Telefonunuza bakın</string>
+    <string name="install_app_fail">Telefon bulunamadı</string>
+</resources>

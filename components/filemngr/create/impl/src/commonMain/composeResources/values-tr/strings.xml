@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fmc_create_file_title">Ad girin:</string>
+    <string name="fml_create_file_btn">Dosya oluştur</string>
+    <string name="fml_create_folder_btn">Klasör oluştur</string>
+    <string name="fmc_create_file_allowed_chars">İzin verilen karakterler: %1$s</string>
+</resources>

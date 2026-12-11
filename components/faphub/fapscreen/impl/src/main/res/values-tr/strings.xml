@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fapscreen_title_default">Yükleniyor…</string>
+    <string name="fapscreen_information_version">Sürüm:</string>
+    <string name="fapscreen_information_size">Boyut:</string>
+    <string name="fapscreen_information_size_unknown">—</string>
+    <string name="fapscreen_install_share_desc">Uygulama bağlantısını paylaş</string>
+    <string name="fapscreen_desc_title">Açıklama</string>
+    <string name="fapscreen_changelog_title">Değişiklik günlüğü</string>
+    <string name="fapscreen_changelog_more">Daha fazla</string>
+    <string name="fapscreen_developer_title">Geliştirici</string>
+    <string name="fapscreen_developer_github">Depo</string>
+    <string name="fapscreen_developer_manifest">Manifest</string>
+    <string name="fapscreen_developer_report">Uygulamayı bildir</string>
+    <string name="fapscreen_developer_hide">Uygulamayı gizle</string>
+    <string name="fapscreen_developer_unhide">Uygulamayı göster</string>
+    <string name="fapscreen_developer_dialog_title">Uygulama gizlensin mi?</string>
+    <string name="fapscreen_developer_dialog_desc">Bu uygulamayı bir daha görmeyeceksiniz</string>
+    <string name="fapscreen_developer_dialog_btn_confirm">Gizle</string>
+    <string name="fapscreen_developer_dialog_btn_cancel">İptal</string>
+    <string name="fapscreen_building_state_ready_text">En son Release bellenimde çalışır</string>
+    <string name="fapscreen_building_state_building_text">Uygulama yeniden derleniyor…</string>
+    <string name="fapscreen_building_state_outdated_app_text">Eski uygulama</string>
+    <string name="fapscreen_building_state_outdated_flipper_text">Yüklemek için Release kanalından bellenimi güncelleyin</string>
+    <string name="fapscreen_building_dialog_not_connected_title">En son bellenim sürümünde çalışır</string>
+    <string name="fapscreen_building_dialog_not_connected_desc_pre">Bu uygulamayı yüklemek için Flipper\'ınızı en son</string>
+    <string name="fapscreen_building_dialog_not_connected_desc_channel">Release</string>
+    <string name="fapscreen_building_dialog_not_connected_desc_post">bellenim sürümüyle bağlayın</string>
+    <string name="fapscreen_building_dialog_not_connected_btn">Bağlantıya git</string>
+    <string name="fapscreen_building_dialog_running_title">Uygulama yeniden derleniyor</string>
+    <string name="fapscreen_building_dialog_running_desc">Uygulamanın yeni sürümü sunucuda derleniyor. Lütfen bekleyin, biraz sürebilir.</string>
+    <string name="fapscreen_building_dialog_running_btn">Anladım</string>
+    <string name="fapscreen_building_dialog_outdated_app_title">Eski uygulama</string>
+    <string name="fapscreen_building_dialog_outdated_app_desc">Uygulamanın desteklenmesini istemek için geliştiriciyle GitHub\'da iletişime geçin</string>
+    <string name="fapscreen_building_dialog_outdated_app_btn">GitHub\'da görüntüle</string>
+    <string name="fapscreen_building_dialog_outdated_flipper_title">Yüklemek için Release kanalından bellenimi güncelleyin</string>
+    <string name="fapscreen_building_dialog_outdated_flipper_desc">Bu uygulama Release kanalındaki en son Flipper bellenim sürümünü gerektirir</string>
+    <string name="fapscreen_building_dialog_outdated_flipper_btn">Bellenim güncellemesine git</string>
+</resources>

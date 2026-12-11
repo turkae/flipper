@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fap_report_title">Uygulamayı bildir</string>
+    <string name="fap_report_field_title">Açıklama</string>
+    <string name="fap_report_field_desc">Bu uygulamayı neden bildirdiğinizi anlatın (en az 5 karakter)</string>
+    <string name="fap_report_field_btn">Gönder</string>
+    <string name="fap_report_main_report_bug">Hata bildir</string>
+    <string name="fap_report_main_report_concern">Endişe bildir</string>
+    <string name="fap_report_instruction_title">Hata bildirmek için GitHub\'da bir sorun açın veya geliştiriciyle iletişime geçin</string>
+    <string name="fap_report_instruction_desc">1. Uygulama deposunun ana sayfasında **Issues** sekmesine gidin.\n\n2. **New issue** düğmesiyle sorununuzu oluşturun.\n\n(Hatayı adımlarıyla ayrıntılı anlatmaya çalışın. Geliştiricinin daha hızlı düzeltmesine yardımcı olur).</string>
+    <string name="fap_report_instruction_btn">Depoya git</string>
+</resources>

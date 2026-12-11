@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_ibutton_key_type">Anahtar türü:</string>
+    <string name="content_ibutton_data">Veri:</string>
+    <string name="content_infrared_data">Protokol:</string>
+    <string name="content_nfc_device_type">Cihaz türü:</string>
+    <string name="content_nfc_uid">UID:</string>
+    <string name="content_rfid_key_type">Anahtar türü:</string>
+    <string name="content_rfid_data">Veri:</string>
+    <string name="content_subghz_protocol">Protokol:</string>
+    <string name="content_subghz_key">Anahtar:</string>
+    <string name="keyscreen_cancel_pic_desc">İptal</string>
+    <string name="keyscreen_back_pic_desc">Geri</string>
+</resources>

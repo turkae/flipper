@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sd_card_missing_title">SD kart yok</string>
+    <string name="sd_card_ok_title">SD kart</string>
+    <string name="sd_card_missing_desc">Dosyalara erişmek için Flipper Zero\'ya bir microSD kart takın</string>
+    <string name="sd_card_used">Kullanılan</string>
+    <string name="sd_card_total">Toplam</string>
+    <string name="filemngr_error_retry">Tekrar dene</string>
+    <string name="filemngr_error_unsupported_title">Desteklenmeyen özellik</string>
+    <string name="filemngr_error_unsupported_desc">Maalesef bu özellik mevcut cihazda desteklenmiyor</string>
+    <string name="filemngr_error_unknown_title">Beklenmeyen hata</string>
+    <string name="filemngr_error_unknown_desc">Beklenmeyen bir hata oluştu</string>
+</resources>

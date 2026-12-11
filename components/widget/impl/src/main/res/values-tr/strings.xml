@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_name_default">Ofis_kapisi</string>
+    <string name="img_app_logo">Flipper uygulama logosu</string>
+    <string name="img_btn">Düğme</string>
+    <string name="img_disable_btn">Düğmeyi devre dışı bırak</string>
+    <string name="img_add_btn">Anahtar ekle</string>
+    <string name="widget_loading">Yükleniyor…</string>
+    <string name="widget_title">Flipper\'da emüle et (sürekli)</string>
+    <string name="widget_title_one_tap">Flipper\'da emüle et (tek sinyal)</string>
+    <string name="widget_description">Flipper\'ınızdaki anahtar, kart ve sinyalleri uzaktan emüle edin.</string>
+    <string name="widget_description_one_tap">Flipper\'ınızdaki anahtar, kart ve sinyalleri uzaktan emüle edin. Sinyali yalnızca bir kez gönderir.</string>
+    <string name="widget_err_cant_connect">Flipper\'a bağlanılamıyor</string>
+    <string name="widget_err_bt_turn_off">Bluetooth kapalı</string>
+    <string name="widget_err_busy">Flipper meşgul</string>
+    <string name="widget_err_not_synced">Bu anahtar eşitlenmemiş</string>
+    <string name="widget_err_deleted">Bu anahtar silinmiş</string>
+    <string name="widget_err_unknown">Anahtar emüle edilirken hata oluştu</string>
+    <string name="widget_err_retry_btn">Tekrar dene</string>
+    <string name="widget_err_customize_btn">Özelleştir</string>
+    <string name="notification_widget_channel_name">Widget güncellemesi</string>
+    <string name="notification_widget_channel_desc">Widget güncellemesinin iç mekanizmaları için kullanılan bildirim kanalı</string>
+    <string name="notification_widget_cancel">İptal</string>
+    <string name="notification_widget_invalidate_name">Widget verileri güncelleniyor</string>
+    <string name="notification_widget_invalidate_desc">Widget\'lardaki tüm verilerin doğru olduğunu denetleyin</string>
+    <string name="notification_widget_start_name">Emülasyonu başlat</string>
+    <string name="notification_widget_start_desc">Flipper\'a başlatma isteği gönder</string>
+    <string name="notification_widget_emulating_name">Emüle ediliyor</string>
+    <string name="notification_widget_emulating_desc">Anahtar emüle ediliyor</string>
+    <string name="notification_widget_stop_name">Anahtar emülasyonu durduruluyor</string>
+    <string name="notification_widget_stop_desc">Flipper\'a durdurma isteği gönder</string>
+    <string name="notification_widget_waiting_flipper_name">Flipper\'a bağlanılıyor</string>
+    <string name="notification_widget_waiting_flipper_desc">Flipper\'a bağlanmaya çalışılıyor</string>
+</resources>

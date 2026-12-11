@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_sucs_title">Bildirimler açıldı</string>
+    <string name="notification_sucs_desc">Bellenim sürümlerinden haberdar edileceksiniz</string>
+    <string name="notification_error_internet_title">İnternet bağlantısı yok</string>
+    <string name="notification_error_internet_desc">İnternet bağlantınızı kontrol edip tekrar deneyin</string>
+    <string name="notification_error_server_title">Sunucuya bağlanılamadı</string>
+    <string name="notification_error_server_desc">Bu ayar değiştirilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="notification_error_general_title">Bir şeyler ters gitti</string>
+    <string name="notification_error_general_desc">Daha sonra tekrar deneyin</string>
+    <string name="notification_error_action_retry">Tekrar dene</string>
+    <string name="notification_error_action_go_to_settings">Ayarlara git</string>
+    <string name="notification_error_permission_title">Bildirimler açık değil</string>
+    <string name="notification_error_permission_desc">Bildirimler için izin vermeniz gerekir</string>
+    <string name="notification_channel_title">Bellenim güncellemesi</string>
+    <string name="notification_channel_desc">Bellenim güncelleme açıklaması</string>
+    <string name="notification_dialog_title">Anlık bildirimleri aç</string>
+    <string name="notification_dialog_desc">Uygulama sizi yeni bellenim sürümlerinden haberdar edecek</string>
+    <string name="notification_dialog_btn_enable">Aç</string>
+    <string name="notification_dialog_btn_skip">Atla</string>
+</resources>

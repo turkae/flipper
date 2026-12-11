@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_page">Sayfa boş!</string>
+    <string name="save">Kaydet</string>
+    <string name="loading_remote">Kumanda yükleniyor…</string>
+    <string name="uploading_to_flipper">Flipper\'a yükleniyor: %s</string>
+    <string name="remote_subtitle">Kumanda</string>
+</resources>

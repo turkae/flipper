@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fmt_otp_create_folder">Klasör oluştur</string>
+    <string name="fmt_otp_display_list">Liste</string>
+    <string name="fmt_otp_display_grid">Izgara</string>
+    <string name="fmt_otp_sort_default">Varsayılan sırala</string>
+    <string name="fmt_otp_sort_size">Boyuta göre sırala</string>
+    <string name="fmt_otp_show_hidden">Gizli dosyaları göster</string>
+    <string name="fmt_items_in_folder">%1$s öğe</string>
+    <string name="fmt_appbar_title_moving">Taşınıyor</string>
+    <string name="fmt_move_button">Buraya taşı</string>
+</resources>

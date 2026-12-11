@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_content_empty">Henüz anahtarınız yok</string>
+    <string name="archive_tab_general_favorite_title">Favoriler</string>
+    <string name="archive_tab_general_all_title">Tümü</string>
+    <string name="archive_tab_deleted">Silinenler</string>
+    <string name="archive_title">Arşiv</string>
+    <string name="archive_sync_progress">Flipper ile eşitleniyor…</string>
+    <string name="archive_sync_percent">Eşitleniyor %1$s</string>
+    <string name="archive_sync_cancel">İptal</string>
+    <string name="archive_speed">Hız: %s/sn</string>
+    <string name="archive_updating">Eşitleniyor: %s</string>
+    <string name="archive_syncing">Eşitleniyor</string>
+    <string name="archive_preparing">Eşitleme hazırlanıyor: dosyalar Flipper\'dan alınıyor</string>
+    <string name="archive_favorites">Favori anahtarlar eşitleniyor…</string>
+    <string name="archive_hashes">Eşitleme hazırlanıyor: %s</string>
+    <string name="archive_card_file_manager_title">Dosya yöneticisi</string>
+    <string name="archive_card_file_manager_desc">Flipper Zero\'nuzdaki dosya ve varlıkları yönetin</string>
+</resources>

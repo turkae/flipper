@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_device_firmware_version_dev">Dev</string>
+    <string name="info_device_firmware_version_dev_full">Geliştirme</string>
+    <string name="info_device_firmware_version_dev_desc">Günlük kararsız sürüm, çok sayıda hata içerir</string>
+    <string name="info_device_firmware_version_rc">RC</string>
+    <string name="info_device_firmware_version_rc_full">Sürüm adayı</string>
+    <string name="info_device_firmware_version_rc_desc">Test edilen ön sürüm</string>
+    <string name="info_device_firmware_version_release">Release</string>
+    <string name="info_device_firmware_version_release_full">Kararlı sürüm</string>
+    <string name="info_device_firmware_version_release_desc">Kararlı sürüm (önerilen)</string>
+    <string name="info_device_firmware_version_custom">Özel</string>
+    <string name="info_device_firmware_version_custom_desc">Özel bellenim dosyası yükle</string>
+</resources>

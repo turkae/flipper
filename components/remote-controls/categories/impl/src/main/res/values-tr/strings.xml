@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_title">Cihaz seçin</string>
+    <string name="categories_subtitle">Kumanda ekle</string>
+    <string name="rcc_step_1">Adım 1 / 3</string>
+</resources>

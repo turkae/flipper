@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="infrared_editor_cancel">İptal</string>
+    <string name="infrared_editor_save">Kaydet</string>
+    <string name="infrared_editor_dialog_title">Değişiklikler kaydedilsin mi?</string>
+    <string name="infrared_editor_dialog_desc">Kaydedilmemiş tüm değişiklikler kaybolacak</string>
+    <string name="infrared_editor_dialog_save">Kaydet</string>
+    <string name="infrared_editor_dialog_do_not_save">Kaydetme</string>
+    <string name="infrared_editor_not_found_key">Anahtar bulunamadı</string>
+    <string name="infrared_editor_not_support_type">Bu anahtar türü ayrıştırılamıyor</string>
+</resources>

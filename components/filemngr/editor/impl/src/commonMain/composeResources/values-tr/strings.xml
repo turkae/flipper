@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fme_too_large_file">Dosya 1 MB\'tan büyük olduğu için yalnızca bir bölümü gösteriliyor.</string>
+    <string name="fme_save_as_file">Dosyayı farklı kaydet...</string>
+    <string name="fme_save">Kaydet</string>
+    <string name="fme_status_downloading">İndiriliyor...</string>
+    <string name="fme_status_uploading">Yükleniyor...</string>
+    <string name="fme_status_speed">Hız: %1$s/sn</string>
+    <string name="fme_cancel">İptal</string>
+    <string name="fme_allowed_characters">İzin verilen karakterler: %1$s</string>
+    <string name="fme_txt">TXT</string>
+    <string name="fme_hex">HEX</string>
+    <string name="fme_save_as_dialog_title">Ad girin:</string>
+    <string name="fme_save_as_dialog_button">Yeni dosya olarak kaydet</string>
+    <string name="fme_save_as_dialog_chars">İzin verilen karakterler: %1$s</string>
+    <string name="fme_error_too_large_title">Dosya çok büyük!</string>
+    <string name="fme_error_too_large_desc">Maalesef Flipper Android uygulaması şundan büyük dosyaların düzenlenmesine izin vermiyor: %1$s</string>
+</resources>

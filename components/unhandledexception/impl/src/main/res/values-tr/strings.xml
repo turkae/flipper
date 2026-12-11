@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unhandledexception_dialog_title">Flipper BLE kumanda modunun kullanımı Android sistem hatasına neden oldu</string>
+    <string name="unhandledexception_dialog_btn_close">Anladım</string>
+    <string name="unhandledexception_dialog_btn_go_to_settings">Bluetooth ayarlarına git</string>
+    <string name="unhandledexception_dialog_desc_0">Düzeltmek için şu çözümleri deneyin:</string>
+    <string name="unhandledexception_dialog_desc_1">Telefonunuzun Bluetooth\'unu kapatıp tekrar açın</string>
+    <string name="unhandledexception_dialog_desc_2">Flipper\'ın telefonla eşleşmesini kaldırın:</string>
+    <string name="unhandledexception_dialog_desc_2_1">Telefonun Bluetooth ayarlarına gidip Flipper\'ı eşleşmiş cihazlardan kaldırın</string>
+    <string name="unhandledexception_dialog_desc_2_2">Flipper\'da şuraya gidin: Settings→Bluetooth→Forget All Paired Devices</string>
+    <string name="unhandledexception_dialog_desc_3">Telefonunuzu yeniden başlatıp Flipper\'ı tekrar bağlayın</string>
+</resources>

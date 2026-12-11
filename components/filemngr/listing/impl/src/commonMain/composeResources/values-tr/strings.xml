@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fml_create_file_title">Ad girin:</string>
+    <string name="fml_create_file_file_btn">Dosya oluştur</string>
+    <string name="fml_create_file_folder_btn">Klasör oluştur</string>
+    <string name="fml_create_file_allowed_chars">İzin verilen karakterler: %1$s</string>
+    <string name="fml_dialog_delete_file">%1$s silinsin mi?</string>
+    <string name="fml_dialog_delete_files">%1$s öğe silinsin mi?</string>
+    <string name="fml_dialog_desc">Bu işlem geri alınamaz</string>
+    <string name="fml_dialog_delete_btn">Sil</string>
+    <string name="fml_dialog_cancel_btn">İptal</string>
+    <string name="fml_otp_select">Seç</string>
+    <string name="fml_otp_create_folder">Klasör oluştur</string>
+    <string name="fml_otp_create_file">Dosya oluştur</string>
+    <string name="fml_otp_upload">Yükle</string>
+    <string name="fml_otp_display_list">Liste</string>
+    <string name="fml_otp_display_grid">Izgara</string>
+    <string name="fml_otp_sort_default">Varsayılan sırala</string>
+    <string name="fml_otp_sort_size">Boyuta göre sırala</string>
+    <string name="fml_otp_show_hidden">Gizli dosyaları göster</string>
+    <string name="fml_appbar_title">Dosya yöneticisi</string>
+    <string name="fml_items_in_folder">%1$s öğe</string>
+    <string name="fml_no_files">Henüz dosya yok</string>
+    <string name="fml_upload_files">Dosya yükle</string>
+    <string name="fml_selection_select_all">Tümünü seç</string>
+    <string name="fml_selection_deselect_all">Seçimi kaldır</string>
+    <string name="fml_file">Dosya</string>
+    <string name="fml_folder">Klasör</string>
+    <string name="fml_copy_to">Şuraya kopyala</string>
+    <string name="fml_move_to">Şuraya taşı</string>
+    <string name="fml_move">Taşı</string>
+    <string name="fml_export">Dışa aktar</string>
+    <string name="fml_rename">Yeniden adlandır</string>
+    <string name="fml_more">Daha fazla</string>
+</resources>

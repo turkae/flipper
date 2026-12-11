@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="receive_save_btn">Arşive kaydet</string>
+    <string name="receive_title">Anahtar ekle</string>
+    <string name="receive_edit_btn">Düzenle</string>
+    <string name="receive_error_conflict">Kaydedilirken hata oluştu. Bu adda bir anahtar zaten var</string>
+    <string name="saved_key_desc">Arşive kaydedildi</string>
+    <string name="receive_retry_btn">Tekrar dene</string>
+    <string name="receive_no_internet_title">İnternet bağlantısı yok</string>
+    <string name="receive_no_internet_desc">Bu anahtar indirilemedi</string>
+    <string name="receive_error_server_title">Sunucuya bağlanılamadı</string>
+    <string name="receive_error_server_desc">Bu anahtar indirilemedi</string>
+    <string name="receive_error_other_title">Anahtar içe aktarılamadı</string>
+    <string name="receive_error_other_desc">Anahtar içe aktarılırken bir hata oluştu</string>
+    <string name="receive_invalid_file_format">Geçersiz dosya biçimi</string>
+    <string name="receive_invalid_file_format_desc">Bu dosya içe aktarılamadı</string>
+    <string name="receive_invalid_expired_link">Bağlantının süresi dolmuş</string>
+    <string name="receive_invalid_expired_link_desc">Bu bağlantıdan dosya içe aktarılamadı</string>
+</resources>

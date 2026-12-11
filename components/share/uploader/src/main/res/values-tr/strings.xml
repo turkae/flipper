@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sheet_share">Paylaş</string>
+    <string name="share_file">Anahtarı paylaş %1$s</string>
+    <string name="share_export_file_title">Dosyayı dışa aktar</string>
+    <string name="share_via_secure_link_title">Güvenli bağlantıyla</string>
+    <string name="share_via_secure_link_desc">30 gün sonra sona erer</string>
+    <string name="share_error_no_internet_title">İnternet bağlantısı yok</string>
+    <string name="share_error_no_internet_desc">Bu bağlantı paylaşılamadı</string>
+    <string name="share_error_server_title">Sunucuya bağlanılamadı</string>
+    <string name="share_error_server_desc">Bu bağlantı paylaşılamadı</string>
+    <string name="share_error_other_title">Paylaşılamadı</string>
+    <string name="share_error_other_desc">Bu anahtar paylaşılırken bir hata oluştu</string>
+    <string name="share_error_retry_btn">Tekrar dene</string>
+</resources>

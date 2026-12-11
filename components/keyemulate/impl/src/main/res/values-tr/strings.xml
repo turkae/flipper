@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emulate_disabled_not_connected">Flipper bağlı değil</string>
+    <string name="emulate_disabled_update_flipper">Bu özelliği kullanmak için bellenimi güncelleyin</string>
+    <string name="emulate_disabled_not_synchronized">Dosyayı eşitleyin</string>
+    <string name="emulate_loading_syncing">Eşitleniyor</string>
+    <string name="emulate_loading_connecting">Bağlanıyor</string>
+    <string name="forbidden_dialog_title">İletim engellendi</string>
+    <string name="forbidden_dialog_desc">Bu frekansta iletim bölgenizde kısıtlanmış</string>
+    <string name="forbidden_dialog_btn">Anladım</string>
+    <string name="keyscreen_send">Gönder</string>
+    <string name="keyscreen_sending">Gönderiliyor…</string>
+    <string name="keyscreen_sending_desc">Flipper\'dan gönderiliyor</string>
+    <string name="keyscreen_emulate">Emüle et</string>
+    <string name="keyscreen_emulating">Emüle ediliyor…</string>
+    <string name="keyscreen_emulating_desc">Flipper\'da emüle ediliyor… Durdurmak için dokunun</string>
+    <string name="keyscreen_loading">Yükleniyor…</string>
+    <string name="keyscreen_bubble_hold">Sürekli göndermek için basılı tutun</string>
+</resources>

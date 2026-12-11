@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bar_title_archive">Arşiv</string>
+    <string name="bar_title_apps">Uygulamalar</string>
+    <string name="bar_title_tools">Araçlar</string>
+</resources>

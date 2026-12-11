@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fm_in_progress_file_size">Boyut: %1$s / %2$s</string>
+    <string name="fm_in_progress_speed">Hız: %1$s/sn</string>
+    <string name="fm_in_progress_items">%1$s/%2$s öğe</string>
+    <string name="fm_uploading">Yükleniyor...</string>
+    <string name="fm_uploading_file">Yükleniyor: %1$s [%2$s/%3$s]</string>
+    <string name="fm_cancel">Yüklemeyi iptal et</string>
+</resources>

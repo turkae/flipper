@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updater_card_updater_title">Bellenim güncellemesi</string>
+    <string name="updater_card_updater_title_whatsnew">Yenilikler</string>
+    <string name="updater_card_updater_channel">Güncelleme kanalı</string>
+    <string name="updater_card_updater_error_retry">Tekrar dene</string>
+    <string name="updater_card_updater_button_no_updates">GÜNCELLEME YOK</string>
+    <string name="updater_card_updater_button_no_updates_desc">Seçilen kanalda güncelleme yok</string>
+    <string name="updater_card_updater_button_choose_file">DOSYA SEÇ</string>
+    <string name="updater_card_updater_button_choose_file_desc">Güncellemek için .tgz dosyasındaki bellenimi kullanın</string>
+    <string name="updater_card_updater_button_install">YÜKLE</string>
+    <string name="updater_card_updater_button_install_desc">Flipper\'daki bellenim seçilen güncelleme kanalıyla uyuşmuyor. Seçilen sürüm yüklenecek.</string>
+    <string name="updater_card_updater_button_update">GÜNCELLE</string>
+    <string name="updater_card_updater_button_update_desc">Flipper\'ı en son sürüme güncelle</string>
+    <string name="updater_card_updater_progress">Güncellemeler denetleniyor…</string>
+    <string name="updater_card_updater_reboot_title">Güncelleme başladı</string>
+    <string name="updater_card_updater_reboot_desc">Flipper çevrimdışı modda güncelleniyor. Bilgi için cihaz ekranına bakın ve yeniden bağlanmasını bekleyin.</string>
+    <string name="updater_card_firmware_version_choice">Sürüm seçin</string>
+    <string name="update_card_error_no_internet_title">İnternet bağlantısı yok</string>
+    <string name="update_card_error_no_internet_desc">Güncelleme sunucusuna bağlanılamıyor</string>
+    <string name="update_card_error_server_request_title">Bellenim indirilemedi</string>
+    <string name="update_card_error_server_request_desc">Güncelleme sunucusuna bağlanılamıyor</string>
+    <string name="update_card_error_no_sd_title">SD kart yok</string>
+    <string name="update_card_error_no_sd_desc">Bellenimi güncellemek için Flipper\'a microSD kart takın</string>
+    <string name="update_card_dialog_battery_title">Flipper\'da pil düşük</string>
+    <string name="update_card_dialog_battery_desc" formatted="false">Güncellemeyi yüklemeden önce Flipper\'ı yüzde 10\'a kadar şarj edin</string>
+    <string name="update_card_dialog_extension_title">Desteklenmeyen dosya biçimi</string>
+    <string name="update_card_dialog_extension_desc">.tgz uzantılı dosya kullanın</string>
+    <string name="update_card_dialog_file_big_title">Dosya boyutu çok büyük</string>
+    <string name="update_card_dialog_file_big_desc">Bu dosya yüklenemedi</string>
+    <string name="update_card_dialog_pause_sync_title">Eşitleme duraklatılsın mı?</string>
+    <string name="update_card_dialog_pause_sync_update">Duraklat &amp; Güncelle</string>
+    <string name="update_card_dialog_pause_sync_install">Duraklat &amp; Yükle</string>
+    <string name="update_card_dialog_pause_sync_desc_pre_install">Şuna güncellenemiyor:</string>
+    <string name="update_card_dialog_pause_sync_desc_pre_update">Şu yüklenemiyor:</string>
+    <string name="update_card_dialog_pause_sync_desc_post">eşitleme sırasında. Eşitlemenin bitmesini bekleyin veya duraklatın.</string>
+    <string name="update_card_dialog_pause_sync_cancel">İptal</string>
+    <string name="update_card_confirm_update_title">Bellenim güncellensin mi?</string>
+    <string name="update_card_confirm_install_title">Bellenim yüklensin mi?</string>
+    <string name="update_card_confirm_desc_pre">Yeni bellenim</string>
+    <string name="update_card_confirm_desc_post">yüklenecek</string>
+    <string name="update_card_confirm_update">Güncelle</string>
+    <string name="update_card_confirm_install">Yükle</string>
+    <string name="update_card_confirm_stop">İptal</string>
+    <string name="update_card_dialog_battery_btn">Anladım</string>
+    <string name="update_card_dialog_successful_title">Güncelleme başarılı</string>
+    <string name="update_card_dialog_successful_desc">Flipper\'ınıza yüklendi</string>
+    <string name="update_card_dialog_successful_btn">Tamam</string>
+    <string name="update_card_dialog_failed_title">Güncelleme başarısız</string>
+    <string name="update_card_dialog_failed_desc">Flipper\'ınıza yüklenemedi. Tekrar yüklemeyi deneyin</string>
+    <string name="update_card_dialog_failed_btn">Tamam</string>
+    <string name="update_card_dialog_unknown_version">Güncelle</string>
+</resources>

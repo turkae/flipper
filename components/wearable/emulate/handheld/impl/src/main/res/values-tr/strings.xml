@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wearable_notification_title">Flipper WearOS yardımcı uygulamasına bağlı</string>
+    <string name="wearable_notification_desc">WearOS yardımcı uygulamasıyla bağlantı korunuyor; Flipper\'ı WearOS uygulamasından kontrol edebilirsiniz</string>
+    <string name="wearable_notification_btn">Bağlantıyı kes</string>
+    <string name="wearable_notification_channel_title">WearOS işlemleri</string>
+    <string name="wearable_notification_channel_desc">Kullanıcıyı WearOS işlemlerinden haberdar eden hizmet bildirim kanalı</string>
+</resources>

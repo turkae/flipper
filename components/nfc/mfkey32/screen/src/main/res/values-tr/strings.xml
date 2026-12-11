@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mfkey32_title">Mfkey32 (MF anahtarlarını çıkar)</string>
+    <string name="mfkey32_error_title">Kaba kuvvet için dosya bulunamadı. Önce Flipper\'da okuyucu saldırısı yapın</string>
+    <string name="mfkey32_downloading_title">Hesaplama başladı…</string>
+    <string name="mfkey32_downloading_desc">Ham dosya Flipper\'dan indiriliyor…</string>
+    <string name="mfkey32_calculation_desc">Hesaplanıyor…</string>
+    <string name="mfkey32_uploading_title">Hesaplama tamamlandı</string>
+    <string name="mfkey32_uploading_desc">Flipper ile eşitleniyor…</string>
+    <string name="mfkey32_connecting">Flipper\'a bağlanılıyor…</string>
+    <string name="mfkey32_complete_title">Kullanıcı sözlüğüne 1 yeni anahtar eklendi.</string>
+    <string name="mfkey32_complete_multiple_title">Kullanıcı sözlüğüne %1$s yeni anahtar eklendi.</string>
+    <string name="mfkey32_complete_not_found_title">Yeni anahtar bulunamadı</string>
+    <string name="mfkey32_complete_btn">Bitti</string>
+    <string name="mfkey32_founded_all_title">Hesaplanan anahtarlar (%1$s)</string>
+    <string name="mfkey32_founded_all_not_found">Bulunamadı</string>
+    <string name="mfkey32_founded_unique_title">Benzersiz (%1$s)</string>
+    <string name="mfkey32_founded_duplicated_title">Yinelenen (%1$s)</string>
+    <string name="mfkey32_founded_duplicated_flipper">Flipper sözlüğünde bulundu</string>
+    <string name="mfkey32_founded_duplicated_user">Kullanıcı sözlüğünde bulundu</string>
+    <string name="mfkey32_not_found_title">Okuyucu verisi bulunamadı</string>
+    <string name="mfkey32_not_found_desc">Okuyucudan anahtar çıkarmak için önce Flipper Zero ile nonce toplayın:</string>
+    <string name="mfkey32_not_found_md_1">1. Flipper Zero\'da **NFC → Extract MF Keys** bölümüne gidin</string>
+    <string name="mfkey32_not_found_md_2">2. Flipper Zero\'yu okuyucuya yaklaştırın</string>
+    <string name="mfkey32_not_found_md_3">3. Yeterli sayıda nonce toplanana kadar bekleyin</string>
+    <string name="mfkey32_not_found_md_4">4. Nonce toplamayı tamamlayın</string>
+    <string name="mfkey32_not_found_md_5">5. Flipper mobil uygulamasında Flipper Zero ile eşitleyin ve **Mfkey32 (MF anahtarlarını çıkar)** aracını çalıştırın</string>
+    <string name="mfkey32_error_connect_title">Flipper bağlı değil</string>
+    <string name="mfkey32_error_connect_desc_1">1. Flipper ile Bluetooth bağlantısını kontrol edin</string>
+    <string name="mfkey32_error_connect_desc_2">2. Flipper\'ın açık olduğundan emin olun</string>
+    <string name="mfkey32_error_connect_desc_3">3. Flipper yanıt vermiyorsa yeniden başlatıp uygulamaya Bluetooth ile bağlayın</string>
+    <string name="mfkey32_error_connect_desc_4">4. **Mfkey32 (MF anahtarlarını çıkar)** aracını yeniden başlatın</string>
+    <string name="mfkey32_error_readwrite_title">SD kart dolu veya erişilemiyor</string>
+    <string name="mfkey32_error_readwrite_desc">Anahtarlar kaydedilemedi. SD karta erişilemiyor veya yeterli alan yok</string>
+    <string name="nfc_reader_tool_dialog_title">Anahtar hesaplaması durdurulsun mu?</string>
+    <string name="nfc_reader_tool_dialog_desc">Daha sonra yeniden başlatabilirsiniz</string>
+    <string name="nfc_reader_tool_dialog_abort">Durdur</string>
+    <string name="nfc_reader_tool_dialog_cont">Devam et</string>
+</resources>

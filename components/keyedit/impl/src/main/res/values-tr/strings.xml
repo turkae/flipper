@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyedit_name_title">Ad:</string>
+    <string name="keyedit_name_hint">Anahtar adı</string>
+    <string name="keyedit_notes_title">Not:</string>
+    <string name="keyedit_notes_hint">Notunuzu girin</string>
+    <string name="saved_key_desc">Arşive kaydedildi</string>
+    <string name="keyedit_bar_cancel">İptal</string>
+    <string name="keyedit_bar_title">Düzenleniyor</string>
+    <string name="keyedit_bar_save">Kaydet</string>
+</resources>

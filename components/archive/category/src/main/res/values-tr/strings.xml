@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_deleted_title">Silinenler</string>
+    <string name="category_empty">Bu türde anahtarınız yok</string>
+    <string name="category_item_delete_all">Tümünü sil</string>
+    <string name="category_item_restore_all">Tümünü geri yükle</string>
+    <string name="dialog_cancel">İptal</string>
+    <string name="dialog_delete_all_title">Anahtarlar silinsin mi?</string>
+    <string name="dialog_delete_all_desc">Bu anahtarların hepsi silinecek. Bu işlem geri alınamaz.</string>
+    <string name="dialog_delete_all_confirm">Tümünü sil</string>
+    <string name="dialog_restore_all_title">Anahtarlar geri yüklensin mi?</string>
+    <string name="dialog_restore_all_desc">Silinen tüm anahtarlar geri yüklenip Flipper ile eşitlenecek</string>
+    <string name="dialog_restore_all_confirm">Tümünü geri yükle</string>
+    <string name="add_remote">Kumanda ekle</string>
+</resources>

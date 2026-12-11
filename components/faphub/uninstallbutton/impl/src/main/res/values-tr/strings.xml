@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="faphub_delete_dialog_title">Bu uygulama silinsin mi?</string>
+    <string name="faphub_delete_dialog_btn">Sil</string>
+    <string name="faphub_delete_dialog_cancel">İptal</string>
+    <string name="faphub_delete_desc">Uygulamayı Flipper\'dan sil</string>
+</resources>

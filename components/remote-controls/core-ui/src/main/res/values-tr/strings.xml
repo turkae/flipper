@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_title">Hata</string>
+    <string name="error_action">Yeniden yükle</string>
+    <string name="empty_page">Sayfa boş!</string>
+</resources>

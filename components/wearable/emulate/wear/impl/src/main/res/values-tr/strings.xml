@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyscreen_emulate">Emüle et</string>
+    <string name="keyscreen_emulating">Emüle ediliyor…</string>
+    <string name="keyscreen_send">Gönder</string>
+    <string name="keyscreen_sending">Gönderiliyor</string>
+    <string name="keyscreen_emulating_error">Çalıştırma isteği gönderilirken hata oluştu</string>
+    <string name="keyscreen_not_supported">Flipper\'ınız emülasyonu desteklemiyor - lütfen uygulamadan güncelleyin</string>
+    <string name="keyscreen_loading_btn">Yükleniyor…</string>
+    <string name="keyscreen_loading_initializing">Bağlantı süreci başlatılıyor…</string>
+    <string name="keyscreen_loading_not_found">Telefon saate bağlı değil</string>
+    <string name="keyscreen_loading_find_phone">Uygulamanın yüklü olduğu telefon aranıyor…</string>
+    <string name="keyscreen_loading_connecting_phone">Bağlı telefonla bağlantı kuruluyor…</string>
+    <string name="keyscreen_loading_test_connection">Bağlantı denetleniyor…</string>
+    <string name="keyscreen_loading_connecting_flipper">Flipper\'ın telefona bağlanması bekleniyor…</string>
+</resources>

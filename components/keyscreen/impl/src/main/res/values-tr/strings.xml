@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyscreen_error_keypath">Anahtar açılamadı. Anahtar yolu belirtilmemiş.</string>
+    <string name="keyscreen_error_notfound_key">Anahtar bulunamadı.</string>
+    <string name="keyscreen_card_note_empty">Not boş</string>
+    <string name="keyscreen_share_text">Paylaş</string>
+    <string name="keyscreen_edit_text">Düzenle</string>
+    <string name="keyscreen_nfc_edit_text">Dökümü düzenle</string>
+    <string name="keyscreen_delete_text">Sil</string>
+    <string name="keyscreen_delete_permanently_text">Kalıcı olarak sil</string>
+    <string name="keyscreen_restore_text">Anahtarı kurtar</string>
+    <string name="keyscreen_deleting_text">Siliniyor</string>
+    <string name="keyscreen_title">Anahtar bilgisi</string>
+    <string name="keyscreen_save_error">Kaydedilirken hata oluştu. Bu adda bir anahtar zaten var olabilir mi?</string>
+</resources>

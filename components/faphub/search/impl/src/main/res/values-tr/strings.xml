@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="faphub_search_hint">Uygulama adı, açıklama</string>
+    <string name="faphub_search_small_request_title">En az 2 karakter girin</string>
+    <string name="faphub_search_small_request_desc">uygulama aramak için</string>
+    <string name="faphub_search_empty_title">Sonuç bulunamadı</string>
+    <string name="faphub_search_empty_desc">\"%1$s\" için</string>
+</resources>

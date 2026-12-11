@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_dialog_close">İletişim kutusunu kapat</string>
+    <string name="core_ui_dialog_flipper_busy_title">Flipper meşgul</string>
+    <string name="core_ui_dialog_flipper_busy_desc">Bu özelliği kullanmak için Flipper\'daki uygulamadan çıkın</string>
+    <string name="core_ui_dialog_flipper_busy_action">Uzaktan kumandaya git</string>
+</resources>

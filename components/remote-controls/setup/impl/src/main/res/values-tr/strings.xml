@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yes">Evet</string>
+    <string name="no">Hayır</string>
+    <string name="skip">Atla</string>
+    <string name="rcs_skip_this_button">Bu düğmeyi atla</string>
+    <string name="not_found_signal">Tercihlerinize uygun sinyal bulunamadı</string>
+    <string name="point_flipper">Flipper Zero\'nuzu cihaza doğrultup yukarıdaki düğmeye dokunun</string>
+    <string name="setup_title">Kumandayı kur</string>
+    <string name="setup_subtitle">Kumanda ekle</string>
+    <string name="remotecontrols_dialog_flipper_not_connected_title">Flipper bağlı değil</string>
+    <string name="remotecontrols_dialog_flipper_not_connected_desc">Kumanda eklemek için Flipper Zero\'nuzu bağlayın</string>
+    <string name="remotecontrols_dialog_flipper_not_connected_btn">Bağlantıya git</string>
+    <string name="remotecontrols_dialog_not_supported_flipper_title">Flipper bellenimi desteklenmiyor</string>
+    <string name="remotecontrols_dialog_not_supported_flipper_desc">Bu özellik en son Flipper bellenim sürümünü gerektirir</string>
+    <string name="remotecontrols_dialog_not_supported_flipper_btn">Bellenim güncellemesine git</string>
+    <string name="rcs_step_3">Adım 3 / 3</string>
+    <string name="rcs_notification_found_title">Kumanda bulundu</string>
+    <string name="rcs_notification_found_desc">Bu kumanda cihazınızla eşleşmeli</string>
+    <string name="rcs_image_tutorial_title">Doğru kumandayı bulmak için bazı düğmeleri deneyelim:</string>
+    <string name="rcs_image_tutorial_desc">1. Flipper Zero\'nuzu cihaza doğrultun.\n2. Aşağıdaki düğmeye dokunun.</string>
+</resources>

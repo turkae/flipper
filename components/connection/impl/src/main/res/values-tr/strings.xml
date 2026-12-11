@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_unsupported_title">Eski bellenim sürümü</string>
+    <string name="dialog_unsupported_description">Flipper\'ınızdaki bellenim sürümü desteklenmiyor. Lütfen bilgisayardan güncelleyin.</string>
+    <string name="dialog_unsupported_btn">Tamam</string>
+    <string name="dialog_unsupported_application_title">Eski uygulama sürümü</string>
+    <string name="dialog_unsupported_application_description">Flipper\'a bağlanmak için uygulamayı en son sürüme güncelleyin</string>
+    <string name="dialog_unsupported_application_btn">Google Play\'e git</string>
+    <string name="dialog_unsupported_application_link">https://play.google.com/store/apps/details?id=com.flipperdevices.app</string>
+    <string name="connection_status_connected">Bağlandı</string>
+    <string name="connection_status_not_connected">Bağlı değil</string>
+    <string name="connection_status_connecting">Bağlanıyor</string>
+    <string name="connection_status_unsupported">Desteklenmiyor</string>
+    <string name="connection_status_no_device">Cihaz yok</string>
+    <string name="connection_status_syncing">Eşitleniyor %1$s</string>
+    <string name="connection_status_synced">Eşitlendi</string>
+    <string name="connection_status_sync_failed">Eşitleme başarısız</string>
+</resources>

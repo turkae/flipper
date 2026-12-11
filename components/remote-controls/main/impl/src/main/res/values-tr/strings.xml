@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rcm_pause_sync_dialog_title">Eşitleme duraklatılsın mı?</string>
+    <string name="rcm_pause_sync_dialog_proceed">Duraklat &amp; Devam et</string>
+    <string name="rcm_pause_sync_dialog_cancel">İptal</string>
+    <string name="rcm_pause_sync_dialog_desc">Bu özellik cihaz eşitlenirken kullanılamaz. Eşitlemenin bitmesini bekleyin veya duraklatın.</string>
+</resources>
