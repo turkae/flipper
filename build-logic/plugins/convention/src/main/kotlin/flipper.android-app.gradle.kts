@@ -20,6 +20,15 @@ configure<ApplicationExtension> {
         applicationId = ApkConfig.APPLICATION_ID
     }
 
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         internal {
             isShrinkResources = true
