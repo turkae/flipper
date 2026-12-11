@@ -26,6 +26,10 @@ androidDependencies {
     implementation(projects.components.rootscreen.api)
     implementation(projects.components.info.shared)
     implementation(projects.components.remoteControls.main.api)
+    implementation(projects.components.bridge.connection.feature.appstart.api)
+    implementation(projects.components.bridge.connection.feature.provider.api)
+    implementation(libs.kotlin.coroutines)
+    implementation(libs.okio)
 
     // Compose
     implementation(libs.lifecycle.compose)

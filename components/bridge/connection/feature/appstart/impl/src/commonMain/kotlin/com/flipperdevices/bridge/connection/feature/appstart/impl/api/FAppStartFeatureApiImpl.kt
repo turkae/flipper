@@ -18,11 +18,11 @@ class FAppStartFeatureApiImpl @AssistedInject constructor(
     LogTagProvider {
     override val TAG = "FAlarmFeatureApi"
 
-    override suspend fun startApp(path: Path): Result<Unit> {
-        info { "#startApp path: $path" }
+    override suspend fun startApp(path: Path, args: String): Result<Unit> {
+        info { "#startApp path: $path, args: $args" }
         return rpcFeatureApi.requestOnce(
             Main(
-                app_start_request = StartRequest(path.toString())
+                app_start_request = StartRequest(name = path.toString(), args = args)
             ).wrapToRequest()
         ).map { }
     }

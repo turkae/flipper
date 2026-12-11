@@ -40,6 +40,9 @@ class ToolsMainScreenDecomposeComponentImpl @AssistedInject constructor(
             onOpenRemoteControls = {
                 metricApi.reportSimpleEvent(SimpleEvent.OPEN_INFRARED_LIBRARY)
                 navigation.pushToFront(ToolsNavigationConfig.RemoteControls)
+            },
+            onOpenCyberTools = {
+                navigation.pushToFront(ToolsNavigationConfig.CyberTools)
             }
         )
     }

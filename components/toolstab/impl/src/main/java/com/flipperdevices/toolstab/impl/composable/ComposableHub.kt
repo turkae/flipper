@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.flipperdevices.core.ui.ktx.OrangeAppBar
 import com.flipperdevices.toolstab.impl.R
+import com.flipperdevices.toolstab.impl.composable.elements.CyberToolsComposable
 import com.flipperdevices.toolstab.impl.composable.elements.MifareClassicComposable
 import com.flipperdevices.toolstab.impl.composable.elements.RemoteControlsComposable
 
@@ -13,6 +14,7 @@ fun ComposableHub(
     hasNotification: Boolean,
     onOpenMfKey32: () -> Unit,
     onOpenRemoteControls: () -> Unit,
+    onOpenCyberTools: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier) {
@@ -25,6 +27,9 @@ fun ComposableHub(
         )
         RemoteControlsComposable(
             onOpenRemoteControls = onOpenRemoteControls
+        )
+        CyberToolsComposable(
+            onOpenCyberTools = onOpenCyberTools
         )
     }
 }

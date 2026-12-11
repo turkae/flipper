@@ -31,6 +31,7 @@ class ToolsDecomposeComponentImpl @AssistedInject constructor(
     private val hubMainFactory: ToolsMainScreenDecomposeComponentImpl.Factory,
     private val mfKey32Factory: MfKey32DecomposeComponent.Factory,
     private val remoteControlsComponentFactory: RemoteControlsScreenDecomposeComponent.Factory,
+    private val cyberToolsFactory: CyberToolsScreenDecomposeComponentImpl.Factory,
 ) : ToolsDecomposeComponent<ToolsNavigationConfig>(),
     ComponentContext by componentContext,
     ResetTabDecomposeHandler {
@@ -60,6 +61,11 @@ class ToolsDecomposeComponentImpl @AssistedInject constructor(
             componentContext = componentContext,
             onBack = { navigation.popOr(onBack::invoke) },
             onDeeplink = onDeeplink
+        )
+
+        ToolsNavigationConfig.CyberTools -> cyberToolsFactory(
+            componentContext = componentContext,
+            onBack = { navigation.popOr(onBack::invoke) }
         )
     }
 
