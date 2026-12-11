@@ -22,7 +22,7 @@ configure<ApplicationExtension> {
 
     signingConfigs {
         getByName("debug") {
-            storeFile = rootProject.file("keystore/debug.keystore")
+            storeFile = project.file("keystore/debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
