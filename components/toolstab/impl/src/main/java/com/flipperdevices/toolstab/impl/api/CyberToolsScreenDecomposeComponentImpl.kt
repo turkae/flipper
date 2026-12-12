@@ -3,9 +3,18 @@ package com.flipperdevices.toolstab.impl.api
 import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.ComponentContext
 import com.flipperdevices.bridge.connection.feature.appstart.api.FAppStartFeatureApi
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioFeatureApi
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioInputPull
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPin
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
 import com.flipperdevices.bridge.connection.feature.provider.api.FFeatureProvider
 import com.flipperdevices.bridge.connection.feature.provider.api.getSync
+import com.flipperdevices.bridge.connection.feature.emulate.api.model.EmulateConfig
+import com.flipperdevices.bridge.dao.api.delegates.key.SimpleKeyApi
+import com.flipperdevices.bridge.dao.api.model.FlipperKeyType
+import com.flipperdevices.keyemulate.api.KeyEmulateApi
 import com.flipperdevices.toolstab.impl.composable.screens.ComposableCyberToolsScreen
+import com.flipperdevices.toolstab.impl.composable.screens.GpioPanelApi
 import com.flipperdevices.ui.decompose.ScreenDecomposeComponent
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -13,9 +22,11 @@ import dev.zacsweers.metro.AssistedInject
 import okio.Path.Companion.toPath
 
 class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
-    @Assisted componentContext: ComponentContext,
+    @Assisted private val componentContext: ComponentContext,
     @Assisted private val onBack: () -> Unit,
     private val fFeatureProvider: FFeatureProvider,
+    private val simpleKeyApi: SimpleKeyApi,
+    private val keyEmulateApi: KeyEmulateApi,
 ) : ScreenDecomposeComponent(componentContext) {
     @Composable
     @Suppress("NonSkippableComposable")
@@ -29,6 +40,43 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
                 } else {
                     api.startApp(appName.toPath(), args)
                 }
+            },
+            gpioApi = object : GpioPanelApi {
+                override suspend fun setPinMode(pin: FGpioPin, mode: FGpioPinMode): Result<Unit> {
+                    val api = fFeatureProvider.getSync<FGpioFeatureApi>()
+                        ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil"))
+                    return api.setPinMode(pin, mode)
+                }
+
+                override suspend fun setInputPull(pin: FGpioPin, pull: FGpioInputPull): Result<Unit> {
+                    val api = fFeatureProvider.getSync<FGpioFeatureApi>()
+                        ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil"))
+                    return api.setInputPull(pin, pull)
+                }
+
+                override suspend fun readPin(pin: FGpioPin): Result<Boolean> {
+                    val api = fFeatureProvider.getSync<FGpioFeatureApi>()
+                        ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil"))
+                    return api.readPin(pin)
+                }
+
+                override suspend fun writePin(pin: FGpioPin, value: Boolean): Result<Unit> {
+                    val api = fFeatureProvider.getSync<FGpioFeatureApi>()
+                        ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil"))
+                    return api.writePin(pin, value)
+                }
+            },
+            iButtonKeysFlow = simpleKeyApi.getExistKeysAsFlow(FlipperKeyType.I_BUTTON),
+            iButtonEmulateButton = { key ->
+                keyEmulateApi.ComposableEmulateButton(
+                    modifier = androidx.compose.ui.Modifier,
+                    emulateConfig = EmulateConfig(
+                        keyType = FlipperKeyType.I_BUTTON,
+                        keyPath = key.path
+                    ),
+                    isSynchronized = key.synchronized,
+                    componentContext = componentContext
+                )
             }
         )
     }

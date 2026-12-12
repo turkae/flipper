@@ -15,19 +15,28 @@ import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Card
 import androidx.compose.material.Divider
+import androidx.compose.material.OutlinedButton
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioInputPull
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPin
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
+import com.flipperdevices.bridge.dao.api.model.FlipperKey
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 
 private val NeonGreen = Color(0xFF39FF88)
@@ -51,6 +60,9 @@ fun ComposableCyberToolsScreen(
     onBack: () -> Unit,
     onLaunch: suspend (appName: String, args: String) -> Result<Unit>,
     modifier: Modifier = Modifier,
+    gpioApi: GpioPanelApi? = null,
+    iButtonKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
+    iButtonEmulateButton: @Composable (FlipperKey) -> Unit = {},
 ) {
     Column(
         modifier = modifier
@@ -66,7 +78,31 @@ fun ComposableCyberToolsScreen(
         Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
 
         MarauderSection(onLaunch = onLaunch)
+
+        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+
+        IButtonSection(
+            onLaunch = onLaunch,
+            keysFlow = iButtonKeysFlow,
+            emulateButton = iButtonEmulateButton
+        )
+
+        if (gpioApi != null) {
+            Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+            GpioSection(gpioApi = gpioApi)
+        }
     }
+}
+
+/**
+ * Thin wrapper so the UI layer doesn't need to depend on Result<T> plumbing
+ * details of FGpioFeatureApi directly inside the composable file.
+ */
+interface GpioPanelApi {
+    suspend fun setPinMode(pin: FGpioPin, mode: FGpioPinMode): Result<Unit>
+    suspend fun setInputPull(pin: FGpioPin, pull: FGpioInputPull): Result<Unit>
+    suspend fun readPin(pin: FGpioPin): Result<Boolean>
+    suspend fun writePin(pin: FGpioPin, value: Boolean): Result<Unit>
 }
 
 @Composable
@@ -206,5 +242,247 @@ private fun MarauderSection(
             color = NeonCyan.copy(alpha = 0.45f),
             modifier = Modifier.padding(top = 10.dp)
         )
+    }
+}
+
+@Composable
+private fun IButtonSection(
+    onLaunch: suspend (String, String) -> Result<Unit>,
+    keysFlow: Flow<List<FlipperKey>>,
+    emulateButton: @Composable (FlipperKey) -> Unit,
+) {
+    var status by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val keys by keysFlow.collectAsState(initial = emptyList())
+
+    CyberSectionCard(
+        title = "🔑 I-BUTTON",
+        subtitle = "Cihazdaki iButton okuyucuyu başlatın veya kayıtlı anahtarları emüle edin."
+    ) {
+        Button(
+            onClick = {
+                scope.launch {
+                    status = "Başlatılıyor…"
+                    val result = onLaunch("iButton", "")
+                    status = if (result.isSuccess) {
+                        "Flipper'da iButton uygulaması açıldı ✔"
+                    } else {
+                        "Hata: ${result.exceptionOrNull()?.message}"
+                    }
+                }
+            },
+            colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+        ) { Text("📟 CİHAZDAN OKU") }
+        status?.let {
+            Text(it, color = NeonGreen.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp))
+        }
+
+        if (keys.isEmpty()) {
+            Text(
+                text = "Henüz kayıtlı iButton anahtarı yok. Yukarıdaki butonla Flipper'ın okuyucusunu " +
+                    "açıp bir anahtar okutun, senkronize olduktan sonra burada listelenecek.",
+                color = NeonGreen.copy(alpha = 0.45f),
+                modifier = Modifier.padding(top = 12.dp)
+            )
+        } else {
+            Text(
+                text = "KAYITLI ANAHTARLAR",
+                color = NeonGreen.copy(alpha = 0.6f),
+                modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
+            )
+            keys.forEach { key ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = key.path.nameWithoutExtension,
+                        color = NeonGreen,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+                    emulateButton(key)
+                }
+            }
+        }
+    }
+}
+
+private val GPIO_PINS = listOf(
+    FGpioPin.PC0, FGpioPin.PC1, FGpioPin.PC3, FGpioPin.PB2,
+    FGpioPin.PB3, FGpioPin.PA4, FGpioPin.PA6, FGpioPin.PA7
+)
+
+@Composable
+private fun GpioSection(gpioApi: GpioPanelApi) {
+    var selectedPin by remember { mutableStateOf(GPIO_PINS.first()) }
+    var mode by remember { mutableStateOf<FGpioPinMode?>(null) }
+    var pull by remember { mutableStateOf(FGpioInputPull.NONE) }
+    var lastReadValue by remember { mutableStateOf<Boolean?>(null) }
+    var status by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+
+    CyberSectionCard(
+        title = "🔌 GPIO",
+        subtitle = "Flipper'ın harici pin başlığını doğrudan kontrol edin. " +
+            "Pinler 3.3V mantık seviyesindedir ve 5V'a toleranslı DEĞİLDİR; " +
+            "harici devrenizi kontrol etmeden ÇIKIŞ moduna almayın."
+    ) {
+        Text("PİN SEÇ", color = NeonCyan.copy(alpha = 0.6f))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            GPIO_PINS.take(4).forEach { pin ->
+                PinChip(pin, selectedPin == pin) {
+                    selectedPin = pin
+                    mode = null
+                    lastReadValue = null
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            GPIO_PINS.drop(4).forEach { pin ->
+                PinChip(pin, selectedPin == pin) {
+                    selectedPin = pin
+                    mode = null
+                    lastReadValue = null
+                }
+            }
+        }
+
+        Text("MOD", color = NeonCyan.copy(alpha = 0.6f))
+        Row(
+            modifier = Modifier.padding(top = 6.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Button(
+                onClick = {
+                    scope.launch {
+                        val result = gpioApi.setPinMode(selectedPin, FGpioPinMode.OUTPUT)
+                        if (result.isSuccess) {
+                            mode = FGpioPinMode.OUTPUT
+                            status = "${selectedPin.name}: ÇIKIŞ moduna alındı"
+                        } else {
+                            status = "Hata: ${result.exceptionOrNull()?.message}"
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    backgroundColor = if (mode == FGpioPinMode.OUTPUT) NeonCyan else CyberCard,
+                    contentColor = if (mode == FGpioPinMode.OUTPUT) CyberBg else NeonCyan
+                )
+            ) { Text("ÇIKIŞ") }
+            Button(
+                onClick = {
+                    scope.launch {
+                        val result = gpioApi.setPinMode(selectedPin, FGpioPinMode.INPUT)
+                        if (result.isSuccess) {
+                            mode = FGpioPinMode.INPUT
+                            gpioApi.setInputPull(selectedPin, pull)
+                            status = "${selectedPin.name}: GİRİŞ moduna alındı"
+                        } else {
+                            status = "Hata: ${result.exceptionOrNull()?.message}"
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    backgroundColor = if (mode == FGpioPinMode.INPUT) NeonCyan else CyberCard,
+                    contentColor = if (mode == FGpioPinMode.INPUT) CyberBg else NeonCyan
+                )
+            ) { Text("GİRİŞ") }
+        }
+
+        if (mode == FGpioPinMode.OUTPUT) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(
+                    onClick = {
+                        scope.launch {
+                            val result = gpioApi.writePin(selectedPin, true)
+                            status = if (result.isSuccess) {
+                                "${selectedPin.name} = YÜKSEK (1)"
+                            } else {
+                                "Hata: ${result.exceptionOrNull()?.message}"
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+                ) { Text("YÜKSEK (1)") }
+                Button(
+                    onClick = {
+                        scope.launch {
+                            val result = gpioApi.writePin(selectedPin, false)
+                            status = if (result.isSuccess) {
+                                "${selectedPin.name} = DÜŞÜK (0)"
+                            } else {
+                                "Hata: ${result.exceptionOrNull()?.message}"
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(backgroundColor = CyberCard, contentColor = NeonGreen)
+                ) { Text("DÜŞÜK (0)") }
+            }
+        } else if (mode == FGpioPinMode.INPUT) {
+            Row(
+                modifier = Modifier.padding(bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf(
+                    FGpioInputPull.NONE to "YOK",
+                    FGpioInputPull.UP to "PULL-UP",
+                    FGpioInputPull.DOWN to "PULL-DOWN"
+                ).forEach { (pullOption, label) ->
+                    OutlinedButton(
+                        onClick = {
+                            pull = pullOption
+                            scope.launch { gpioApi.setInputPull(selectedPin, pullOption) }
+                        }
+                    ) {
+                        Text(label, color = if (pull == pullOption) NeonCyan else NeonCyan.copy(alpha = 0.4f))
+                    }
+                }
+            }
+            Button(
+                onClick = {
+                    scope.launch {
+                        val result = gpioApi.readPin(selectedPin)
+                        lastReadValue = result.getOrNull()
+                        status = if (result.isSuccess) {
+                            "${selectedPin.name} okundu"
+                        } else {
+                            "Hata: ${result.exceptionOrNull()?.message}"
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonCyan, contentColor = CyberBg)
+            ) { Text("🔎 OKU") }
+            lastReadValue?.let {
+                Text(
+                    text = "Değer: ${if (it) "YÜKSEK (1)" else "DÜŞÜK (0)"}",
+                    color = NeonCyan,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+
+        status?.let {
+            Text(it, color = NeonCyan.copy(alpha = 0.8f), modifier = Modifier.padding(top = 10.dp))
+        }
+    }
+}
+
+@Composable
+private fun PinChip(pin: FGpioPin, selected: Boolean, onClick: () -> Unit) {
+    if (selected) {
+        Button(
+            onClick = onClick,
+            colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+        ) { Text(pin.name) }
+    } else {
+        OutlinedButton(onClick = onClick) {
+            Text(pin.name, color = NeonGreen.copy(alpha = 0.6f))
+        }
     }
 }

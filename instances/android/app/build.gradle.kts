@@ -208,6 +208,8 @@ dependencies {
     implementation(projects.components.bridge.connection.feature.update.impl)
     implementation(projects.components.bridge.connection.feature.emulate.api)
     implementation(projects.components.bridge.connection.feature.emulate.impl)
+    implementation(projects.components.bridge.connection.feature.gpio.api)
+    implementation(projects.components.bridge.connection.feature.gpio.impl)
 
     implementation(projects.components.analytics.shake2report.api)
     if (IS_SENTRY_ENABLED) {

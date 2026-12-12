@@ -29,6 +29,10 @@ androidDependencies {
     implementation(projects.components.bridge.connection.feature.appstart.api)
     implementation(projects.components.bridge.connection.feature.provider.api)
     implementation(projects.components.bridge.connection.feature.common.api)
+    implementation(projects.components.bridge.connection.feature.gpio.api)
+    implementation(projects.components.bridge.connection.feature.emulate.api)
+    implementation(projects.components.bridge.dao.api)
+    implementation(projects.components.keyemulate.api)
     implementation(libs.kotlin.coroutines)
     implementation(libs.okio)
 

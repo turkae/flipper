@@ -108,6 +108,8 @@ include(
     ":components:bridge:connection:feature:update:impl",
     ":components:bridge:connection:feature:emulate:api",
     ":components:bridge:connection:feature:emulate:impl",
+    ":components:bridge:connection:feature:gpio:api",
+    ":components:bridge:connection:feature:gpio:impl",
 
     ":components:filemngr:util",
     ":components:filemngr:ui-components",
