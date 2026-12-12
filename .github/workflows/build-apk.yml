@@ -31,14 +31,14 @@ jobs:
           ORG_GRADLE_PROJECT_is_sentry_publish: 'false'
           ORG_GRADLE_PROJECT_is_metric_enabled: 'false'
           ORG_GRADLE_PROJECT_current_flavor_type: PROD
-        run: ./gradlew testDebugUnitTest --continue --stacktrace --no-daemon -Dorg.gradle.jvmargs="-Xmx6g"
+        run: ./gradlew testDebugUnitTest test --continue --stacktrace --no-daemon -Dorg.gradle.jvmargs="-Xmx6g"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: unit-test-reports
           path: |
-            **/build/test-results/testDebugUnitTest/*.xml
-            **/build/reports/tests/testDebugUnitTest/**
+            **/build/test-results/**/*.xml
+            **/build/reports/tests/**
           if-no-files-found: warn
       - name: Test sonuçlarını özetle
         if: always()
