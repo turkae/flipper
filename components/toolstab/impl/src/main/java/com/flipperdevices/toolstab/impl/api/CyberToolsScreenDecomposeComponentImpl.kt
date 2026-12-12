@@ -11,7 +11,9 @@ import com.flipperdevices.bridge.connection.feature.provider.api.FFeatureProvide
 import com.flipperdevices.bridge.connection.feature.provider.api.getSync
 import com.flipperdevices.bridge.connection.feature.emulate.api.model.EmulateConfig
 import com.flipperdevices.bridge.connection.feature.storage.api.FStorageFeatureApi
+import com.flipperdevices.bridge.connection.feature.storage.api.model.FileType
 import com.flipperdevices.bridge.dao.api.delegates.key.SimpleKeyApi
+import com.flipperdevices.bridge.dao.api.model.FlipperKey
 import com.flipperdevices.bridge.dao.api.model.FlipperKeyType
 import com.flipperdevices.core.FlipperStorageProvider
 import com.flipperdevices.keyemulate.api.KeyEmulateApi
@@ -23,6 +25,8 @@ import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
 import okio.Path.Companion.toPath
 import okio.buffer
+
+private const val BADUSB_FOLDER = "/ext/badusb"
 
 class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
     @Assisted private val componentContext: ComponentContext,
@@ -42,6 +46,15 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
                 sink.writeUtf8(content)
             }
             api.uploadApi().upload(pathOnFlipper = pathOnFlipper, fileOnAndroid = tempPath)
+        }
+    }
+
+    private suspend fun listBadUsbScripts(): Result<List<String>> {
+        val api = fFeatureProvider.getSync<FStorageFeatureApi>()
+            ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil veya depolama desteklenmiyor"))
+        return api.listingApi().ls(BADUSB_FOLDER).mapCatching { items ->
+            items.filter { it.fileType != FileType.DIR }
+                .map { "$BADUSB_FOLDER/${it.fileName}" }
         }
     }
 
@@ -86,17 +99,27 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
                 }
             },
             iButtonKeysFlow = simpleKeyApi.getExistKeysAsFlow(FlipperKeyType.I_BUTTON),
-            iButtonEmulateButton = { key ->
-                keyEmulateApi.ComposableEmulateButton(
-                    modifier = androidx.compose.ui.Modifier,
-                    emulateConfig = EmulateConfig(
-                        keyType = FlipperKeyType.I_BUTTON,
-                        keyPath = key.path
-                    ),
-                    isSynchronized = key.synchronized,
-                    componentContext = componentContext
-                )
-            }
+            iButtonEmulateButton = { key -> emulateButtonFor(FlipperKeyType.I_BUTTON, key) },
+            nfcKeysFlow = simpleKeyApi.getExistKeysAsFlow(FlipperKeyType.NFC),
+            nfcEmulateButton = { key -> emulateButtonFor(FlipperKeyType.NFC, key) },
+            rfidKeysFlow = simpleKeyApi.getExistKeysAsFlow(FlipperKeyType.RFID),
+            rfidEmulateButton = { key -> emulateButtonFor(FlipperKeyType.RFID, key) },
+            subGhzKeysFlow = simpleKeyApi.getExistKeysAsFlow(FlipperKeyType.SUB_GHZ),
+            subGhzEmulateButton = { key -> emulateButtonFor(FlipperKeyType.SUB_GHZ, key) },
+            onListBadUsbScripts = ::listBadUsbScripts
+        )
+    }
+
+    @Composable
+    private fun emulateButtonFor(keyType: FlipperKeyType, key: FlipperKey) {
+        keyEmulateApi.ComposableEmulateButton(
+            modifier = androidx.compose.ui.Modifier,
+            emulateConfig = EmulateConfig(
+                keyType = keyType,
+                keyPath = key.path
+            ),
+            isSynchronized = key.synchronized,
+            componentContext = componentContext
         )
     }
 

@@ -24,6 +24,7 @@ import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,7 +39,10 @@ import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioInputPull
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPin
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
 import com.flipperdevices.bridge.dao.api.model.FlipperKey
+import com.flipperdevices.rootscreen.api.LocalRootNavigation
+import com.flipperdevices.rootscreen.model.RootScreenConfig
 import com.flipperdevices.toolstab.impl.badusb.DuckyScriptValidator
+import com.flipperdevices.toolstab.impl.badusb.DuckyScriptTemplates
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
@@ -74,7 +78,17 @@ fun ComposableCyberToolsScreen(
     gpioApi: GpioPanelApi? = null,
     iButtonKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
     iButtonEmulateButton: @Composable (FlipperKey) -> Unit = {},
+    nfcKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
+    nfcEmulateButton: @Composable (FlipperKey) -> Unit = {},
+    rfidKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
+    rfidEmulateButton: @Composable (FlipperKey) -> Unit = {},
+    subGhzKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
+    subGhzEmulateButton: @Composable (FlipperKey) -> Unit = {},
+    onListBadUsbScripts: suspend () -> Result<List<String>> = {
+        Result.failure(IllegalStateException("Desteklenmiyor"))
+    },
 ) {
+    val rootNavigation = LocalRootNavigation.current
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -89,11 +103,45 @@ fun ComposableCyberToolsScreen(
             onLaunch = onLaunch,
             onOpenFileManager = onOpenFileManager,
             onUploadScript = onUploadScript,
+            onListScripts = onListBadUsbScripts,
+            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
         )
 
         Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
 
-        MarauderSection(onLaunch = onLaunch)
+        MarauderSection(
+            onLaunch = onLaunch,
+            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+        )
+
+        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+
+        SubGhzSection(
+            onLaunch = onLaunch,
+            keysFlow = subGhzKeysFlow,
+            emulateButton = subGhzEmulateButton,
+            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+        )
+
+        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+
+        NfcRfidSection(
+            title = "📶 NFC",
+            readLaunchAppName = "NFC",
+            onLaunch = onLaunch,
+            keysFlow = nfcKeysFlow,
+            emulateButton = nfcEmulateButton
+        )
+
+        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+
+        NfcRfidSection(
+            title = "📶 RFID (125 kHz)",
+            readLaunchAppName = "125 kHz RFID",
+            onLaunch = onLaunch,
+            keysFlow = rfidKeysFlow,
+            emulateButton = rfidEmulateButton
+        )
 
         Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
 
@@ -187,6 +235,8 @@ private fun BadUsbSection(
     onLaunch: suspend (String, String) -> Result<Unit>,
     onOpenFileManager: () -> Unit,
     onUploadScript: suspend (String, String) -> Result<Unit>,
+    onListScripts: suspend () -> Result<List<String>>,
+    onShowFlipperScreen: () -> Unit,
 ) {
     var scriptPath by remember { mutableStateOf("/ext/badusb/script.txt") }
     var scriptContent by remember { mutableStateOf("") }
@@ -194,7 +244,18 @@ private fun BadUsbSection(
     var issues by remember { mutableStateOf<List<DuckyScriptValidator.Issue>>(emptyList()) }
     var showConfirmDialog by remember { mutableStateOf(false) }
     var history by remember { mutableStateOf<List<BadUsbHistoryEntry>>(emptyList()) }
+    var existingScripts by remember { mutableStateOf<List<String>>(emptyList()) }
+    var scriptsError by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+
+    fun refreshScripts() {
+        scope.launch {
+            onListScripts().fold(
+                onSuccess = { existingScripts = it; scriptsError = null },
+                onFailure = { scriptsError = it.message }
+            )
+        }
+    }
 
     fun addHistory(message: String, isSuccess: Boolean) {
         history = (
@@ -219,11 +280,49 @@ private fun BadUsbSection(
         }
     }
 
+    LaunchedEffect(Unit) { refreshScripts() }
+
     CyberSectionCard(
         title = "⚡ BADUSB (USB / BT)",
         subtitle = "Flipper'daki Bad KB uygulamasını çalıştırır. BLE modu için önce Flipper'da eşleştirme yapın. " +
             "Yalnızca sahip olduğunuz veya test etmeye yetkili olduğunuz cihazlarda kullanın."
     ) {
+        TextButton(onClick = onShowFlipperScreen, modifier = Modifier.padding(bottom = 4.dp)) {
+            Text(
+                "📺 FLIPPER EKRANINI GÖSTER (eşleştirme / hedef seçimi için)",
+                color = NeonCyan
+            )
+        }
+
+        Text(
+            text = "/ext/badusb İÇİNDEKİ SCRIPTLER",
+            color = NeonGreen.copy(alpha = 0.6f),
+            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
+        )
+        if (existingScripts.isEmpty() && scriptsError == null) {
+            Text(
+                "Henüz script bulunamadı veya liste yüklenemedi.",
+                color = NeonGreen.copy(alpha = 0.4f)
+            )
+        }
+        scriptsError?.let {
+            Text("Liste alınamadı: $it", color = Color(0xFFFF6B6B).copy(alpha = 0.8f))
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            existingScripts.forEach { path ->
+                OutlinedButton(onClick = { scriptPath = path }) {
+                    Text(
+                        path.substringAfterLast('/'),
+                        color = if (scriptPath == path) NeonGreen else NeonGreen.copy(alpha = 0.5f)
+                    )
+                }
+            }
+            TextButton(onClick = { refreshScripts() }) { Text("↻", color = NeonCyan) }
+        }
+
         OutlinedTextField(
             value = scriptPath,
             onValueChange = { scriptPath = it },
@@ -232,6 +331,22 @@ private fun BadUsbSection(
             colors = cyberTextFieldColors(),
             modifier = Modifier.fillMaxWidth()
         )
+
+        Text(
+            text = "HAZIR ŞABLONLAR",
+            color = NeonGreen.copy(alpha = 0.6f),
+            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            DuckyScriptTemplates.all.forEach { template ->
+                OutlinedButton(
+                    onClick = {
+                        scriptContent = template.script
+                        issues = emptyList()
+                    }
+                ) { Text(template.label, color = NeonCyan) }
+            }
+        }
 
         Text(
             text = "SCRIPT İÇERİĞİ (Ducky Script)",
@@ -268,6 +383,7 @@ private fun BadUsbSection(
                             if (uploadResult.isSuccess) {
                                 status = "Yüklendi ✔ — çalıştırmak için onaylayın"
                                 addHistory("Yüklendi: $scriptPath", true)
+                                refreshScripts()
                                 showConfirmDialog = true
                             } else {
                                 val message = "Yükleme hatası: ${uploadResult.exceptionOrNull()?.message}"
@@ -370,6 +486,7 @@ private fun BadUsbSection(
 @Composable
 private fun MarauderSection(
     onLaunch: suspend (String, String) -> Result<Unit>,
+    onShowFlipperScreen: () -> Unit,
 ) {
     var appName by remember { mutableStateOf("WiFi Marauder") }
     var status by remember { mutableStateOf<String?>(null) }
@@ -379,6 +496,12 @@ private fun MarauderSection(
         title = "📡 WIFI MARAUDER",
         subtitle = "WiFi Dev Board'daki companion uygulamasını başlatır. Uygulama adı sürüme göre değişebilir."
     ) {
+        TextButton(onClick = onShowFlipperScreen, modifier = Modifier.padding(bottom = 4.dp)) {
+            Text(
+                "📺 FLIPPER EKRANINI GÖSTER (canlı HUD + D-Pad ile uzaktan kumanda)",
+                color = NeonCyan
+            )
+        }
         OutlinedTextField(
             value = appName,
             onValueChange = { appName = it },
@@ -456,6 +579,142 @@ private fun IButtonSection(
         } else {
             Text(
                 text = "KAYITLI ANAHTARLAR",
+                color = NeonGreen.copy(alpha = 0.6f),
+                modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
+            )
+            keys.forEach { key ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = key.path.nameWithoutExtension,
+                        color = NeonGreen,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+                    emulateButton(key)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubGhzSection(
+    onLaunch: suspend (String, String) -> Result<Unit>,
+    keysFlow: Flow<List<FlipperKey>>,
+    emulateButton: @Composable (FlipperKey) -> Unit,
+    onShowFlipperScreen: () -> Unit,
+) {
+    var status by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val keys by keysFlow.collectAsState(initial = emptyList())
+
+    CyberSectionCard(
+        title = "📶 SUB-GHZ TAKTİK MERKEZİ",
+        subtitle = "Kayıtlı .sub sinyallerini tek dokunuşla yayınlayın. Frekans Analizörü ve " +
+            "Oku/Oku RAW modları Flipper'ın kendi Sub-GHz menüsündedir; aşağıdaki butonla uygulamayı " +
+            "açıp canlı ekran üzerinden telefondan seçebilirsiniz."
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(bottom = 10.dp)
+        ) {
+            Button(
+                onClick = {
+                    scope.launch {
+                        status = "Başlatılıyor…"
+                        val result = onLaunch("Sub-GHz", "")
+                        status = if (result.isSuccess) {
+                            "Flipper'da Sub-GHz uygulaması açıldı ✔"
+                        } else {
+                            "Hata: ${result.exceptionOrNull()?.message}"
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+            ) { Text("▶ UYGULAMAYI AÇ") }
+            TextButton(onClick = onShowFlipperScreen) {
+                Text("📺 CANLI EKRAN", color = NeonCyan)
+            }
+        }
+        status?.let {
+            Text(it, color = NeonGreen.copy(alpha = 0.8f), modifier = Modifier.padding(bottom = 8.dp))
+        }
+
+        if (keys.isEmpty()) {
+            Text(
+                text = "Henüz senkronize edilmiş Sub-GHz (.sub) kaydı yok.",
+                color = NeonGreen.copy(alpha = 0.45f)
+            )
+        } else {
+            Text(
+                text = "KAYITLI SİNYALLER",
+                color = NeonGreen.copy(alpha = 0.6f),
+                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+            )
+            keys.forEach { key ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = key.path.nameWithoutExtension,
+                        color = NeonGreen,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+                    emulateButton(key)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NfcRfidSection(
+    title: String,
+    readLaunchAppName: String,
+    onLaunch: suspend (String, String) -> Result<Unit>,
+    keysFlow: Flow<List<FlipperKey>>,
+    emulateButton: @Composable (FlipperKey) -> Unit,
+) {
+    var status by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val keys by keysFlow.collectAsState(initial = emptyList())
+
+    CyberSectionCard(
+        title = title,
+        subtitle = "Kayıtlı kartları UID/protokolüyle listeleyin. Emüle Et butonu durdurana kadar " +
+            "aktif kalır - basılı tutmaya gerek yoktur."
+    ) {
+        Button(
+            onClick = {
+                scope.launch {
+                    status = "Başlatılıyor…"
+                    val result = onLaunch(readLaunchAppName, "")
+                    status = if (result.isSuccess) {
+                        "Flipper'da $readLaunchAppName uygulaması açıldı ✔"
+                    } else {
+                        "Hata: ${result.exceptionOrNull()?.message}"
+                    }
+                }
+            },
+            colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+        ) { Text("📟 KART OKU") }
+        status?.let {
+            Text(it, color = NeonGreen.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp))
+        }
+
+        if (keys.isEmpty()) {
+            Text(
+                text = "Henüz kayıtlı kart yok. Yukarıdaki butonla okuyucuyu açıp bir kart okutun, " +
+                    "senkronize olduktan sonra burada listelenecek.",
+                color = NeonGreen.copy(alpha = 0.45f),
+                modifier = Modifier.padding(top = 12.dp)
+            )
+        } else {
+            Text(
+                text = "KAYITLI KARTLAR",
                 color = NeonGreen.copy(alpha = 0.6f),
                 modifier = Modifier.padding(top = 14.dp, bottom = 4.dp)
             )
