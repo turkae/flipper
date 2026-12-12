@@ -1,8 +1,10 @@
 package com.flipperdevices.info.impl.api
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.arkivanov.decompose.ComponentContext
 import com.flipperdevices.core.ui.lifecycle.viewModelWithFactory
 import com.flipperdevices.info.impl.compose.screens.ComposableFullDeviceInfoScreen
