@@ -23,9 +23,6 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: (Tanı) toolstab:impl görev listesi
-        continue-on-error: true
-        run: ./gradlew :components:toolstab:impl:tasks --all --no-daemon | grep -i test || true
       - name: Unit testleri çalıştır
         id: unit_tests
         continue-on-error: true
@@ -34,7 +31,12 @@ jobs:
           ORG_GRADLE_PROJECT_is_sentry_publish: 'false'
           ORG_GRADLE_PROJECT_is_metric_enabled: 'false'
           ORG_GRADLE_PROJECT_current_flavor_type: PROD
-        run: ./gradlew testDebugUnitTest test --continue --stacktrace --no-daemon -Dorg.gradle.jvmargs="-Xmx6g"
+        # testDebugUnitTest: salt Android kütüphane modülleri.
+        # test: salt Kotlin/JVM modülleri.
+        # allTests: Kotlin Multiplatform modülleri (örn. toolstab:impl) için
+        # tüm target'ların testlerini birleştiren toplu görev — :tasks çıktısı
+        # ile doğrulandı (bkz. commit mesajı).
+        run: ./gradlew testDebugUnitTest test allTests --continue --stacktrace --no-daemon -Dorg.gradle.jvmargs="-Xmx6g"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
