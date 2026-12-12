@@ -108,7 +108,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.FILE_MANAGER,
                     title = "DOSYA YÖNETİCİSİ",
-                    subtitle = "Sub-GHz • NFC • RFID",
+                    subtitle = "Tüm SD kart • .fap başlat",
                     accent = SignalCyan,
                     onClick = onOpenArchiveQuick
                 )

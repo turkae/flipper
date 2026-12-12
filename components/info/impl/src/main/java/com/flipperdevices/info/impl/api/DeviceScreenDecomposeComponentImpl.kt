@@ -8,6 +8,7 @@ import com.arkivanov.decompose.value.Value
 import com.flipperdevices.bottombar.handlers.ResetTabDecomposeHandler
 import com.flipperdevices.core.di.AppGraph
 import com.flipperdevices.deeplink.model.Deeplink
+import com.flipperdevices.filemanager.main.api.FileManagerDecomposeComponent
 import com.flipperdevices.info.api.screen.DeviceScreenDecomposeComponent
 import com.flipperdevices.info.impl.model.DeviceScreenNavigationConfig
 import com.flipperdevices.settings.api.SettingsDecomposeComponent
@@ -18,6 +19,7 @@ import com.flipperdevices.ui.decompose.popOr
 import com.flipperdevices.ui.decompose.popToRoot
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
+import okio.Path.Companion.toPath
 import uk.kulikov.metro.assisted.ContributesAssistedFactory
 
 @ContributesAssistedFactory(AppGraph::class, DeviceScreenDecomposeComponent.Factory::class)
@@ -28,7 +30,8 @@ class DeviceScreenDecomposeComponentImpl @AssistedInject constructor(
     @Assisted private val onDeeplink: (Deeplink.BottomBar) -> Unit,
     private val settingsFactory: SettingsDecomposeComponent.Factory,
     private val updateFactory: UpdateScreenDecomposeComponent.Factory,
-    private val fullInfoDecomposeComponentFactory: FullInfoDecomposeComponent.Factory
+    private val fullInfoDecomposeComponentFactory: FullInfoDecomposeComponent.Factory,
+    private val fileManagerFactory: FileManagerDecomposeComponent.Factory
 ) : DeviceScreenDecomposeComponent<DeviceScreenNavigationConfig>(),
     ComponentContext by componentContext,
     ResetTabDecomposeHandler {
@@ -63,6 +66,12 @@ class DeviceScreenDecomposeComponentImpl @AssistedInject constructor(
         DeviceScreenNavigationConfig.Options -> settingsFactory(
             componentContext,
             onBack = { navigation.popOr(onBack::invoke) }
+        )
+
+        DeviceScreenNavigationConfig.FileManager -> fileManagerFactory(
+            componentContext = componentContext,
+            onBack = { navigation.popOr(onBack::invoke) },
+            initialPath = "/".toPath()
         )
     }
 

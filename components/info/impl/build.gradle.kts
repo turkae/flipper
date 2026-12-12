@@ -50,6 +50,8 @@ androidDependencies {
     implementation(projects.components.bridge.connection.feature.rpcinfo.api)
     implementation(projects.components.bridge.connection.feature.rpcstats.api)
 
+    implementation(projects.components.filemngr.main.api)
+
     // Core deps
     implementation(libs.ktx)
     implementation(libs.annotations)
@@ -58,6 +60,7 @@ androidDependencies {
 
     implementation(libs.bundles.decompose)
     implementation(libs.bundles.essenty)
+    implementation(libs.okio)
 
     implementation(libs.kotlin.serialization.json)
     implementation(libs.kotlin.coroutines)

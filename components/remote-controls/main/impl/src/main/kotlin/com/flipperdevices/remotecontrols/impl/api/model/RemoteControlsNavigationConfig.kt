@@ -8,6 +8,9 @@ import kotlinx.serialization.Serializable
 @Stable
 sealed interface RemoteControlsNavigationConfig {
     @Serializable
+    data object UniversalRemote : RemoteControlsNavigationConfig
+
+    @Serializable
     data object SelectCategory : RemoteControlsNavigationConfig
 
     @Serializable

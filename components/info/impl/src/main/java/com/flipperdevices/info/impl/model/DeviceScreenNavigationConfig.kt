@@ -15,4 +15,7 @@ sealed class DeviceScreenNavigationConfig {
 
     @Serializable
     data object Options : DeviceScreenNavigationConfig()
+
+    @Serializable
+    data object FileManager : DeviceScreenNavigationConfig()
 }

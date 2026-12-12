@@ -20,6 +20,11 @@ androidDependencies {
     implementation(projects.components.bridge.dao.api)
     implementation(projects.components.keyemulate.api)
     implementation(projects.components.infrared.utils)
+    implementation(projects.components.core.storage)
+
+    implementation(projects.components.bridge.connection.feature.provider.api)
+    implementation(projects.components.bridge.connection.feature.storage.api)
+    implementation(projects.components.bridge.connection.feature.emulate.api)
 
     implementation(projects.components.deeplink.api)
 
@@ -45,6 +50,8 @@ androidDependencies {
 
     implementation(libs.kotlin.serialization.json)
     implementation(libs.ktor.client)
+    implementation(libs.kotlin.immutable.collections)
+    implementation(libs.okio)
 
     implementation(libs.decompose)
     implementation(libs.kotlin.coroutines)

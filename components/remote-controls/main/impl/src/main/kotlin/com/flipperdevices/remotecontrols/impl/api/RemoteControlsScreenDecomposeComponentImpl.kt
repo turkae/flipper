@@ -16,6 +16,7 @@ import com.flipperdevices.remotecontrols.api.CategoriesScreenDecomposeComponent
 import com.flipperdevices.remotecontrols.api.InfraredsScreenDecomposeComponent
 import com.flipperdevices.remotecontrols.api.RemoteControlsScreenDecomposeComponent
 import com.flipperdevices.remotecontrols.api.SetupScreenDecomposeComponent
+import com.flipperdevices.remotecontrols.api.UniversalRemoteScreenDecomposeComponent
 import com.flipperdevices.remotecontrols.grid.remote.api.RemoteGridScreenDecomposeComponent
 import com.flipperdevices.remotecontrols.grid.remote.api.model.ServerRemoteControlParam
 import com.flipperdevices.remotecontrols.impl.api.model.RemoteControlsNavigationConfig
@@ -38,6 +39,7 @@ class RemoteControlsScreenDecomposeComponentImpl @AssistedInject constructor(
     private val infraredsScreenDecomposeComponentFactory: InfraredsScreenDecomposeComponent.Factory,
     private val remoteGridComponentFactory: RemoteGridScreenDecomposeComponent.Factory,
     private val editorKeyFactory: KeyEditDecomposeComponent.Factory,
+    private val universalRemoteScreenDecomposeComponentFactory: UniversalRemoteScreenDecomposeComponent.Factory,
     private val metricApi: MetricApi
 ) : RemoteControlsScreenDecomposeComponent<RemoteControlsNavigationConfig>(),
     ComponentContext by componentContext {
@@ -45,7 +47,7 @@ class RemoteControlsScreenDecomposeComponentImpl @AssistedInject constructor(
     override val stack = childStack(
         source = navigation,
         serializer = RemoteControlsNavigationConfig.serializer(),
-        initialConfiguration = RemoteControlsNavigationConfig.SelectCategory,
+        initialConfiguration = RemoteControlsNavigationConfig.UniversalRemote,
         handleBackButton = true,
         childFactory = ::child,
     )
@@ -55,10 +57,20 @@ class RemoteControlsScreenDecomposeComponentImpl @AssistedInject constructor(
         config: RemoteControlsNavigationConfig,
         componentContext: ComponentContext
     ): DecomposeComponent = when (config) {
+        is RemoteControlsNavigationConfig.UniversalRemote -> {
+            universalRemoteScreenDecomposeComponentFactory(
+                componentContext = componentContext,
+                onBack = onBack::invoke,
+                onOpenAdvancedWizard = {
+                    navigation.pushNew(RemoteControlsNavigationConfig.SelectCategory)
+                }
+            )
+        }
+
         is RemoteControlsNavigationConfig.SelectCategory -> {
             categoriesScreenDecomposeComponentFactory(
                 componentContext = componentContext,
-                onBackClick = onBack::invoke,
+                onBackClick = { navigation.popOr(onBack::invoke) },
                 onCategoryClick = { deviceCategoryId, categoryName ->
                     val configuration = RemoteControlsNavigationConfig.Brands(
                         deviceCategoryId,

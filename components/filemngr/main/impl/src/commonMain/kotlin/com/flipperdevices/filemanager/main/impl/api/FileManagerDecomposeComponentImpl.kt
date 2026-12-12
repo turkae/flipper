@@ -1,5 +1,8 @@
 package com.flipperdevices.filemanager.main.impl.api
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
@@ -7,10 +10,13 @@ import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.router.stack.replaceCurrent
 import com.flipperdevices.core.di.AppGraph
+import com.flipperdevices.core.ui.lifecycle.viewModelWithFactoryWithoutRemember
 import com.flipperdevices.filemanager.editor.api.FileManagerEditorDecomposeComponent
 import com.flipperdevices.filemanager.listing.api.FilesDecomposeComponent
 import com.flipperdevices.filemanager.main.api.FileManagerDecomposeComponent
+import com.flipperdevices.filemanager.main.impl.composable.ComposableFapLaunchBanner
 import com.flipperdevices.filemanager.main.impl.model.FileManagerNavigationConfig
+import com.flipperdevices.filemanager.main.impl.viewmodel.FapLaunchViewModel
 import com.flipperdevices.filemanager.search.api.SearchDecomposeComponent
 import com.flipperdevices.filemanager.transfer.api.TransferDecomposeComponent
 import com.flipperdevices.filemanager.transfer.api.model.TransferType
@@ -20,8 +26,11 @@ import com.flipperdevices.ui.decompose.findComponentByConfig
 import com.flipperdevices.ui.decompose.popOr
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.Provider
 import okio.Path
 import uk.kulikov.metro.assisted.ContributesAssistedFactory
+
+private const val FAP_EXTENSION = "fap"
 
 @Suppress("LongParameterList")
 @ContributesAssistedFactory(AppGraph::class, FileManagerDecomposeComponent.Factory::class)
@@ -32,9 +41,14 @@ class FileManagerDecomposeComponentImpl @AssistedInject constructor(
     private val filesDecomposeComponentFactory: FilesDecomposeComponent.Factory,
     private val searchDecomposeComponentFactory: SearchDecomposeComponent.Factory,
     private val editorDecomposeComponentFactory: FileManagerEditorDecomposeComponent.Factory,
-    private val transferDecomposeComponentFactory: TransferDecomposeComponent.Factory
+    private val transferDecomposeComponentFactory: TransferDecomposeComponent.Factory,
+    private val fapLaunchViewModelFactory: Provider<FapLaunchViewModel>
 ) : FileManagerDecomposeComponent<FileManagerNavigationConfig>(),
     ComponentContext by componentContext {
+
+    private val fapLaunchViewModel = viewModelWithFactoryWithoutRemember("fapLaunchViewModel") {
+        fapLaunchViewModelFactory.invoke()
+    }
 
     override val stack = childStack(
         source = navigation,
@@ -43,6 +57,16 @@ class FileManagerDecomposeComponentImpl @AssistedInject constructor(
         handleBackButton = true,
         childFactory = ::child,
     )
+
+    @Composable
+    override fun Render() {
+        super.Render()
+        val fapLaunchState by fapLaunchViewModel.state.collectAsState()
+        ComposableFapLaunchBanner(
+            state = fapLaunchState,
+            onConsumed = fapLaunchViewModel::consumeEvent
+        )
+    }
 
     @Suppress("LongMethod")
     private fun child(
@@ -57,8 +81,14 @@ class FileManagerDecomposeComponentImpl @AssistedInject constructor(
                 pathChangedCallback = {
                     navigation.replaceCurrent(FileManagerNavigationConfig.FileTree(it))
                 },
-                fileSelectedCallback = {
-                    navigation.pushNew(FileManagerNavigationConfig.Edit(it))
+                fileSelectedCallback = { selectedPath ->
+                    if (selectedPath.name.substringAfterLast('.', "")
+                            .equals(FAP_EXTENSION, ignoreCase = true)
+                    ) {
+                        fapLaunchViewModel.launch(selectedPath)
+                    } else {
+                        navigation.pushNew(FileManagerNavigationConfig.Edit(selectedPath))
+                    }
                 },
                 moveToCallback = { fullPaths ->
                     navigation.pushNew(

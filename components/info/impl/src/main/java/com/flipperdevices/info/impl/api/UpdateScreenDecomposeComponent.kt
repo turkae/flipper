@@ -12,7 +12,6 @@ import com.flipperdevices.bottombar.handlers.ResetTabDecomposeHandler
 import com.flipperdevices.core.preference.pb.HardwareColor
 import com.flipperdevices.core.ui.lifecycle.viewModelWithFactory
 import com.flipperdevices.deeplink.model.Deeplink
-import com.flipperdevices.deeplink.model.DeeplinkBottomBarTab
 import com.flipperdevices.info.impl.compose.screens.ComposableDeviceInfoScreen
 import com.flipperdevices.info.impl.model.DeviceScreenNavigationConfig
 import com.flipperdevices.info.impl.viewmodel.AlarmViewModel
@@ -121,7 +120,7 @@ class UpdateScreenDecomposeComponent @AssistedInject constructor(
                 onDeeplink(Deeplink.BottomBar.ToolsTab.OpenCyberTools)
             },
             onOpenArchiveQuick = {
-                onDeeplink(Deeplink.BottomBar.OpenTab(DeeplinkBottomBarTab.ARCHIVE))
+                navigator.pushToFront(DeviceScreenNavigationConfig.FileManager)
             }
         )
     }
