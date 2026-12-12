@@ -125,8 +125,8 @@ private val darkPallet = FlipperPallet(
 
     divider12 = Color(0xFF616161),
     channelFirmwareReleaseCandidate = Color(0xFFAA69FA),
-    bottomBarSelected = Color(0xFFE5E5E5),
-    bottomBarBackground = Color(0xFF1C1C1C),
+    bottomBarSelected = Color(0xFF39FF88),
+    bottomBarBackground = Color(0xFF0B0F10),
     disableSwitch = Color(0xFF616161),
     backgroundDialog = Color(0xFF303030),
     notificationCard = Color(0xFF616161),

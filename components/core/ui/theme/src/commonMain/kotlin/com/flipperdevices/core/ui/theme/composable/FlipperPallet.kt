@@ -78,13 +78,18 @@ data class FlipperPallet(
 
     val placeholder: Color
 ) {
-    val accent: Color = Color(0xFFFF8200)
-    val accentSecond: Color = Color(0xFF589DFF)
+    // Cyber/hacker theme accents, replacing the stock Flipper orange.
+    // Picked to keep roughly the same luminance as the orange they replace
+    // (so any hardcoded light/dark text paired with these elsewhere keeps
+    // working), while reading as clearly "cyber": a green-teal primary and
+    // a cyan secondary, matching the Komuta Merkezi / Siber Araçlar accents.
+    val accent: Color = Color(0xFF14C98C)
+    val accentSecond: Color = Color(0xFF32E8FF)
     val onError: Color = Color(0xFFF63F3F)
     val onErrorBorder: Color = onError.copy(alpha = 0.3f)
     val onErrorBackground: Color = onError.copy(alpha = 0.1f)
 
-    val bottomBarSelectedFlipperStatus: Color = Color(0xFF919191)
+    val bottomBarSelectedFlipperStatus: Color = Color(0xFF14C98C)
     val bottomBarUnselected: Color = Color(0xFFAAAAAA)
     val bottomBarTabBackground: Color = Color(0xFFE9E9E9)
     val bottomBarUnsupported: Color = Color(0xFFF63F3F)
