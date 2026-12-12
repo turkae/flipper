@@ -59,14 +59,14 @@ class FGpioFeatureApiImpl @AssistedInject constructor(
         info { "#readPin pin=$pin" }
         return rpcFeatureApi.requestOnce(
             Main(gpio_read_pin = ReadPin(pin = pin.toWire())).wrapToRequest()
-        ).mapCatching { requireNotNull(it.gpio_read_pin_response).value_ != 0u }
+        ).mapCatching { requireNotNull(it.gpio_read_pin_response).value_ != 0 }
     }
 
     override suspend fun writePin(pin: FGpioPin, value: Boolean): Result<Unit> {
         info { "#writePin pin=$pin value=$value" }
         return rpcFeatureApi.requestOnce(
             Main(
-                gpio_write_pin = WritePin(pin = pin.toWire(), value = if (value) 1u else 0u)
+                gpio_write_pin = WritePin(pin = pin.toWire(), value_ = if (value) 1 else 0)
             ).wrapToRequest()
         ).map { }
     }
@@ -104,6 +104,7 @@ class FGpioFeatureApiImpl @AssistedInject constructor(
     private fun GpioPinMode.fromWire(): FGpioPinMode = when (this) {
         GpioPinMode.OUTPUT -> FGpioPinMode.OUTPUT
         GpioPinMode.INPUT -> FGpioPinMode.INPUT
+        is GpioPinMode.Unrecognized -> FGpioPinMode.INPUT
     }
 
     private fun FGpioInputPull.toWire(): GpioInputPull = when (this) {
@@ -120,6 +121,7 @@ class FGpioFeatureApiImpl @AssistedInject constructor(
     private fun GpioOtgMode.fromWire(): FGpioOtgMode = when (this) {
         GpioOtgMode.OFF -> FGpioOtgMode.OFF
         GpioOtgMode.ON -> FGpioOtgMode.ON
+        is GpioOtgMode.Unrecognized -> FGpioOtgMode.OFF
     }
 
     @AssistedFactory
