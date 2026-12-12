@@ -17,12 +17,22 @@ private const val DEVICE_VERSION_TYPE_RC_REGEX = "^\\d+\\.\\d+\\.\\d+-rc"
 private const val DEVICE_VERSION_TYPE_RELEASE_REGEX = "^\\d+\\.\\d+\\.\\d+"
 private const val DEVICE_VERSION_DATE_INDEX = 3
 
+// Custom-firmware build markers that must never be classified as RELEASE/UNKNOWN:
+// an unrecognized branch string being treated as UNKNOWN makes the update card force
+// an official-firmware update offer, which would let a user overwrite a custom
+// firmware (e.g. Momentum, whose GATT version string looks like "1.5.1-mntm-012").
+private val CUSTOM_FIRMWARE_MARKERS = listOf("mntm", "momentum")
+
 @ContributesBinding(AppGraph::class, binding<FirmwareVersionBuilderApi>())
 class FirmwareVersionBuilderApiImpl @Inject constructor() : FirmwareVersionBuilderApi {
     override fun getFirmwareChannel(branch: String): FirmwareChannel {
         val preparedBranch = branch.trim().lowercase()
         if (preparedBranch == DEVICE_VERSION_TYPE_DEV) {
             return FirmwareChannel.DEV
+        }
+
+        if (CUSTOM_FIRMWARE_MARKERS.any { preparedBranch.contains(it) }) {
+            return FirmwareChannel.CUSTOM
         }
 
         if (DEVICE_VERSION_TYPE_RC_REGEX.toRegex() matches preparedBranch) {

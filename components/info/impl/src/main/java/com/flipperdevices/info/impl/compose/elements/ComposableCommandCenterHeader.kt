@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.sp
 import com.flipperdevices.info.impl.model.DeviceStatus
 import kotlin.math.roundToInt
 
-private val NeonGreen = Color(0xFF39FF88)
-private val NeonCyan = Color(0xFF32E8FF)
-private val NeonRed = Color(0xFFFF3B5C)
-private val CyberBg = Color(0xFF05080A)
-private val CyberBg2 = Color(0xFF0C1114)
+private val NeonGreen = Color(0xFF00FF88)
+private val NeonCyan = Color(0xFF00E5FF)
+private val NeonRed = Color(0xFFFF3355)
+private val CyberBg = Color(0xFF06090D)
+private val CyberBg2 = Color(0xFF0D131A)
 
 /**
  * Flipper'ın varsayılan turuncu üst barının yerine geçen, tamamen koyu/neon

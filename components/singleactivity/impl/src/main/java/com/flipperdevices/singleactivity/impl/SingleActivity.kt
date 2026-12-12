@@ -3,7 +3,9 @@ package com.flipperdevices.singleactivity.impl
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -70,7 +72,10 @@ class SingleActivity : AppCompatActivity(), LogTagProvider {
             "Create new activity with hashcode: ${this.hashCode()} " + "and intent ${intent.toFullString()}"
         }
 
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+        )
 
         val root = rootComponentFactory(
             componentContext = defaultComponentContext(),

@@ -63,6 +63,22 @@ class FirmwareVersionBuildHelperTest(
                     version = "532082f3 1784 10-07-2022",
                     buildDate = null
                 )
+            ),
+            arrayOf(
+                "a1b2c3d4 1.5.1-mntm-012 1234 01-01-2024",
+                FirmwareVersion(
+                    channel = FirmwareChannel.CUSTOM,
+                    version = "1.5.1-mntm-012",
+                    buildDate = "01-01-2024"
+                )
+            ),
+            arrayOf(
+                "a1b2c3d4 MOMENTUM-RC 1234 01-01-2024",
+                FirmwareVersion(
+                    channel = FirmwareChannel.CUSTOM,
+                    version = "MOMENTUM-RC",
+                    buildDate = "01-01-2024"
+                )
             )
         )
     }

@@ -20,6 +20,7 @@ import com.flipperdevices.updater.card.helpers.StorageExistHelper
 import com.flipperdevices.updater.card.helpers.UpdateCardHelper
 import com.flipperdevices.updater.card.helpers.UpdateOfferProviderApi
 import com.flipperdevices.updater.model.FirmwareChannel
+import com.flipperdevices.updater.model.FirmwareVersion
 import com.flipperdevices.updater.model.UpdateCardState
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -140,14 +141,7 @@ class UpdateCardViewModel @AssistedInject constructor(
                 updateChanelFlow,
                 deeplinkFlow
             ) { flipperFirmwareVersion, isFlashExist, isAlwaysUpdate, updateChannel, deeplink ->
-                val newUpdateChannel = if (
-                    updateChannel == null && flipperFirmwareVersion != null
-                ) {
-                    flipperFirmwareVersion.channel
-                } else {
-                    updateChannel
-                }
-
+                val newUpdateChannel = resolveUpdateChannel(flipperFirmwareVersion, updateChannel)
                 return@combine UpdateCardHelper(
                     newUpdateChannel,
                     isFlashExist,
@@ -169,6 +163,20 @@ class UpdateCardViewModel @AssistedInject constructor(
             deeplink: Deeplink.BottomBar.DeviceTab.WebUpdate?
         ): UpdateCardViewModel
     }
+}
+
+/**
+ * A detected custom firmware (e.g. Momentum, whose GATT version string contains "mntm")
+ * must never be overridden by a stale/default channel preference: offering an
+ * official-firmware update on top of it would let the user overwrite it by mistake.
+ */
+internal fun resolveUpdateChannel(
+    flipperFirmwareVersion: FirmwareVersion?,
+    storedChannelPreference: FirmwareChannel?
+): FirmwareChannel? = when {
+    flipperFirmwareVersion?.channel == FirmwareChannel.CUSTOM -> FirmwareChannel.CUSTOM
+    storedChannelPreference == null && flipperFirmwareVersion != null -> flipperFirmwareVersion.channel
+    else -> storedChannelPreference
 }
 
 private fun SelectedChannel.toFirmwareChannel(): FirmwareChannel? = when (this) {

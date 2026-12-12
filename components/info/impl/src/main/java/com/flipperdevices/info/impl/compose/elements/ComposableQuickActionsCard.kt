@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.Text
@@ -19,16 +20,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flipperdevices.core.ui.ktx.clickableRipple
 
-private val NeonGreen = Color(0xFF39FF88)
-private val NeonCyan = Color(0xFF32E8FF)
+private val TelemetryGreen = Color(0xFF00FF88)
+private val SignalCyan = Color(0xFF00E5FF)
 private val NeonPurple = Color(0xFFB46CFF)
 private val NeonAmber = Color(0xFFFFC14D)
-private val CyberBg = Color(0xFF0B0F10)
+private val CyberBg = Color(0xFF0D131A)
+private val CyberFrame = Color(0xFF1B2A38)
 
 /**
- * "Komuta Merkezi" ızgarası: Flipper/Momentum'un ana işlevlerine tek
- * dokunuşla erişim. Alt menüleri gezmeye gerek kalmadan doğrudan hedefe
- * atlar; hiçbir işlevsellik kaldırılmaz, sadece erişim kısayollanır.
+ * Hızlı erişim ızgarası: Flipper/Momentum'un ana işlevlerine tek dokunuşla
+ * erişim. Alt menüleri gezmeye gerek kalmadan doğrudan hedefe atlar;
+ * hiçbir işlevsellik kaldırılmaz, sadece erişim kısayollanır.
+ *
+ * Başlık kasıtlı olarak yoktur: ekranın üstündeki ComposableCommandCenterHeader
+ * zaten "KOMUTA MERKEZİ" etiketini taşıyor, aynı başlığı burada tekrarlamıyoruz.
  */
 @Composable
 fun ComposableQuickActionsCard(
@@ -46,12 +51,12 @@ fun ComposableQuickActionsCard(
             .padding(horizontal = 14.dp),
         shape = RoundedCornerShape(12.dp),
         backgroundColor = CyberBg,
-        border = BorderStroke(1.dp, NeonGreen.copy(alpha = 0.5f))
+        border = BorderStroke(1.dp, CyberFrame)
     ) {
         Column(Modifier.padding(14.dp)) {
             Text(
-                text = "KOMUTA MERKEZİ",
-                color = NeonGreen.copy(alpha = 0.7f),
+                text = "HIZLI ERİŞİM",
+                color = TelemetryGreen.copy(alpha = 0.7f),
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 10.dp)
@@ -59,18 +64,18 @@ fun ComposableQuickActionsCard(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "📡",
+                    icon = TacticalIcon.INFRARED,
                     title = "KIZILÖTESİ",
                     subtitle = "TV • Klima",
-                    accent = NeonGreen,
+                    accent = TelemetryGreen,
                     onClick = onOpenInfraredQuick
                 )
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "⚡",
+                    icon = TacticalIcon.CYBER_TOOLS,
                     title = "SİBER ARAÇLAR",
                     subtitle = "BadUSB • Marauder",
-                    accent = NeonCyan,
+                    accent = SignalCyan,
                     onClick = onOpenCyberToolsQuick
                 )
             }
@@ -80,7 +85,7 @@ fun ComposableQuickActionsCard(
             ) {
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "🖥️",
+                    icon = TacticalIcon.REMOTE_SCREEN,
                     title = "UZAKTAN KUMANDA",
                     subtitle = "Ekranı kontrol et",
                     accent = NeonPurple,
@@ -88,7 +93,7 @@ fun ComposableQuickActionsCard(
                 )
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "⚙️",
+                    icon = TacticalIcon.SETTINGS,
                     title = "AYARLAR",
                     subtitle = "Tema • Bildirim",
                     accent = NeonAmber,
@@ -101,18 +106,18 @@ fun ComposableQuickActionsCard(
             ) {
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "🗂️",
+                    icon = TacticalIcon.FILE_MANAGER,
                     title = "DOSYA YÖNETİCİSİ",
                     subtitle = "Sub-GHz • NFC • RFID",
-                    accent = NeonCyan,
+                    accent = SignalCyan,
                     onClick = onOpenArchiveQuick
                 )
                 QuickActionButton(
                     modifier = Modifier.weight(1f),
-                    emoji = "🛰️",
+                    icon = TacticalIcon.DEVICE_MANAGEMENT,
                     title = "CİHAZ YÖNETİMİ",
                     subtitle = "Bellenim • Donanım",
-                    accent = NeonGreen,
+                    accent = TelemetryGreen,
                     onClick = onOpenDeviceManagementQuick
                 )
             }
@@ -122,7 +127,7 @@ fun ComposableQuickActionsCard(
 
 @Composable
 private fun QuickActionButton(
-    emoji: String,
+    icon: TacticalIcon,
     title: String,
     subtitle: String,
     accent: Color,
@@ -136,7 +141,11 @@ private fun QuickActionButton(
             .padding(vertical = 16.dp, horizontal = 8.dp),
         horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
     ) {
-        Text(text = emoji, fontSize = 24.sp)
+        ComposableTacticalIcon(
+            icon = icon,
+            color = accent,
+            modifier = Modifier.size(24.dp)
+        )
         Text(
             text = title,
             color = accent,
