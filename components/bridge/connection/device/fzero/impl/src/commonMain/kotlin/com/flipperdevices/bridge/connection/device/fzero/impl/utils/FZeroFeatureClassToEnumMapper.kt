@@ -8,6 +8,7 @@ import com.flipperdevices.bridge.connection.feature.devicecolor.api.FDeviceColor
 import com.flipperdevices.bridge.connection.feature.emulate.api.FEmulateFeatureApi
 import com.flipperdevices.bridge.connection.feature.getinfo.api.FGattInfoFeatureApi
 import com.flipperdevices.bridge.connection.feature.getinfo.api.FGetInfoFeatureApi
+import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioFeatureApi
 import com.flipperdevices.bridge.connection.feature.protocolversion.api.FSdkVersionFeatureApi
 import com.flipperdevices.bridge.connection.feature.protocolversion.api.FVersionFeatureApi
 import com.flipperdevices.bridge.connection.feature.restartrpc.api.FRestartRpcFeatureApi
@@ -49,6 +50,7 @@ object FZeroFeatureClassToEnumMapper {
             FDeviceFeature.SCREEN_UNLOCK -> FScreenUnlockFeatureApi::class
             FDeviceFeature.UPDATE -> FUpdateFeatureApi::class
             FDeviceFeature.EMULATE -> FEmulateFeatureApi::class
+            FDeviceFeature.GPIO -> FGpioFeatureApi::class
         }
     }
 
