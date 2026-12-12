@@ -29,8 +29,10 @@ import com.flipperdevices.wearable.sync.handheld.api.SyncWearableApi
 import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.binding
 
@@ -71,6 +73,14 @@ class SynchronizationTaskBuilder @Inject constructor(
 }
 
 private const val START_SYNCHRONIZATION_PERCENT = 0.01f
+
+// Hard ceiling on a single synchronization attempt. Without this, a stalled
+// BLE write/notify (device connected but unresponsive) hangs the RPC call
+// forever with no exception and no state change, leaving the UI stuck on
+// "Synchronizing" indefinitely. Hitting this throws TimeoutCancellationException,
+// which the enclosing FOneTimeExecutionBleTask catches and uses to recover
+// (reset to Finished -> isLaunched=false), so the user can retry.
+private const val SYNCHRONIZATION_TIMEOUT_MS = 120_000L
 
 class SynchronizationTaskImpl(
     private val featureProvider: FFeatureProvider,
@@ -155,29 +165,38 @@ class SynchronizationTaskImpl(
         info { "#startInternal" }
         val mfKey32check = scope.async { checkMfKey32Safe(storageFeatureApi.md5Api()) }
         try {
-            progressTracker.onProgress(
-                current = START_SYNCHRONIZATION_PERCENT,
-                detail = SynchronizationTask.SynchronizationStartedProgressDetail
-            )
-            launch(
-                storageFeatureApi = storageFeatureApi,
-                progressTracker = DetailedProgressWrapperTracker(
-                    min = START_SYNCHRONIZATION_PERCENT,
-                    max = 1.0f,
-                    progressListener = progressTracker
+            withTimeout(SYNCHRONIZATION_TIMEOUT_MS) {
+                progressTracker.onProgress(
+                    current = START_SYNCHRONIZATION_PERCENT,
+                    detail = SynchronizationTask.SynchronizationStartedProgressDetail
                 )
-            )
-            progressTracker.onProgress(
-                current = 1.0f,
-                detail = SynchronizationTask.SynchronizationFinishedProgressDetail
-            )
-            mfKey32check.await()
+                launch(
+                    storageFeatureApi = storageFeatureApi,
+                    progressTracker = DetailedProgressWrapperTracker(
+                        min = START_SYNCHRONIZATION_PERCENT,
+                        max = 1.0f,
+                        progressListener = progressTracker
+                    )
+                )
+                progressTracker.onProgress(
+                    current = 1.0f,
+                    detail = SynchronizationTask.SynchronizationFinishedProgressDetail
+                )
+                mfKey32check.await()
+            }
         } catch (
             @Suppress("SwallowedException")
             restartException: RestartSynchronizationException
         ) {
             info { "Synchronization request restart" }
             startInternal(scope, storageFeatureApi, progressTracker)
+        } catch (timeoutException: TimeoutCancellationException) {
+            error(timeoutException) {
+                "Synchronization stalled (no response from device within " +
+                    "${SYNCHRONIZATION_TIMEOUT_MS}ms), aborting so UI can recover"
+            }
+            mfKey32check.cancel()
+            throw timeoutException
         }
     }
 
