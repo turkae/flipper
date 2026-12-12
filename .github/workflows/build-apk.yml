@@ -23,6 +23,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+      - name: (Tanı) toolstab:impl görev listesi
+        continue-on-error: true
+        run: ./gradlew :components:toolstab:impl:tasks --all --no-daemon | grep -i test || true
       - name: Unit testleri çalıştır
         id: unit_tests
         continue-on-error: true
