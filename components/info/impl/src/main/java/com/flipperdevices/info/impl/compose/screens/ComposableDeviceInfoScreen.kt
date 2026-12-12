@@ -71,6 +71,7 @@ fun ComposableDeviceInfoScreen(
     onStartUpdateRequest: (UpdateRequest) -> Unit,
     onOpenInfraredQuick: () -> Unit,
     onOpenCyberToolsQuick: () -> Unit,
+    onOpenArchiveQuick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var refreshRequested: Boolean by remember { mutableStateOf(false) }
@@ -102,7 +103,9 @@ fun ComposableDeviceInfoScreen(
                         onOpenInfraredQuick = onOpenInfraredQuick,
                         onOpenCyberToolsQuick = onOpenCyberToolsQuick,
                         onOpenScreenStreaming = onOpenRemoteControl,
-                        onOpenOptions = onOpenOptions
+                        onOpenOptions = onOpenOptions,
+                        onOpenArchiveQuick = onOpenArchiveQuick,
+                        onOpenDeviceManagementQuick = onOpenFullDeviceInfo
                     )
                     updaterCardApi.ComposableUpdaterCard(
                         modifier = Modifier.padding(top = 14.dp),

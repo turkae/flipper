@@ -36,6 +36,8 @@ fun ComposableQuickActionsCard(
     onOpenCyberToolsQuick: () -> Unit,
     onOpenScreenStreaming: () -> Unit,
     onOpenOptions: () -> Unit,
+    onOpenArchiveQuick: () -> Unit,
+    onOpenDeviceManagementQuick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -91,6 +93,27 @@ fun ComposableQuickActionsCard(
                     subtitle = "Tema • Bildirim",
                     accent = NeonAmber,
                     onClick = onOpenOptions
+                )
+            }
+            Row(
+                modifier = Modifier.padding(top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                QuickActionButton(
+                    modifier = Modifier.weight(1f),
+                    emoji = "🗂️",
+                    title = "DOSYA YÖNETİCİSİ",
+                    subtitle = "Sub-GHz • NFC • RFID",
+                    accent = NeonCyan,
+                    onClick = onOpenArchiveQuick
+                )
+                QuickActionButton(
+                    modifier = Modifier.weight(1f),
+                    emoji = "🛰️",
+                    title = "CİHAZ YÖNETİMİ",
+                    subtitle = "Bellenim • Donanım",
+                    accent = NeonGreen,
+                    onClick = onOpenDeviceManagementQuick
                 )
             }
         }
