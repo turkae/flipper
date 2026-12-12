@@ -23,6 +23,31 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Unit testleri çalıştır
+        id: unit_tests
+        continue-on-error: true
+        env:
+          ORG_GRADLE_PROJECT_is_google_feature: 'false'
+          ORG_GRADLE_PROJECT_is_sentry_publish: 'false'
+          ORG_GRADLE_PROJECT_is_metric_enabled: 'false'
+          ORG_GRADLE_PROJECT_current_flavor_type: PROD
+        run: ./gradlew testDebugUnitTest --continue --stacktrace --no-daemon -Dorg.gradle.jvmargs="-Xmx6g"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-reports
+          path: |
+            **/build/test-results/testDebugUnitTest/*.xml
+            **/build/reports/tests/testDebugUnitTest/**
+          if-no-files-found: warn
+      - name: Test sonuçlarını özetle
+        if: always()
+        run: |
+          total=$(grep -rohE 'tests="[0-9]+"' --include="*.xml" . 2>/dev/null | grep -oE '[0-9]+' | awk '{s+=$1} END {print s+0}')
+          failed=$(grep -rohE 'failures="[0-9]+"' --include="*.xml" . 2>/dev/null | grep -oE '[0-9]+' | awk '{s+=$1} END {print s+0}')
+          errored=$(grep -rohE 'errors="[0-9]+"' --include="*.xml" . 2>/dev/null | grep -oE '[0-9]+' | awk '{s+=$1} END {print s+0}')
+          echo "### Unit Test Sonuçları" >> "$GITHUB_STEP_SUMMARY"
+          echo "Toplam: $total, Başarısız: $failed, Hatalı: $errored" >> "$GITHUB_STEP_SUMMARY"
       - name: Debug APK
         env:
           ORG_GRADLE_PROJECT_is_google_feature: 'false'
