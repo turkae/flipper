@@ -201,9 +201,10 @@ private fun TelemetryBadgeRow(deviceInfo: FlipperBasicInfo, isConnected: Boolean
         if (firmwareVersion != null) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
                 TelemetryBadge(text = firmwareVersion.version)
-                if (firmwareVersion.buildDate != null) {
+                val buildDate = firmwareVersion.buildDate
+                if (buildDate != null) {
                     TelemetryBadge(
-                        text = firmwareVersion.buildDate,
+                        text = buildDate,
                         modifier = Modifier.padding(start = 6.dp)
                     )
                 }
