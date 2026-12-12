@@ -14,16 +14,22 @@ import com.flipperdevices.bridge.connection.transport.ble.impl.utils.BLEConnecti
 import com.flipperdevices.bridge.connection.transport.ble.impl.utils.BleConstants
 import com.flipperdevices.bridge.connection.transport.common.api.FInternalTransportConnectionStatus
 import com.flipperdevices.bridge.connection.transport.common.api.FTransportConnectionStatusListener
+import com.flipperdevices.core.log.LogTagProvider
+import com.flipperdevices.core.log.error
 import com.flipperdevices.core.log.info
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import no.nordicsemi.android.kotlin.ble.client.main.callback.ClientBleGatt
 
 class BleDeviceConnectionApiImpl(
     private val context: Context,
     private val bleApiWithSerialFactory: FBleApiWithSerialFactory,
     private val connectionHelper: BLEConnectionDeviceHelper
-) : BleDeviceConnectionApi {
+) : BleDeviceConnectionApi, LogTagProvider {
+    override val TAG = "BleDeviceConnectionApi"
 
     override suspend fun connect(
         scope: CoroutineScope,
@@ -57,6 +63,29 @@ class BleDeviceConnectionApiImpl(
             info { "Device failed to connect, so throw exception" }
             throw FailedConnectToDeviceException()
         }
+
+        // From here on, `device` holds a live native GATT handle. If anything
+        // below fails (bonding timeout, service discovery timeout, or any
+        // other exception), that handle must be explicitly torn down --
+        // otherwise it leaks: the OS keeps the GATT connection open even
+        // though this attempt is abandoned, and the next connect attempt for
+        // the same device can then fail or hang because the native BLE stack
+        // only allows a handful of concurrent GATT connections.
+        try {
+            return connectAfterLink(scope, device, config, listener)
+        } catch (throwable: Throwable) {
+            error(throwable) { "Connect attempt failed after link-level connect, releasing GATT" }
+            closeDeviceSafely(device)
+            throw throwable
+        }
+    }
+
+    private suspend fun connectAfterLink(
+        scope: CoroutineScope,
+        device: ClientBleGatt,
+        config: FBleDeviceConnectionConfig,
+        listener: FTransportConnectionStatusListener
+    ): FBleApi {
         listener.onStatusUpdate(FInternalTransportConnectionStatus.Pairing)
 
         info { "Wait for bonding ${BleConstants.PAIR_TIME_MS}" }
@@ -96,6 +125,27 @@ class BleDeviceConnectionApiImpl(
                 client = device,
                 statusListener = listener
             )
+        }
+    }
+
+    /**
+     * Best-effort GATT teardown for an abandoned connect attempt. Must never
+     * throw: this runs from a catch block that is already propagating the
+     * real failure, and must not be left half-done if the caller gets
+     * cancelled while this is cleaning up (NonCancellable).
+     */
+    private suspend fun closeDeviceSafely(device: ClientBleGatt) {
+        withContext(NonCancellable) {
+            try {
+                device.disconnect()
+            } catch (throwable: Throwable) {
+                error(throwable) { "Failed to disconnect abandoned GATT link, closing anyway" }
+            }
+            try {
+                device.close()
+            } catch (throwable: Throwable) {
+                error(throwable) { "Failed to close abandoned GATT link" }
+            }
         }
     }
 }
