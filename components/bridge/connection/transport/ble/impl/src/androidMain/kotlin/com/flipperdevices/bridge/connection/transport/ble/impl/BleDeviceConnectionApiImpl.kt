@@ -16,6 +16,7 @@ import com.flipperdevices.bridge.connection.transport.common.api.FInternalTransp
 import com.flipperdevices.bridge.connection.transport.common.api.FTransportConnectionStatusListener
 import com.flipperdevices.core.log.info
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 
 class BleDeviceConnectionApiImpl(
@@ -64,8 +65,19 @@ class BleDeviceConnectionApiImpl(
         }
         info { "Bonding completed!" }
 
-        device.requestMtu(BleConstants.MAX_MTU)
-        device.discoverServices()
+        info { "Request MTU with ${BleConstants.REQUEST_MTU_TIME_MS} timeout..." }
+        try {
+            withTimeout(BleConstants.REQUEST_MTU_TIME_MS) {
+                device.requestMtu(BleConstants.MAX_MTU)
+            }
+        } catch (timeout: TimeoutCancellationException) {
+            info { "Request MTU timed out, continue with the device's default MTU" }
+        }
+
+        info { "Discover services with ${BleConstants.DISCOVER_SERVICES_TIME_MS} timeout..." }
+        withTimeout(BleConstants.DISCOVER_SERVICES_TIME_MS) {
+            device.discoverServices()
+        }
 
         val serialConfig = config.serialConfig
         return if (serialConfig == null) {
