@@ -360,40 +360,40 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
         fwInstall = FwInstall(
             background = FwInstallBackground(
                 primary = FwInstallBackgroundPrimary(
-                    default = Color(0xFFFF8200),
+                    default = Color(0xFF14C98C),
                     disabled = Color(0xFF666666)
                 ),
                 secondary = FwInstallBackgroundSecondary(
-                    default = Color(0xFF804100),
+                    default = Color(0xFF0B6B4D),
                     disabled = Color(0xFF333333)
                 ),
                 tertiary = FwInstallBackgroundTertiary(
-                    default = Color(0xFF190D00),
+                    default = Color(0xFF053828),
                     disabled = Color(0xFF333333)
                 )
             ),
             text = FwInstallText(
-                default = Color(0xFFFF8200),
+                default = Color(0xFF14C98C),
                 onColor = Color(0xFFFFFFFF),
                 disabled = Color(0xFF666666)
             ),
             icon = FwInstallIcon(
-                default = Color(0xFFFF8200),
+                default = Color(0xFF14C98C),
                 onColor = Color(0xFFFFFFFF),
                 disabled = Color(0xFF666666)
             ),
             border = FwInstallBorder(
                 primary = FwInstallBorderPrimary(
-                    default = Color(0xFFFF8200),
+                    default = Color(0xFF14C98C),
                     disabled = Color(0xFF666666)
                 ),
                 color = Color(0xFFFFFFFF),
                 secondary = FwInstallBorderSecondary(
-                    default = Color(0xFF804100),
+                    default = Color(0xFF0B6B4D),
                     disabled = Color(0xFF333333)
                 ),
                 tertiary = FwInstallBorderTertiary(
-                    default = Color(0xFF190D00),
+                    default = Color(0xFF053828),
                     disabled = Color(0xFF333333)
                 )
             )
@@ -505,39 +505,39 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
         brand = ActionBrand(
             background = BrandBackground(
                 primary = BrandBackgroundPrimary(
-                    default = Color(0xFFFF8200),
+                    default = Color(0xFF14C98C),
                     disabled = Color(0xFF666666)
                 ),
                 secondary = BrandBackgroundSecondary(
-                    default = Color(0xFF804100),
+                    default = Color(0xFF0B6B4D),
                     disabled = Color(0xFF333333)
                 ),
                 tertiary = BrandBackgroundTertiary(
-                    default = Color(0xFF492502),
+                    default = Color(0xFF053828),
                     disabled = Color(0xFF333333)
                 )
             ),
             text = BrandText(
-                default = Color(0xFFFF8200),
+                default = Color(0xFF14C98C),
                 onColor = Color(0xFFFFFFFF),
                 disabled = Color(0xFF666666)
             ),
             border = BrandBorder(
                 primary = BrandBorderPrimary(
-                    default = Color(0xFFFF8200),
+                    default = Color(0xFF14C98C),
                     disabled = Color(0xFF666666)
                 ),
                 secondary = BrandBorderSecondary(
-                    default = Color(0xFF804100),
+                    default = Color(0xFF0B6B4D),
                     disabled = Color(0xFF666666)
                 ),
                 tertiary = BrandBorderTertiary(
-                    default = Color(0xFF492502),
+                    default = Color(0xFF053828),
                     tertiary = Color(0xFF333333)
                 )
             ),
             icon = BrandIcon(
-                default = Color(0xFFFF8200),
+                default = Color(0xFF14C98C),
                 onColor = Color(0xFFFFFFFF),
                 disabled = Color(0xFF666666)
             )
@@ -762,9 +762,9 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
             secondary = Color(0xFF999999)
         ),
         brand = IllustrationBrand(
-            primary = Color(0xFFFF8200),
-            secondary = Color(0xFF804100),
-            tertiary = Color(0xFF190D00)
+            primary = Color(0xFF14C98C),
+            secondary = Color(0xFF0B6B4D),
+            tertiary = Color(0xFF053828)
         ),
         blue = IllustrationBlue(
             primary = Color(0xFF8BACFF),
@@ -961,9 +961,9 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
             whiteOnColor = Color(0xFFFFFFFF)
         ),
         brand = IconBrand(
-            primary = Color(0xFFFF8200),
-            secondary = Color(0xFF804100),
-            tertiary = Color(0xFF492502)
+            primary = Color(0xFF14C98C),
+            secondary = Color(0xFF0B6B4D),
+            tertiary = Color(0xFF053828)
         ),
         blue = IconBlue(
             primary = Color(0xFF589DFF),

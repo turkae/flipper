@@ -133,10 +133,10 @@ data class FlipperPallet(
 
     val actionOnFlipperEnable: Color = Color(0xFF589DFF)
     val actionOnFlipperProgress: Color = Color(0xFF89B9FE)
-    val actionOnFlipperSubGhzEnable: Color = Color(0xFFFF8200)
-    val actionOnFlipperSubGhzProgress: Color = Color(0xFFFEA64B)
-    val actionOnFlipperInfraredEnable: Color = Color(0xFFFF8200)
-    val actionOnFlipperInfraredProgress: Color = Color(0xFFFEA64B)
+    val actionOnFlipperSubGhzEnable: Color = Color(0xFF14C98C)
+    val actionOnFlipperSubGhzProgress: Color = Color(0xFF7FE4C6)
+    val actionOnFlipperInfraredEnable: Color = Color(0xFF14C98C)
+    val actionOnFlipperInfraredProgress: Color = Color(0xFF7FE4C6)
 
     val forgetFlipper: Color = Color(0xFFF63F3F)
     val progressBarGray: Color = Color(0xFFAAAAAA)
@@ -158,7 +158,7 @@ data class FlipperPallet(
     val bubbleEmulateBackground: Color = Color(0xFFC1C1C1)
     val bubbleEmulate: Color = Color(0xFFFFFFFF)
 
-    val shareSheetBackgroundAction: Color = Color(0xFFFF8200)
+    val shareSheetBackgroundAction: Color = Color(0xFF32E8FF)
 
     val fapHubIndicationColor: Color = Color(0xFFFFFFFF)
     val fapScreenshotBorder: Color = Color(0xFF000000)
