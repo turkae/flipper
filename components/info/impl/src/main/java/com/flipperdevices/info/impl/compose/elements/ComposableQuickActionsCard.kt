@@ -21,17 +21,21 @@ import com.flipperdevices.core.ui.ktx.clickableRipple
 
 private val NeonGreen = Color(0xFF39FF88)
 private val NeonCyan = Color(0xFF32E8FF)
+private val NeonPurple = Color(0xFFB46CFF)
+private val NeonAmber = Color(0xFFFFC14D)
 private val CyberBg = Color(0xFF0B0F10)
 
 /**
- * Ana ekrandaki "tek dokunuş" hızlı eylemler kartı:
- * Kızılötesi (TV/Klima kumandaları) ve Siber Araçlar (BadUSB/WiFi Marauder)
- * için doğrudan ilgili ekrana atlar.
+ * "Komuta Merkezi" ızgarası: Flipper/Momentum'un ana işlevlerine tek
+ * dokunuşla erişim. Alt menüleri gezmeye gerek kalmadan doğrudan hedefe
+ * atlar; hiçbir işlevsellik kaldırılmaz, sadece erişim kısayollanır.
  */
 @Composable
 fun ComposableQuickActionsCard(
     onOpenInfraredQuick: () -> Unit,
     onOpenCyberToolsQuick: () -> Unit,
+    onOpenScreenStreaming: () -> Unit,
+    onOpenOptions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -44,7 +48,7 @@ fun ComposableQuickActionsCard(
     ) {
         Column(Modifier.padding(14.dp)) {
             Text(
-                text = "HIZLI EYLEMLER",
+                text = "KOMUTA MERKEZİ",
                 color = NeonGreen.copy(alpha = 0.7f),
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -55,7 +59,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     emoji = "📡",
                     title = "KIZILÖTESİ",
-                    subtitle = "TV • Klima • Kumanda",
+                    subtitle = "TV • Klima",
                     accent = NeonGreen,
                     onClick = onOpenInfraredQuick
                 )
@@ -66,6 +70,27 @@ fun ComposableQuickActionsCard(
                     subtitle = "BadUSB • Marauder",
                     accent = NeonCyan,
                     onClick = onOpenCyberToolsQuick
+                )
+            }
+            Row(
+                modifier = Modifier.padding(top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                QuickActionButton(
+                    modifier = Modifier.weight(1f),
+                    emoji = "🖥️",
+                    title = "UZAKTAN KUMANDA",
+                    subtitle = "Ekranı kontrol et",
+                    accent = NeonPurple,
+                    onClick = onOpenScreenStreaming
+                )
+                QuickActionButton(
+                    modifier = Modifier.weight(1f),
+                    emoji = "⚙️",
+                    title = "AYARLAR",
+                    subtitle = "Tema • Bildirim",
+                    accent = NeonAmber,
+                    onClick = onOpenOptions
                 )
             }
         }
@@ -88,19 +113,19 @@ private fun QuickActionButton(
             .padding(vertical = 16.dp, horizontal = 8.dp),
         horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
     ) {
-        Text(text = emoji, fontSize = 26.sp)
+        Text(text = emoji, fontSize = 24.sp)
         Text(
             text = title,
             color = accent,
             fontWeight = FontWeight.Bold,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp)
         )
         Text(
             text = subtitle,
             color = accent.copy(alpha = 0.6f),
-            fontSize = 11.sp,
+            fontSize = 10.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 2.dp)
         )
