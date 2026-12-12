@@ -15,6 +15,7 @@ import com.flipperdevices.ui.decompose.DecomposeOnBackParameter
 import com.flipperdevices.ui.decompose.popOr
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
+import okio.Path.Companion.toPath
 import uk.kulikov.metro.assisted.ContributesAssistedFactory
 
 @Suppress("LongParameterList")
@@ -43,7 +44,8 @@ class SettingsDecomposeComponentImpl @AssistedInject constructor(
     ): DecomposeComponent = when (config) {
         SettingsNavigationConfig.FileManager -> fileManagerComponentFactory(
             componentContext = componentContext,
-            onBack = { navigation.popOr(onBack::invoke) }
+            onBack = { navigation.popOr(onBack::invoke) },
+            initialPath = "/".toPath()
         )
 
         SettingsNavigationConfig.Main -> mainComponentFactory(

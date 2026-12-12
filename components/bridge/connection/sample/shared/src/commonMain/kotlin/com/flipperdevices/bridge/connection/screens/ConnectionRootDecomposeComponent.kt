@@ -16,6 +16,7 @@ import com.flipperdevices.ui.decompose.DecomposeComponent
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import okio.Path.Companion.toPath
 
 class ConnectionRootDecomposeComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
@@ -56,7 +57,8 @@ class ConnectionRootDecomposeComponent @AssistedInject constructor(
 
         ConnectionRootConfig.FileManager -> fileManagerDecomposeComponent(
             componentContext = componentContext,
-            onBack = navigation::pop
+            onBack = navigation::pop,
+            initialPath = "/".toPath()
         )
     }
 
