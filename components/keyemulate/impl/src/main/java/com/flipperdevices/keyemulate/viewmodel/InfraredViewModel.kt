@@ -43,6 +43,7 @@ class InfraredViewModel @Inject constructor(
     fDeviceOrchestrator
 ) {
     override val TAG = "InfraredViewModel"
+    override val requiresInfraredEmulationCapability: Boolean = true
 
     override suspend fun onStartEmulateInternal(
         scope: CoroutineScope,

@@ -60,6 +60,13 @@ abstract class EmulateViewModel(
 
     protected val vibrator = ContextCompat.getSystemService(application, Vibrator::class.java)
 
+    /**
+     * Only the infrared key type depends on a dedicated firmware capability flag
+     * (`isInfraredEmulationSupported`). Sub-GHz/NFC/RFID/iButton emulation must not be
+     * disabled because of it, so only [InfraredViewModel] overrides this to true.
+     */
+    protected open val requiresInfraredEmulationCapability: Boolean = false
+
     fun getEmulateButtonStateFlow(): StateFlow<EmulateButtonState> = emulateButtonStateFlow
 
     open fun onStartEmulate(
@@ -168,9 +175,13 @@ abstract class EmulateViewModel(
                 .map { status -> status as? FFeatureStatus.Supported<FEmulateFeatureApi> }
                 .map { status -> status?.featureApi }
                 .flatMapLatest { feature ->
-                    feature?.isInfraredEmulationSupported ?: flowOf(false)
+                    if (!requiresInfraredEmulationCapability) {
+                        flowOf(true)
+                    } else {
+                        feature?.isInfraredEmulationSupported ?: flowOf(false)
+                    }
                 },
-        ) { versionInformation, connectionState, synchronizationState, isInfraredEmulationSupported ->
+        ) { versionInformation, connectionState, synchronizationState, isEmulationCapabilitySupported ->
 
             return@combine if (connectionState is FDeviceConnectStatus.Disconnected) {
                 EmulateButtonState.Disabled(DisableButtonReason.NOT_CONNECTED)
@@ -180,7 +191,7 @@ abstract class EmulateViewModel(
                 EmulateButtonState.Loading(LoadingState.CONNECTING)
             } else if (synchronizationState is SynchronizationState.InProgress) {
                 EmulateButtonState.Loading(LoadingState.SYNCING)
-            } else if (!isInfraredEmulationSupported) {
+            } else if (!isEmulationCapabilitySupported) {
                 EmulateButtonState.Disabled(DisableButtonReason.UPDATE_FLIPPER)
             } else {
                 EmulateButtonState.Inactive()
