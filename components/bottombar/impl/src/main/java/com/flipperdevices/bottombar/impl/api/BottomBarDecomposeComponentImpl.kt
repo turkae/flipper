@@ -40,7 +40,6 @@ import com.flipperdevices.toolstab.api.ToolsDecomposeComponent
 import com.flipperdevices.ui.decompose.DecomposeComponent
 import com.flipperdevices.ui.decompose.DecomposeOnBackParameter
 import com.flipperdevices.ui.decompose.findChildByConfig
-import com.flipperdevices.ui.decompose.findComponentByConfig
 import com.flipperdevices.ui.decompose.popOr
 import com.flipperdevices.unhandledexception.api.UnhandledExceptionRenderApi
 import dev.zacsweers.metro.Assisted
@@ -199,28 +198,34 @@ class BottomBarDecomposeComponentImpl @AssistedInject constructor(
             }
 
             is Deeplink.BottomBar.DeviceTab -> {
-                val instance = stack.findComponentByConfig(BottomBarTabConfig.Device::class)
+                val child = stack.findChildByConfig(BottomBarTabConfig.Device::class)
+                val instance = child?.instance
                 if (instance == null || instance !is DeviceScreenDecomposeComponent<*>) {
                     navigation.bringToFront(BottomBarTabConfig.Device(deeplink))
                 } else {
+                    navigation.bringToFront(child.configuration)
                     instance.handleDeeplink(deeplink)
                 }
             }
 
             is Deeplink.BottomBar.ToolsTab -> {
-                val instance = stack.findComponentByConfig(BottomBarTabConfig.Tools::class)
+                val child = stack.findChildByConfig(BottomBarTabConfig.Tools::class)
+                val instance = child?.instance
                 if (instance == null || instance !is ToolsDecomposeComponent<*>) {
                     navigation.bringToFront(BottomBarTabConfig.Tools(deeplink))
                 } else {
+                    navigation.bringToFront(child.configuration)
                     instance.handleDeeplink(deeplink)
                 }
             }
 
             is Deeplink.BottomBar.AppsTab -> {
-                val instance = stack.findComponentByConfig(BottomBarTabConfig.Apps::class)
+                val child = stack.findChildByConfig(BottomBarTabConfig.Apps::class)
+                val instance = child?.instance
                 if (instance == null || instance !is FapHubDecomposeComponent<*>) {
                     navigation.bringToFront(BottomBarTabConfig.Apps(deeplink))
                 } else {
+                    navigation.bringToFront(child.configuration)
                     instance.handleDeeplink(deeplink)
                 }
             }

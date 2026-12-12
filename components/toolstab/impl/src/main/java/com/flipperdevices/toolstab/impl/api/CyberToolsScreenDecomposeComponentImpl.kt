@@ -10,8 +10,10 @@ import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
 import com.flipperdevices.bridge.connection.feature.provider.api.FFeatureProvider
 import com.flipperdevices.bridge.connection.feature.provider.api.getSync
 import com.flipperdevices.bridge.connection.feature.emulate.api.model.EmulateConfig
+import com.flipperdevices.bridge.connection.feature.storage.api.FStorageFeatureApi
 import com.flipperdevices.bridge.dao.api.delegates.key.SimpleKeyApi
 import com.flipperdevices.bridge.dao.api.model.FlipperKeyType
+import com.flipperdevices.core.FlipperStorageProvider
 import com.flipperdevices.keyemulate.api.KeyEmulateApi
 import com.flipperdevices.toolstab.impl.composable.screens.ComposableCyberToolsScreen
 import com.flipperdevices.toolstab.impl.composable.screens.GpioPanelApi
@@ -20,19 +22,36 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
 import okio.Path.Companion.toPath
+import okio.buffer
 
 class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
     @Assisted private val componentContext: ComponentContext,
     @Assisted private val onBack: () -> Unit,
+    @Assisted private val onOpenFileManager: () -> Unit,
     private val fFeatureProvider: FFeatureProvider,
     private val simpleKeyApi: SimpleKeyApi,
     private val keyEmulateApi: KeyEmulateApi,
+    private val storageProvider: FlipperStorageProvider,
 ) : ScreenDecomposeComponent(componentContext) {
+
+    private suspend fun uploadScript(pathOnFlipper: String, content: String): Result<Unit> {
+        val api = fFeatureProvider.getSync<FStorageFeatureApi>()
+            ?: return Result.failure(IllegalStateException("Flipper'a bağlı değil veya depolama desteklenmiyor"))
+        return storageProvider.useTemporaryFile { tempPath ->
+            storageProvider.fileSystem.sink(tempPath).buffer().use { sink ->
+                sink.writeUtf8(content)
+            }
+            api.uploadApi().upload(pathOnFlipper = pathOnFlipper, fileOnAndroid = tempPath)
+        }
+    }
+
     @Composable
     @Suppress("NonSkippableComposable")
     override fun Render() {
         ComposableCyberToolsScreen(
             onBack = onBack,
+            onOpenFileManager = onOpenFileManager,
+            onUploadScript = ::uploadScript,
             onLaunch = { appName, args ->
                 val api = fFeatureProvider.getSync<FAppStartFeatureApi>()
                 if (api == null) {
@@ -86,6 +105,7 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
         operator fun invoke(
             componentContext: ComponentContext,
             onBack: () -> Unit,
+            onOpenFileManager: () -> Unit,
         ): CyberToolsScreenDecomposeComponentImpl
     }
 }

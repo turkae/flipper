@@ -31,8 +31,11 @@ androidDependencies {
     implementation(projects.components.bridge.connection.feature.common.api)
     implementation(projects.components.bridge.connection.feature.gpio.api)
     implementation(projects.components.bridge.connection.feature.emulate.api)
+    implementation(projects.components.bridge.connection.feature.storage.api)
+    implementation(projects.components.core.storage)
     implementation(projects.components.bridge.dao.api)
     implementation(projects.components.keyemulate.api)
+    implementation(projects.components.filemngr.main.api)
     implementation(libs.kotlin.coroutines)
     implementation(libs.okio)
 
@@ -41,4 +44,8 @@ androidDependencies {
 
     implementation(libs.bundles.decompose)
     implementation(libs.kotlin.immutable.collections)
+}
+
+androidHostTestDependencies {
+    implementation(libs.junit)
 }

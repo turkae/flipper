@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.AlertDialog
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Card
@@ -35,9 +37,13 @@ import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioInputPull
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPin
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
 import com.flipperdevices.bridge.dao.api.model.FlipperKey
+import com.flipperdevices.toolstab.impl.badusb.DuckyScriptValidator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private val NeonGreen = Color(0xFF39FF88)
 private val NeonCyan = Color(0xFF32E8FF)
@@ -60,6 +66,10 @@ fun ComposableCyberToolsScreen(
     onBack: () -> Unit,
     onLaunch: suspend (appName: String, args: String) -> Result<Unit>,
     modifier: Modifier = Modifier,
+    onOpenFileManager: () -> Unit = {},
+    onUploadScript: suspend (pathOnFlipper: String, content: String) -> Result<Unit> = { _, _ ->
+        Result.failure(IllegalStateException("Desteklenmiyor"))
+    },
     gpioApi: GpioPanelApi? = null,
     iButtonKeysFlow: Flow<List<FlipperKey>> = emptyFlow(),
     iButtonEmulateButton: @Composable (FlipperKey) -> Unit = {},
@@ -73,7 +83,11 @@ fun ComposableCyberToolsScreen(
     ) {
         CyberTopBar(onBack = onBack)
 
-        BadUsbSection(onLaunch = onLaunch)
+        BadUsbSection(
+            onLaunch = onLaunch,
+            onOpenFileManager = onOpenFileManager,
+            onUploadScript = onUploadScript,
+        )
 
         Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
 
@@ -157,17 +171,56 @@ private fun cyberTextFieldColors() = TextFieldDefaults.outlinedTextFieldColors(
     unfocusedLabelColor = NeonGreen.copy(alpha = 0.5f),
 )
 
+private data class BadUsbHistoryEntry(
+    val time: String,
+    val scriptPath: String,
+    val message: String,
+    val isSuccess: Boolean,
+)
+
+private val historyTimeFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
+
 @Composable
 private fun BadUsbSection(
     onLaunch: suspend (String, String) -> Result<Unit>,
+    onOpenFileManager: () -> Unit,
+    onUploadScript: suspend (String, String) -> Result<Unit>,
 ) {
     var scriptPath by remember { mutableStateOf("/ext/badusb/script.txt") }
+    var scriptContent by remember { mutableStateOf("") }
     var status by remember { mutableStateOf<String?>(null) }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var issues by remember { mutableStateOf<List<DuckyScriptValidator.Issue>>(emptyList()) }
+    var showConfirmDialog by remember { mutableStateOf(false) }
+    var history by remember { mutableStateOf<List<BadUsbHistoryEntry>>(emptyList()) }
+    val scope = rememberCoroutineScope()
+
+    fun addHistory(message: String, isSuccess: Boolean) {
+        history = (
+            listOf(
+                BadUsbHistoryEntry(
+                    time = historyTimeFormat.format(Date()),
+                    scriptPath = scriptPath,
+                    message = message,
+                    isSuccess = isSuccess
+                )
+            ) + history
+            ).take(10)
+    }
+
+    fun runOnFlipper() {
+        scope.launch {
+            status = "Başlatılıyor…"
+            val result = onLaunch("Bad KB", scriptPath)
+            val message = if (result.isSuccess) "Başlatıldı ✔" else "Hata: ${result.exceptionOrNull()?.message}"
+            status = message
+            addHistory(message, result.isSuccess)
+        }
+    }
 
     CyberSectionCard(
         title = "⚡ BADUSB (USB / BT)",
-        subtitle = "Flipper'daki Bad KB uygulamasını çalıştırır. BLE modu için önce Flipper'da eşleştirme yapın."
+        subtitle = "Flipper'daki Bad KB uygulamasını çalıştırır. BLE modu için önce Flipper'da eşleştirme yapın. " +
+            "Yalnızca sahip olduğunuz veya test etmeye yetkili olduğunuz cihazlarda kullanın."
     ) {
         OutlinedTextField(
             value = scriptPath,
@@ -177,24 +230,138 @@ private fun BadUsbSection(
             colors = cyberTextFieldColors(),
             modifier = Modifier.fillMaxWidth()
         )
+
+        Text(
+            text = "SCRIPT İÇERİĞİ (Ducky Script)",
+            color = NeonGreen.copy(alpha = 0.6f),
+            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
+        )
+        OutlinedTextField(
+            value = scriptContent,
+            onValueChange = {
+                scriptContent = it
+                issues = emptyList()
+            },
+            label = { Text("Örn: GUI r / DELAY 500 / STRING notepad / ENTER") },
+            colors = cyberTextFieldColors(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
+        )
+
         Row(
             modifier = Modifier.padding(top = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            OutlinedButton(
+                onClick = { issues = DuckyScriptValidator.validate(scriptContent) }
+            ) { Text("✓ SÖZDİZİMİ DENETLE", color = NeonCyan) }
+
             Button(
                 onClick = {
-                    scope.launch {
-                        status = "Başlatılıyor…"
-                        val result = onLaunch("Bad KB", scriptPath)
-                        status = if (result.isSuccess) "Başlatıldı ✔" else "Hata: ${result.exceptionOrNull()?.message}"
+                    val validationIssues = DuckyScriptValidator.validate(scriptContent)
+                    issues = validationIssues
+                    if (validationIssues.isEmpty()) {
+                        scope.launch {
+                            status = "Flipper'a yükleniyor…"
+                            val uploadResult = onUploadScript(scriptPath, scriptContent)
+                            if (uploadResult.isSuccess) {
+                                status = "Yüklendi ✔ — çalıştırmak için onaylayın"
+                                addHistory("Yüklendi: $scriptPath", true)
+                                showConfirmDialog = true
+                            } else {
+                                val message = "Yükleme hatası: ${uploadResult.exceptionOrNull()?.message}"
+                                status = message
+                                addHistory(message, false)
+                            }
+                        }
                     }
                 },
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonCyan, contentColor = CyberBg)
+            ) { Text("⬆ YÜKLE") }
+
+            Button(
+                onClick = { showConfirmDialog = true },
                 colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
             ) { Text("▶ ÇALIŞTIR") }
         }
+
+        if (issues.isNotEmpty()) {
+            Column(Modifier.padding(top = 10.dp)) {
+                Text(
+                    text = "SÖZDİZİMİ UYARILARI (${issues.size})",
+                    color = Color(0xFFFF6B6B),
+                    fontWeight = FontWeight.Bold
+                )
+                issues.forEach { issue ->
+                    Text(
+                        text = if (issue.lineNumber > 0) {
+                            "Satır ${issue.lineNumber}: ${issue.message}"
+                        } else {
+                            issue.message
+                        },
+                        color = Color(0xFFFF6B6B).copy(alpha = 0.8f),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+        }
+
+        TextButton(onClick = onOpenFileManager, modifier = Modifier.padding(top = 10.dp)) {
+            Text("📁 DOSYA YÖNETİMİ (/ext/badusb)", color = NeonCyan)
+        }
+
         status?.let {
             Text(it, color = NeonGreen.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp))
         }
+
+        if (history.isNotEmpty()) {
+            Column(Modifier.padding(top = 14.dp)) {
+                Text(
+                    text = "İŞLEM GEÇMİŞİ",
+                    color = NeonGreen.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                history.forEach { entry ->
+                    Text(
+                        text = "${entry.time} — ${entry.message}",
+                        color = if (entry.isSuccess) {
+                            NeonGreen.copy(alpha = 0.6f)
+                        } else {
+                            Color(0xFFFF6B6B).copy(alpha = 0.7f)
+                        },
+                        modifier = Modifier.padding(vertical = 2.dp)
+                    )
+                }
+            }
+        }
+    }
+
+    if (showConfirmDialog) {
+        AlertDialog(
+            onDismissRequest = { showConfirmDialog = false },
+            backgroundColor = CyberCard,
+            title = { Text("BadUSB script'ini çalıştır?", color = NeonGreen) },
+            text = {
+                Text(
+                    "\"$scriptPath\" Flipper'da çalıştırılacak. Bunu yalnızca sahip olduğunuz veya " +
+                        "test etmeye yetkili olduğunuz cihazlarda yapın.",
+                    color = NeonGreen.copy(alpha = 0.8f)
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showConfirmDialog = false
+                        runOnFlipper()
+                    },
+                    colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+                ) { Text("ONAYLA VE ÇALIŞTIR") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConfirmDialog = false }) {
+                    Text("VAZGEÇ", color = NeonGreen.copy(alpha = 0.6f))
+                }
+            }
+        )
     }
 }
 

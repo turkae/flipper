@@ -16,6 +16,9 @@ sealed class ToolsNavigationConfig {
 
     @Serializable
     data object CyberTools : ToolsNavigationConfig()
+
+    @Serializable
+    data object BadUsbFileManager : ToolsNavigationConfig()
 }
 
 fun Deeplink.BottomBar.ToolsTab?.toConfigStack(): List<ToolsNavigationConfig> {

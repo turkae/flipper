@@ -20,6 +20,7 @@ import com.flipperdevices.ui.decompose.findComponentByConfig
 import com.flipperdevices.ui.decompose.popOr
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
+import okio.Path
 import uk.kulikov.metro.assisted.ContributesAssistedFactory
 
 @Suppress("LongParameterList")
@@ -27,6 +28,7 @@ import uk.kulikov.metro.assisted.ContributesAssistedFactory
 class FileManagerDecomposeComponentImpl @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted private val onBack: DecomposeOnBackParameter,
+    @Assisted private val initialPath: Path,
     private val filesDecomposeComponentFactory: FilesDecomposeComponent.Factory,
     private val searchDecomposeComponentFactory: SearchDecomposeComponent.Factory,
     private val editorDecomposeComponentFactory: FileManagerEditorDecomposeComponent.Factory,
@@ -37,7 +39,7 @@ class FileManagerDecomposeComponentImpl @AssistedInject constructor(
     override val stack = childStack(
         source = navigation,
         serializer = FileManagerNavigationConfig.serializer(),
-        initialConfiguration = FileManagerNavigationConfig.DefaultFileTree,
+        initialConfiguration = FileManagerNavigationConfig.FileTree(initialPath),
         handleBackButton = true,
         childFactory = ::child,
     )
