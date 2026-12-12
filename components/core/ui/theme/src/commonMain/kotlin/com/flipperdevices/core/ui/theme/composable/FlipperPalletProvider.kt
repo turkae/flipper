@@ -25,12 +25,9 @@ internal fun isLight(
     theme: SelectedTheme,
     systemIsDark: Boolean = isSystemInDarkTheme()
 ): Boolean {
-    return when (theme) {
-        SelectedTheme.LIGHT -> true
-        SelectedTheme.DARK -> false
-        is SelectedTheme.Unrecognized,
-        SelectedTheme.SYSTEM -> !systemIsDark
-    }
+    // Cyber/hacker theme is always dark across the whole app, regardless of
+    // system theme or the user's stored preference.
+    return false
 }
 
 @Suppress("MagicNumber")
