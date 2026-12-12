@@ -155,7 +155,7 @@ private val darkPallet = FlipperPallet(
     flipperDisableButton = Color(0xFFAAAAAA),
     reportBorder = Color(0xFF616161),
 
-    screenStreamingBorderColor = Color(0x7FFF8200),
+    screenStreamingBorderColor = Color(0x7F14C98C),
     screenStreamingNotConnectedColor = Color(0xFF303030),
 
     shareSheetStatusBarActiveColor = Color(0xFF000000),

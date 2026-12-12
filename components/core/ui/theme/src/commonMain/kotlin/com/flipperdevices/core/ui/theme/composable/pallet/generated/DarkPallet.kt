@@ -275,7 +275,7 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
         navBar = NavBar(
             body = NavBarBody(
                 main = Color(0xFF000000),
-                accentBrand = Color(0xFFFF8200)
+                accentBrand = Color(0xFF14C98C)
             )
         ),
         menu = Menu(
@@ -344,9 +344,9 @@ internal fun getDarkPallet(): FlipperPalletV2 = FlipperPalletV2(
                 tertiary = Color(0xFF333333)
             ),
             accentBrand = AccentBrand(
-                primary = Color(0xFFFF8200),
-                secondary = Color(0xFF804100),
-                tertiary = Color(0xFF492502)
+                primary = Color(0xFF14C98C),
+                secondary = Color(0xFF0B6B4D),
+                tertiary = Color(0xFF053828)
             )
         )
     ),
