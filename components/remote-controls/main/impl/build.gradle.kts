@@ -25,6 +25,7 @@ androidDependencies {
     implementation(projects.components.bridge.connection.feature.provider.api)
     implementation(projects.components.bridge.connection.feature.storage.api)
     implementation(projects.components.bridge.connection.feature.emulate.api)
+    implementation(projects.components.bridge.connection.feature.common.api)
 
     implementation(projects.components.deeplink.api)
 
