@@ -48,6 +48,8 @@ androidDependencies {
 
 androidHostTestDependencies {
     implementation(projects.components.core.test)
+    implementation(projects.components.bridge.connection.config.api)
+    implementation(projects.components.bridge.connection.transport.common.api)
     implementation(libs.junit)
     implementation(libs.kotlin.coroutines.test)
     implementation(libs.roboelectric)
