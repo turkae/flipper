@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +30,8 @@ import com.flipperdevices.remotecontrols.impl.universal.model.UniversalButton
 import com.flipperdevices.remotecontrols.impl.universal.model.UniversalSource
 import com.flipperdevices.remotecontrols.impl.universal.viewmodel.UniversalRemoteViewModel.SendingProgress
 import com.flipperdevices.remotecontrols.impl.universal.viewmodel.UniversalRemoteViewModel.State
+import com.flipperdevices.rootscreen.api.LocalRootNavigation
+import com.flipperdevices.rootscreen.model.RootScreenConfig
 
 private val CyberBg = Color(0xFF06090D)
 private val CyberPanel = Color(0xFF0D131A)
@@ -46,6 +50,7 @@ fun ComposableUniversalRemoteScreen(
     onRetry: () -> Unit,
     onOpenAdvancedWizard: () -> Unit
 ) {
+    val rootNavigation = LocalRootNavigation.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -55,7 +60,10 @@ fun ComposableUniversalRemoteScreen(
         TopBar(onBack = onBack, onOpenAdvancedWizard = onOpenAdvancedWizard)
         when (state) {
             State.Loading -> CenteredMessage("Flipper SD kartı taranıyor...")
-            State.NotConnected -> CenteredMessage("Flipper bağlı değil")
+            State.NotConnected -> OfflineContent(
+                onConnect = { rootNavigation.push(RootScreenConfig.FirstPair(null)) }
+            )
+
             State.NoUniversalFiles -> CenteredMessage(
                 "Bu Flipper'da evrensel kumanda dosyası (tv.ir/ac.ir) bulunamadı.\n" +
                     "Markanıza göre kurulum için aşağıdaki butonu kullanın."
@@ -97,6 +105,48 @@ private fun TopBar(onBack: () -> Unit, onOpenAdvancedWizard: () -> Unit) {
             fontSize = 12.sp,
             modifier = Modifier.clickableRipple(onClick = onOpenAdvancedWizard)
         )
+    }
+}
+
+private val OFFLINE_KEYPAD_LABELS = listOf(
+    "GÜÇ", "SES +", "SES -", "KANAL +", "KANAL -", "SESSİZ", "KAYNAK"
+)
+
+@Composable
+private fun OfflineContent(onConnect: () -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(CriticalRed.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                .padding(14.dp)
+        ) {
+            Text(
+                text = "⚠ OFFLINE MOD — Bağlantı bekleniyor",
+                color = CriticalRed,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp
+            )
+            Button(
+                onClick = onConnect,
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                colors = ButtonDefaults.buttonColors(backgroundColor = CriticalRed, contentColor = CyberBg)
+            ) {
+                Text("BAĞLAN", fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(
+            text = "TUŞ TAKIMI (ÖNİZLEME)",
+            color = TelemetryGreen.copy(alpha = 0.45f),
+            fontWeight = FontWeight.Bold,
+            fontSize = 11.sp,
+            modifier = Modifier.padding(top = 24.dp, bottom = 10.dp)
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(OFFLINE_KEYPAD_LABELS) { label ->
+                RemoteButton(label = label, enabled = false, onClick = {})
+            }
+        }
     }
 }
 

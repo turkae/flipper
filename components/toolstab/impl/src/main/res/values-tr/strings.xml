@@ -5,7 +5,7 @@
     <string name="toolstab_hfc_desc">Flipper Zero ile MIFARE Classic kart anahtarlarını hesaplayın</string>
     <string name="nfcattack_mifare_classic_title">MIFARE Classic</string>
     <string name="nfcattack_mifare_classic_mfkey32_title">Mfkey32 (MF anahtarlarını çıkar)</string>
-    <string name="nfcattack_mifare_classic_mfkey32_desc">Extract MF Keys çıktısından anahtarları hesapla</string>
+    <string name="nfcattack_mifare_classic_mfkey32_desc">Okuyucudan toplanan verilerden (Extract MF Keys) şifreleme anahtarlarını hesapla</string>
     <string name="remtoecontrols_title">MIFARE Classic</string>
     <string name="card_beta">Beta</string>
     <string name="remotes_library_infrared_title">Kızılötesi</string>

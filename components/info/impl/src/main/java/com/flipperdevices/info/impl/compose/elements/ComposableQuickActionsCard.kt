@@ -66,7 +66,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.INFRARED,
                     title = "KIZILÖTESİ",
-                    subtitle = "TV • Klima",
+                    subtitle = "Evrensel TV/Klima • Arşiv",
                     accent = TelemetryGreen,
                     onClick = onOpenInfraredQuick
                 )
@@ -74,7 +74,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.CYBER_TOOLS,
                     title = "SİBER ARAÇLAR",
-                    subtitle = "BadUSB • Marauder",
+                    subtitle = "BadUSB • Marauder • RF",
                     accent = SignalCyan,
                     onClick = onOpenCyberToolsQuick
                 )
@@ -87,7 +87,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.REMOTE_SCREEN,
                     title = "UZAKTAN KUMANDA",
-                    subtitle = "Ekranı kontrol et",
+                    subtitle = "Canlı Ekran • D-Pad",
                     accent = NeonPurple,
                     onClick = onOpenScreenStreaming
                 )
@@ -95,7 +95,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.SETTINGS,
                     title = "AYARLAR",
-                    subtitle = "Tema • Bildirim",
+                    subtitle = "HUD • Bildirim • Sistem",
                     accent = NeonAmber,
                     onClick = onOpenOptions
                 )
@@ -108,7 +108,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.FILE_MANAGER,
                     title = "DOSYA YÖNETİCİSİ",
-                    subtitle = "Tüm SD kart • .fap başlat",
+                    subtitle = "/ext SD Kart • .fap Çalıştır",
                     accent = SignalCyan,
                     onClick = onOpenArchiveQuick
                 )
@@ -116,7 +116,7 @@ fun ComposableQuickActionsCard(
                     modifier = Modifier.weight(1f),
                     icon = TacticalIcon.DEVICE_MANAGEMENT,
                     title = "CİHAZ YÖNETİMİ",
-                    subtitle = "Bellenim • Donanım",
+                    subtitle = "Donanım • Bellenim",
                     accent = TelemetryGreen,
                     onClick = onOpenDeviceManagementQuick
                 )

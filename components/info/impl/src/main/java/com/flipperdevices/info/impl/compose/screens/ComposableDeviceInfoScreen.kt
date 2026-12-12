@@ -97,7 +97,7 @@ fun ComposableDeviceInfoScreen(
                         .background(CyberBackground)
                         .verticalScroll(scrollState)
                 ) {
-                    ComposableCommandCenterHeader(deviceStatus)
+                    ComposableCommandCenterHeader(deviceStatus, connectViewModel)
                     ComposableQuickActionsCard(
                         modifier = Modifier.padding(top = 14.dp),
                         onOpenInfraredQuick = onOpenInfraredQuick,

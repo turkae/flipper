@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.item
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,7 +30,7 @@ fun ComposableSearchingDevices(
     onResetTimeoutState: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val devices = state.devices
+    val devices = remember(state.devices) { state.devices.distinctBy { it.address } }
     val currentDeviceConnecting = remember(state) {
         when (state.pairState) {
             is DevicePairState.Connecting -> state.pairState.address
@@ -70,6 +71,12 @@ fun ComposableSearchingDevices(
             modifier = Modifier.padding(vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            item {
+                ComposableScanRadar(
+                    deviceCount = devices.size,
+                    strongestRssi = devices.maxOfOrNull { it.rssi }
+                )
+            }
             items(
                 items = devices,
                 key = { it.address }
@@ -83,6 +90,7 @@ fun ComposableSearchingDevices(
                 }
                 ComposableSearchItem(
                     text = name,
+                    rssi = device.rssi,
                     isConnecting = isConnecting,
                     onConnectionClick = { onDeviceClick(device, false) }
                 )

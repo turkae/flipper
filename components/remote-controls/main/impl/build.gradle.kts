@@ -28,6 +28,7 @@ androidDependencies {
     implementation(projects.components.bridge.connection.feature.common.api)
 
     implementation(projects.components.deeplink.api)
+    implementation(projects.components.rootscreen.api)
 
     implementation(projects.components.analytics.metric.api)
 

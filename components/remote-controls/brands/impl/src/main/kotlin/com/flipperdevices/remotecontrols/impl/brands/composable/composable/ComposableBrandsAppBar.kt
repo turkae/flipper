@@ -13,12 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.flipperdevices.core.ui.ktx.clickableRipple
 import com.flipperdevices.core.ui.searchbar.ComposableSearchBar
-import com.flipperdevices.core.ui.theme.LocalPalletV2
 import com.flipperdevices.ifrmvp.core.ui.layout.shared.SharedTopBar
 import com.flipperdevices.remotecontrols.brands.impl.R
 
@@ -51,6 +51,9 @@ internal fun ComposableBrandsAppBar(
                 title = stringResource(R.string.brands_title),
                 subtitle = stringResource(R.string.rcb_step_2),
                 onBackClick = onBackClick,
+                background = Color(0xFF0B1118),
+                backIconTint = Color(0xFF00E5FF),
+                textColor = Color(0xFF00FF88),
                 actions = {
                     Icon(
                         modifier = Modifier
@@ -59,7 +62,7 @@ internal fun ComposableBrandsAppBar(
                             .clickableRipple(onClick = { isQueryShown = !isQueryShown }),
                         painter = painterResource(com.flipperdevices.core.ui.res.R.drawable.ic_search),
                         contentDescription = null,
-                        tint = LocalPalletV2.current.icon.blackAndWhite.blackOnColor
+                        tint = Color(0xFF00E5FF)
                     )
                 }
             )

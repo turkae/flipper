@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.flipperdevices.core.ui.theme.LocalPalletV2
 import com.flipperdevices.faphub.errors.api.FapErrorSize
@@ -60,7 +61,10 @@ fun SetupScreen(
             SharedTopBar(
                 title = stringResource(SetupR.string.setup_title),
                 subtitle = stringResource(SetupR.string.rcs_step_3),
-                onBackClick = setupComponent::onBackClick
+                onBackClick = setupComponent::onBackClick,
+                background = Color(0xFF0B1118),
+                backIconTint = Color(0xFF00E5FF),
+                textColor = Color(0xFF00FF88)
             )
         }
     ) { scaffoldPaddings ->

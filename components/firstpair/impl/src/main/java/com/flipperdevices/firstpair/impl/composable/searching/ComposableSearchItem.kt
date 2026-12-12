@@ -1,112 +1,97 @@
 package com.flipperdevices.firstpair.impl.composable.searching
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Divider
-import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.flipperdevices.core.ui.ktx.elements.ComposableFlipperButton
-import com.flipperdevices.core.ui.theme.LocalPallet
-import com.flipperdevices.core.ui.theme.LocalTypography
-import com.flipperdevices.firstpair.impl.R
+
+private val CardBg = Color(0xFF0B1118)
+private val NeonGreen = Color(0xFF00FF88)
+private val NeonCyan = Color(0xFF00E5FF)
 
 @Composable
-@Suppress("LongMethod")
 fun ComposableSearchItem(
     text: String,
+    rssi: Int,
     isConnecting: Boolean,
     modifier: Modifier = Modifier,
     onConnectionClick: () -> Unit
 ) {
     Card(
-        modifier = modifier.padding(horizontal = 14.dp, vertical = 2.dp),
-        shape = RoundedCornerShape(size = 10.dp),
-        elevation = 1.dp
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 2.dp),
+        shape = RoundedCornerShape(10.dp),
+        backgroundColor = CardBg,
+        border = BorderStroke(1.dp, NeonCyan.copy(alpha = 0.35f)),
+        elevation = 0.dp
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(height = 65.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(
-                modifier = Modifier.padding(top = 10.dp, bottom = 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    modifier = Modifier
-                        .size(width = 60.dp, height = 26.dp),
-                    painter = painterResource(R.drawable.pic_flipper_status),
-                    contentDescription = stringResource(R.string.firstpair_search_flipper_status),
-                    tint = LocalPallet.current.accentSecond
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = text,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
                 )
                 Text(
-                    modifier = Modifier.padding(
-                        start = 10.dp,
-                        end = 10.dp,
-                        top = 3.dp
-                    ),
-                    text = stringResource(R.string.firstpair_search_flipper_model_zero),
-                    color = LocalPallet.current.text30,
-                    style = LocalTypography.current.subtitleM12
+                    text = "FLIPPER ZERO • ${signalLabel(rssi)} ($rssi dBm)",
+                    color = signalColor(rssi),
+                    fontSize = 11.sp
                 )
             }
-
-            Divider(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width(width = 1.dp),
-                color = LocalPallet.current.divider12
-            )
-
-            Text(
-                modifier = Modifier
-                    .weight(weight = 1f)
-                    .padding(horizontal = 16.dp),
-                text = text,
-                textAlign = TextAlign.Start,
-                style = LocalTypography.current.buttonM16
-            )
 
             if (isConnecting) {
                 CircularProgressIndicator(
-                    modifier = Modifier
-                        .padding(end = 32.dp)
-                        .size(24.dp),
-                    color = LocalPallet.current.accentSecond,
+                    modifier = Modifier.padding(start = 12.dp),
+                    color = NeonGreen,
                     strokeWidth = 2.dp
                 )
             } else {
-                ComposableFlipperButton(
-                    modifier = Modifier.padding(end = 12.dp),
-                    text = stringResource(R.string.firstpair_search_connect_button),
-                    textPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
-                    textStyle = TextStyle(fontSize = 14.sp),
-                    onClick = onConnectionClick
-                )
+                Button(
+                    onClick = onConnectionClick,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CardBg)
+                ) {
+                    Text("BAĞLAN", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                }
             }
         }
     }
+}
+
+private fun signalColor(rssi: Int): Color = when {
+    rssi >= -60 -> NeonGreen
+    rssi >= -80 -> NeonCyan
+    else -> Color(0xFFFF3355)
+}
+
+private fun signalLabel(rssi: Int): String = when {
+    rssi >= -60 -> "GÜÇLÜ SİNYAL"
+    rssi >= -80 -> "ORTA SİNYAL"
+    else -> "ZAYIF SİNYAL"
 }
 
 @Preview(
@@ -116,6 +101,6 @@ fun ComposableSearchItem(
 @Composable
 private fun ComposableSearchItemPreview() {
     Column {
-        ComposableSearchItem(text = "Anmach0n", isConnecting = true, onConnectionClick = {})
+        ComposableSearchItem(text = "Anmach0n", rssi = -55, isConnecting = true, onConnectionClick = {})
     }
 }

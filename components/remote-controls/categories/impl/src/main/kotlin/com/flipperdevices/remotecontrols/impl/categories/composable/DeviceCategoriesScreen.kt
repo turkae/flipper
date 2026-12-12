@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.flipperdevices.core.ui.theme.LocalPalletV2
 import com.flipperdevices.faphub.errors.api.FapErrorSize
@@ -31,7 +32,10 @@ internal fun DeviceCategoriesScreen(
             SharedTopBar(
                 title = stringResource(CategoriesR.string.categories_title),
                 subtitle = stringResource(CategoriesR.string.rcc_step_1),
-                onBackClick = deviceCategoriesComponent::onBackClick
+                onBackClick = deviceCategoriesComponent::onBackClick,
+                background = Color(0xFF0B1118),
+                backIconTint = Color(0xFF00E5FF),
+                textColor = Color(0xFF00FF88)
             )
         },
         backgroundColor = LocalPalletV2.current.surface.backgroundMain.body

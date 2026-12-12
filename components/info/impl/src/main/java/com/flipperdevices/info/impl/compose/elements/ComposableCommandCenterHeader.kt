@@ -1,5 +1,6 @@
 package com.flipperdevices.info.impl.compose.elements
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,6 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flipperdevices.info.impl.model.DeviceStatus
+import com.flipperdevices.info.impl.viewmodel.ConnectViewModel
+import com.flipperdevices.rootscreen.api.LocalRootNavigation
+import com.flipperdevices.rootscreen.model.RootScreenConfig
 import kotlin.math.roundToInt
 
 private val NeonGreen = Color(0xFF00FF88)
@@ -33,7 +39,8 @@ private val CyberBg2 = Color(0xFF0D131A)
  * durum paneli: bağlantı durumu, cihaz adı, pil.
  */
 @Composable
-fun ComposableCommandCenterHeader(deviceStatus: DeviceStatus) {
+fun ComposableCommandCenterHeader(deviceStatus: DeviceStatus, connectViewModel: ConnectViewModel) {
+    val rootNavigation = LocalRootNavigation.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -75,6 +82,33 @@ fun ComposableCommandCenterHeader(deviceStatus: DeviceStatus) {
                 BatteryBadge(deviceStatus.batteryLevel, deviceStatus.isCharging)
             }
         }
+
+        when {
+            deviceStatus is DeviceStatus.NoDevice -> ConnectActionButton(
+                label = "📡 CİHAZ TARA",
+                onClick = { rootNavigation.push(RootScreenConfig.FirstPair(null)) }
+            )
+
+            deviceStatus is DeviceStatus.NoDeviceInformation && !deviceStatus.connectInProgress ->
+                ConnectActionButton(
+                    label = "🔌 BAĞLAN",
+                    onClick = connectViewModel::connectAndSynchronize
+                )
+        }
+    }
+}
+
+@Composable
+private fun ConnectActionButton(label: String, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp),
+        colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg),
+        border = BorderStroke(1.dp, NeonGreen)
+    ) {
+        Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
     }
 }
 
