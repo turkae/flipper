@@ -31,12 +31,13 @@ class KeyEmulateApiImpl @Inject constructor(
         isSynchronized: Boolean,
         componentContext: ComponentContext
     ) {
+        val instanceKey = emulateConfig.keyPath.getPathOnFlipper()
         when (emulateConfig.keyType) {
             FlipperKeyType.SUB_GHZ -> ComposableSubGhzSendButton(
                 modifier = modifier,
                 emulateConfig = emulateConfig,
                 isSynchronized = isSynchronized,
-                emulateViewModel = componentContext.viewModelWithFactory(key = null) {
+                emulateViewModel = componentContext.viewModelWithFactory(key = instanceKey) {
                     subGhzViewModel.invoke()
                 }
             )
@@ -47,7 +48,7 @@ class KeyEmulateApiImpl @Inject constructor(
                 modifier = modifier,
                 emulateConfig = emulateConfig,
                 isSynchronized = isSynchronized,
-                emulateViewModel = componentContext.viewModelWithFactory(key = null) {
+                emulateViewModel = componentContext.viewModelWithFactory(key = instanceKey) {
                     simpleEmulateViewModel.invoke()
                 }
             )
@@ -56,7 +57,7 @@ class KeyEmulateApiImpl @Inject constructor(
                 modifier = modifier,
                 emulateConfig = emulateConfig,
                 isSynchronized = isSynchronized,
-                emulateViewModel = componentContext.viewModelWithFactory(key = null) {
+                emulateViewModel = componentContext.viewModelWithFactory(key = instanceKey) {
                     infraredViewModel.invoke()
                 }
             )

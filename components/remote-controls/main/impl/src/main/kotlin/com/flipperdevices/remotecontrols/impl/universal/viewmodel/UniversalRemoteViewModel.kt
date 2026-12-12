@@ -24,12 +24,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import okio.buffer
 import okio.use
 
 private const val UNIVERSAL_REMOTE_FOLDER = "infrared/assets"
 private const val SIGNAL_DELAY_MS = 80L
 private const val BUTTON_NAME_SUFFIX_REGEX = "_\\d+$"
+private const val SD_SCAN_TIMEOUT_MS = 4000L
 
 class UniversalRemoteViewModel @Inject constructor(
     private val fFeatureProvider: FFeatureProvider,
@@ -61,33 +63,36 @@ class UniversalRemoteViewModel @Inject constructor(
             return
         }
 
-        val existingFileNames = storageApi.listingApi()
-            .ls("/ext/$UNIVERSAL_REMOTE_FOLDER")
-            .getOrNull()
-            .orEmpty()
-            .map { it.fileName }
-            .toSet()
-
-        val availableSources = UniversalSource.entries.filter { it.fileName in existingFileNames }
-        if (availableSources.isEmpty()) {
-            _state.value = State.NoUniversalFiles
-            return
-        }
-
-        val buttonsBySource = linkedMapOf<UniversalSource, ImmutableList<UniversalButton>>()
-        for (source in availableSources) {
-            val buttons = runCatching { loadButtons(storageApi, source) }
-                .onFailure { error(it) { "#load could not read ${source.fileName}" } }
+        // SD karttaki dosya listesi RPC yanıt vermezse ekran sonsuza kadar
+        // "taranıyor" durumunda kalmasın: en fazla 4 saniye bekle.
+        val scanResult = withTimeoutOrNull(SD_SCAN_TIMEOUT_MS) {
+            val existingFileNames = storageApi.listingApi()
+                .ls("/ext/$UNIVERSAL_REMOTE_FOLDER")
                 .getOrNull()
-            if (buttons != null && buttons.isNotEmpty()) {
-                buttonsBySource[source] = buttons
+                .orEmpty()
+                .map { it.fileName }
+                .toSet()
+
+            val availableSources = UniversalSource.entries.filter { it.fileName in existingFileNames }
+            val buttonsBySource = linkedMapOf<UniversalSource, ImmutableList<UniversalButton>>()
+            for (source in availableSources) {
+                val buttons = runCatching { loadButtons(storageApi, source) }
+                    .onFailure { error(it) { "#load could not read ${source.fileName}" } }
+                    .getOrNull()
+                if (buttons != null && buttons.isNotEmpty()) {
+                    buttonsBySource[source] = buttons
+                }
             }
+            buttonsBySource
         }
 
-        _state.value = if (buttonsBySource.isEmpty()) {
+        _state.value = if (scanResult.isNullOrEmpty()) {
+            if (scanResult == null) {
+                info { "#load SD card scan timed out after ${SD_SCAN_TIMEOUT_MS}ms" }
+            }
             State.NoUniversalFiles
         } else {
-            State.Loaded(buttonsBySource)
+            State.Loaded(scanResult)
         }
     }
 

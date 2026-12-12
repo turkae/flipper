@@ -1,6 +1,7 @@
 package com.flipperdevices.info.impl.compose.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
@@ -10,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.arkivanov.decompose.ComponentContext
 import com.flipperdevices.bridge.connection.feature.rpcinfo.model.FlipperInformationStatus
 import com.flipperdevices.bridge.connection.feature.rpcinfo.model.FlipperRpcInformation
 import com.flipperdevices.bridge.connection.feature.storageinfo.model.dataOrNull
@@ -23,15 +25,23 @@ import com.flipperdevices.info.impl.viewmodel.DeviceStatusViewModel
 import com.flipperdevices.info.impl.viewmodel.deviceinfo.BasicInfoViewModel
 import com.flipperdevices.info.impl.viewmodel.deviceinfo.FullInfoViewModel
 import com.flipperdevices.info.impl.viewmodel.deviceinfo.ShareFullInfoFileViewModel
+import com.flipperdevices.updater.api.UpdaterCardApi
+import com.flipperdevices.updater.model.UpdateRequest
 import com.flipperdevices.core.ui.res.R as DesignSystem
 
 @Composable
+@Suppress("LongParameterList")
 fun ComposableFullDeviceInfoScreen(
     onBack: () -> Unit,
     shareViewModel: ShareFullInfoFileViewModel,
     basicInfoViewModel: BasicInfoViewModel,
     fullInfoViewModel: FullInfoViewModel,
     deviceStatusViewModel: DeviceStatusViewModel,
+    updaterCardApi: UpdaterCardApi,
+    componentContext: ComponentContext,
+    onStartUpdateRequest: (UpdateRequest) -> Unit,
+    requestRefresh: Boolean,
+    onRefreshRequestExecute: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val deviceStatus by deviceStatusViewModel.getState().collectAsState()
@@ -57,6 +67,14 @@ fun ComposableFullDeviceInfoScreen(
                 shareViewModel.shareDeviceInfo(flipperRpcInformation.dataOrNull(), basicInfo)
             },
             inProgress = inProgress
+        )
+        updaterCardApi.ComposableUpdaterCard(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            componentContext = componentContext,
+            deeplink = null,
+            onStartUpdateRequest = onStartUpdateRequest,
+            requestRefresh = requestRefresh,
+            onRefreshRequestExecute = onRefreshRequestExecute
         )
         ComposableFullInfoDevice(
             fullDeviceInfo = flipperRpcInformation.dataOrNull() ?: FlipperRpcInformation(),

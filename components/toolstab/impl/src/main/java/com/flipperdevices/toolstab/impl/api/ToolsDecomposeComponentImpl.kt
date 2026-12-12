@@ -10,6 +10,8 @@ import com.flipperdevices.core.di.AppGraph
 import com.arkivanov.decompose.router.stack.pushNew
 import com.flipperdevices.deeplink.model.Deeplink
 import com.flipperdevices.filemanager.main.api.FileManagerDecomposeComponent
+import com.flipperdevices.metric.api.MetricApi
+import com.flipperdevices.metric.api.events.SimpleEvent
 import com.flipperdevices.nfc.mfkey32.api.MfKey32DecomposeComponent
 import com.flipperdevices.remotecontrols.api.RemoteControlsScreenDecomposeComponent
 import com.flipperdevices.toolstab.api.ToolsDecomposeComponent
@@ -36,6 +38,7 @@ class ToolsDecomposeComponentImpl @AssistedInject constructor(
     private val remoteControlsComponentFactory: RemoteControlsScreenDecomposeComponent.Factory,
     private val cyberToolsFactory: CyberToolsScreenDecomposeComponentImpl.Factory,
     private val fileManagerFactory: FileManagerDecomposeComponent.Factory,
+    private val metricApi: MetricApi,
 ) : ToolsDecomposeComponent<ToolsNavigationConfig>(),
     ComponentContext by componentContext,
     ResetTabDecomposeHandler {
@@ -70,7 +73,12 @@ class ToolsDecomposeComponentImpl @AssistedInject constructor(
         ToolsNavigationConfig.CyberTools -> cyberToolsFactory(
             componentContext = componentContext,
             onBack = { navigation.popOr(onBack::invoke) },
-            onOpenFileManager = { navigation.pushNew(ToolsNavigationConfig.BadUsbFileManager) }
+            onOpenFileManager = { navigation.pushNew(ToolsNavigationConfig.BadUsbFileManager) },
+            onOpenMfKey32 = { navigation.pushNew(ToolsNavigationConfig.MfKey32) },
+            onOpenRemoteControls = {
+                metricApi.reportSimpleEvent(SimpleEvent.OPEN_INFRARED_LIBRARY)
+                navigation.pushNew(ToolsNavigationConfig.RemoteControls)
+            }
         )
 
         ToolsNavigationConfig.BadUsbFileManager -> fileManagerFactory(

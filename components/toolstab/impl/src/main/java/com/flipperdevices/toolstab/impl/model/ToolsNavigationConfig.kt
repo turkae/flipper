@@ -22,14 +22,17 @@ sealed class ToolsNavigationConfig {
 }
 
 fun Deeplink.BottomBar.ToolsTab?.toConfigStack(): List<ToolsNavigationConfig> {
-    val stack = mutableListOf<ToolsNavigationConfig>(ToolsNavigationConfig.Main)
+    // Siber Komuta Merkezi (CyberTools) artık "Araçlar" sekmesinin doğrudan
+    // kök ekranı: ara Hub ekranına uğramadan açılır. Mfkey32 ve Kumanda
+    // Kütüphanesi bu kökün üzerine push edilir, böylece geri tuşu yine
+    // doğrudan Siber Komuta Merkezi'ne döner.
+    val stack = mutableListOf<ToolsNavigationConfig>(ToolsNavigationConfig.CyberTools)
     when (this) {
         is Deeplink.BottomBar.ToolsTab.OpenMfKey -> stack.add(ToolsNavigationConfig.MfKey32)
         is Deeplink.BottomBar.ToolsTab.OpenRemoteControls ->
             stack.add(ToolsNavigationConfig.RemoteControls)
-        is Deeplink.BottomBar.ToolsTab.OpenCyberTools ->
-            stack.add(ToolsNavigationConfig.CyberTools)
-        null -> {}
+        is Deeplink.BottomBar.ToolsTab.OpenCyberTools -> Unit
+        null -> Unit
     }
     return stack
 }

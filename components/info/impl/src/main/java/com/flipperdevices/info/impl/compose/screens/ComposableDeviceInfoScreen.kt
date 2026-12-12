@@ -94,6 +94,9 @@ fun ComposableDeviceInfoScreen(
                     .background(CyberBackground)
                     .statusBarsPadding()
             ) {
+                // Sabit (pinned) üst telemetri paneli: içerik kaydırıldığında
+                // durum çubuğunun altına kaymaz, her zaman görünür kalır.
+                ComposableCommandCenterHeader(deviceStatus, connectViewModel, deviceInfo)
                 SwipeRefresh(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -106,7 +109,6 @@ fun ComposableDeviceInfoScreen(
                             .background(CyberBackground)
                             .verticalScroll(scrollState)
                     ) {
-                        ComposableCommandCenterHeader(deviceStatus, connectViewModel, deviceInfo)
                         ComposableQuickActionsCard(
                             modifier = Modifier.padding(top = 14.dp),
                             onOpenInfraredQuick = onOpenInfraredQuick,
@@ -116,14 +118,19 @@ fun ComposableDeviceInfoScreen(
                             onOpenArchiveQuick = onOpenArchiveQuick,
                             onOpenDeviceManagementQuick = onOpenFullDeviceInfo
                         )
-                        updaterCardApi.ComposableUpdaterCard(
-                            modifier = Modifier.padding(top = 14.dp),
-                            onStartUpdateRequest = onStartUpdateRequest,
-                            requestRefresh = refreshRequested,
-                            onRefreshRequestExecute = { refreshRequested = false },
-                            deeplink = deeplink,
-                            componentContext = componentContext
-                        )
+                        if (deeplink != null) {
+                            // Harici bir "web update" bağlantısından gelindiyse bellenim
+                            // güncelleme kartını burada göster; aksi halde bu dev kutu artık
+                            // ana ekranda değil, Cihaz Yönetimi ekranında yer alıyor.
+                            updaterCardApi.ComposableUpdaterCard(
+                                modifier = Modifier.padding(top = 14.dp),
+                                onStartUpdateRequest = onStartUpdateRequest,
+                                requestRefresh = refreshRequested,
+                                onRefreshRequestExecute = { refreshRequested = false },
+                                deeplink = deeplink,
+                                componentContext = componentContext
+                            )
+                        }
                         ComposableFirmwareUpdate(
                             modifier = Modifier.padding(top = 14.dp),
                             supportedState = supportedState

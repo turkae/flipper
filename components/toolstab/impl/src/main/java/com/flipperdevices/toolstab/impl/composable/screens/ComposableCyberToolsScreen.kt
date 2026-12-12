@@ -68,7 +68,8 @@ private enum class CyberToolsTab(val label: String) {
     SUB_GHZ("SUB-GHZ"),
     NFC_RFID("NFC / RFID"),
     MARAUDER("MARAUDER"),
-    GPIO_IBUTTON("GPIO & IBUTTON")
+    GPIO_IBUTTON("GPIO & IBUTTON"),
+    MFKEY32("MFKEY32")
 }
 
 /**
@@ -88,6 +89,8 @@ fun ComposableCyberToolsScreen(
     onLaunch: suspend (appName: String, args: String) -> Result<Unit>,
     modifier: Modifier = Modifier,
     onOpenFileManager: () -> Unit = {},
+    onOpenMfKey32: () -> Unit = {},
+    onOpenRemoteControls: () -> Unit = {},
     onUploadScript: suspend (pathOnFlipper: String, content: String) -> Result<Unit> = { _, _ ->
         Result.failure(IllegalStateException("Desteklenmiyor"))
     },
@@ -136,7 +139,8 @@ fun ComposableCyberToolsScreen(
                     nfcRfidCount = nfcKeys.size + rfidKeys.size,
                     iButtonCount = iButtonKeys.size,
                     gpioAvailable = gpioApi != null,
-                    onSelectTab = { selectedTab = it }
+                    onSelectTab = { selectedTab = it },
+                    onOpenRemoteControls = onOpenRemoteControls
                 )
 
                 CyberToolsTab.BADUSB -> BadUsbSection(
@@ -191,6 +195,8 @@ fun ComposableCyberToolsScreen(
                         GpioSection(gpioApi = gpioApi)
                     }
                 }
+
+                CyberToolsTab.MFKEY32 -> MfKey32LauncherSection(onOpenMfKey32 = onOpenMfKey32)
             }
         }
     }
@@ -239,7 +245,8 @@ private fun CyberToolsOverview(
     nfcRfidCount: Int,
     iButtonCount: Int,
     gpioAvailable: Boolean,
-    onSelectTab: (CyberToolsTab) -> Unit
+    onSelectTab: (CyberToolsTab) -> Unit,
+    onOpenRemoteControls: () -> Unit
 ) {
     Column {
         OverviewRow(
@@ -258,9 +265,20 @@ private fun CyberToolsOverview(
                 "$iButtonCount iButton" + if (gpioAvailable) " • 8 pin" else "",
                 CyberToolsTab.GPIO_IBUTTON
             ),
-            null,
+            OverviewCardSpec("🔑 MFKEY32", "UID/Nonce'dan anahtar hesapla", CyberToolsTab.MFKEY32),
             onSelectTab = onSelectTab
         )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            OverviewCard(
+                OverviewCardSpec("📺 KUMANDA KÜTÜPHANESİ", "Marka bazlı IR kurulumu", CyberToolsTab.ALL),
+                modifier = Modifier.weight(1f),
+                onClick = onOpenRemoteControls
+            )
+            Box(modifier = Modifier.weight(1f))
+        }
     }
 }
 
@@ -325,6 +343,21 @@ interface GpioPanelApi {
     suspend fun setInputPull(pin: FGpioPin, pull: FGpioInputPull): Result<Unit>
     suspend fun readPin(pin: FGpioPin): Result<Boolean>
     suspend fun writePin(pin: FGpioPin, value: Boolean): Result<Unit>
+}
+
+@Composable
+private fun MfKey32LauncherSection(onOpenMfKey32: () -> Unit) {
+    CyberSectionCard(
+        title = "🔑 MFKEY32",
+        subtitle = "Mifare Classic okuyucudan toplanan nonce/UID verilerinden şifreleme " +
+            "anahtarlarını hesaplar. Tam akış (dosya seçimi, hesaplama, sonuç listesi) " +
+            "kendi ekranında açılır."
+    ) {
+        Button(
+            onClick = onOpenMfKey32,
+            colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
+        ) { Text("▶ MFKEY32 EKRANINI AÇ") }
+    }
 }
 
 @Composable
@@ -539,13 +572,19 @@ private fun BadUsbSection(
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
         )
 
+        val badUsbButtonContentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+
         Row(
-            modifier = Modifier.padding(top = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             OutlinedButton(
-                onClick = { issues = DuckyScriptValidator.validate(scriptContent) }
-            ) { Text("✓ SÖZDİZİMİ DENETLE", color = NeonCyan) }
+                onClick = { issues = DuckyScriptValidator.validate(scriptContent) },
+                contentPadding = badUsbButtonContentPadding,
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("✓ DENETLE", color = NeonCyan, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+            }
 
             Button(
                 onClick = {
@@ -568,13 +607,57 @@ private fun BadUsbSection(
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(backgroundColor = NeonCyan, contentColor = CyberBg)
-            ) { Text("⬆ YÜKLE") }
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonCyan, contentColor = CyberBg),
+                contentPadding = badUsbButtonContentPadding,
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("⬆ YÜKLE", maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+            }
+        }
 
+        Row(
+            modifier = Modifier.padding(top = 8.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Button(
                 onClick = { showConfirmDialog = true },
-                colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg)
-            ) { Text("▶ ÇALIŞTIR") }
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg),
+                contentPadding = badUsbButtonContentPadding,
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("▶ ÇALIŞTIR", maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+            }
+
+            Button(
+                onClick = {
+                    val validationIssues = DuckyScriptValidator.validate(scriptContent)
+                    issues = validationIssues
+                    if (validationIssues.isEmpty()) {
+                        scope.launch {
+                            status = "Flipper'a yükleniyor…"
+                            val uploadResult = onUploadScript(scriptPath, scriptContent)
+                            if (uploadResult.isSuccess) {
+                                refreshScripts()
+                                runOnFlipper()
+                            } else {
+                                val message = "Yükleme hatası: ${uploadResult.exceptionOrNull()?.message}"
+                                status = message
+                                addHistory(message, false)
+                            }
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(backgroundColor = NeonGreen, contentColor = CyberBg),
+                contentPadding = badUsbButtonContentPadding,
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    "▶ KAYDET & ÇALIŞTIR",
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
 
         if (issues.isNotEmpty()) {
@@ -831,12 +914,16 @@ private fun SubGhzSection(
             keys.forEach { key ->
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = key.path.nameWithoutExtension,
                         color = NeonGreen,
-                        modifier = Modifier.padding(end = 8.dp)
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = 8.dp).weight(1f)
                     )
                     emulateButton(key)
                 }
@@ -896,12 +983,16 @@ private fun NfcRfidSection(
             keys.forEach { key ->
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = key.path.nameWithoutExtension,
                         color = NeonGreen,
-                        modifier = Modifier.padding(end = 8.dp)
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = 8.dp).weight(1f)
                     )
                     emulateButton(key)
                 }

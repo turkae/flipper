@@ -7,34 +7,31 @@ import org.junit.Test
 class ToolsNavigationConfigTest {
 
     @Test
-    fun `null deeplink opens only Main`() {
+    fun `null deeplink opens only CyberTools`() {
         val stack = null.toConfigStack()
-        assertEquals(listOf(ToolsNavigationConfig.Main), stack)
+        assertEquals(listOf(ToolsNavigationConfig.CyberTools), stack)
     }
 
     @Test
-    fun `OpenCyberTools pushes CyberTools on top of Main`() {
+    fun `OpenCyberTools opens only CyberTools`() {
         val stack = Deeplink.BottomBar.ToolsTab.OpenCyberTools.toConfigStack()
-        assertEquals(
-            listOf(ToolsNavigationConfig.Main, ToolsNavigationConfig.CyberTools),
-            stack
-        )
+        assertEquals(listOf(ToolsNavigationConfig.CyberTools), stack)
     }
 
     @Test
-    fun `OpenRemoteControls pushes RemoteControls on top of Main`() {
+    fun `OpenRemoteControls pushes RemoteControls on top of CyberTools`() {
         val stack = Deeplink.BottomBar.ToolsTab.OpenRemoteControls.toConfigStack()
         assertEquals(
-            listOf(ToolsNavigationConfig.Main, ToolsNavigationConfig.RemoteControls),
+            listOf(ToolsNavigationConfig.CyberTools, ToolsNavigationConfig.RemoteControls),
             stack
         )
     }
 
     @Test
-    fun `OpenMfKey pushes MfKey32 on top of Main`() {
+    fun `OpenMfKey pushes MfKey32 on top of CyberTools`() {
         val stack = Deeplink.BottomBar.ToolsTab.OpenMfKey.toConfigStack()
         assertEquals(
-            listOf(ToolsNavigationConfig.Main, ToolsNavigationConfig.MfKey32),
+            listOf(ToolsNavigationConfig.CyberTools, ToolsNavigationConfig.MfKey32),
             stack
         )
     }

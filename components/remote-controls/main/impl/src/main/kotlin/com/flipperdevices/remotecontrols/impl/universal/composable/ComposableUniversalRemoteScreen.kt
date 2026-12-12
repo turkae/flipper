@@ -59,15 +59,12 @@ fun ComposableUniversalRemoteScreen(
     ) {
         TopBar(onBack = onBack, onOpenAdvancedWizard = onOpenAdvancedWizard)
         when (state) {
-            State.Loading -> CenteredMessage("Flipper SD kartı taranıyor...")
+            State.Loading -> ScanningKeypadContent()
             State.NotConnected -> OfflineContent(
                 onConnect = { rootNavigation.push(RootScreenConfig.FirstPair(null)) }
             )
 
-            State.NoUniversalFiles -> CenteredMessage(
-                "Bu Flipper'da evrensel kumanda dosyası (tv.ir/ac.ir) bulunamadı.\n" +
-                    "Markanıza göre kurulum için aşağıdaki butonu kullanın."
-            )
+            State.NoUniversalFiles -> NoUniversalFilesContent(onOpenAdvancedWizard = onOpenAdvancedWizard)
 
             is State.Loaded -> LoadedContent(
                 state = state,
@@ -151,13 +148,80 @@ private fun OfflineContent(onConnect: () -> Unit) {
 }
 
 @Composable
-private fun CenteredMessage(text: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+private fun ScanningKeypadContent() {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(SignalCyan.copy(alpha = 0.1f), RoundedCornerShape(10.dp))
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            CircularProgressIndicator(color = SignalCyan, modifier = Modifier.height(16.dp))
+            Text(
+                text = "Flipper SD kartı taranıyor… (en fazla 4 sn)",
+                color = SignalCyan,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(start = 10.dp)
+            )
+        }
         Text(
-            text = text,
-            color = Color.Gray,
-            modifier = Modifier.padding(32.dp)
+            text = "EVRENSEL TUŞ TAKIMI",
+            color = TelemetryGreen.copy(alpha = 0.45f),
+            fontWeight = FontWeight.Bold,
+            fontSize = 11.sp,
+            modifier = Modifier.padding(top = 24.dp, bottom = 10.dp)
         )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(OFFLINE_KEYPAD_LABELS) { label ->
+                RemoteButton(label = label, enabled = false, onClick = {})
+            }
+        }
+    }
+}
+
+@Composable
+private fun NoUniversalFilesContent(onOpenAdvancedWizard: () -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(SignalCyan.copy(alpha = 0.1f), RoundedCornerShape(10.dp))
+                .padding(14.dp)
+        ) {
+            Text(
+                text = "Bu Flipper'da evrensel kumanda dosyası (tv.ir/ac.ir) bulunamadı.",
+                color = SignalCyan,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp
+            )
+            Text(
+                text = "Markanıza göre kurulumu yapan yerleşik IR kütüphanesini kullanarak hemen " +
+                    "kontrol kurabilirsiniz.",
+                color = SignalCyan.copy(alpha = 0.7f),
+                fontSize = 12.sp,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            Button(
+                onClick = onOpenAdvancedWizard,
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                colors = ButtonDefaults.buttonColors(backgroundColor = SignalCyan, contentColor = CyberBg)
+            ) {
+                Text("MARKA SEÇ VE KUR", fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(
+            text = "TUŞ TAKIMI (ÖNİZLEME)",
+            color = TelemetryGreen.copy(alpha = 0.45f),
+            fontWeight = FontWeight.Bold,
+            fontSize = 11.sp,
+            modifier = Modifier.padding(top = 24.dp, bottom = 10.dp)
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(OFFLINE_KEYPAD_LABELS) { label ->
+                RemoteButton(label = label, enabled = false, onClick = {})
+            }
+        }
     }
 }
 

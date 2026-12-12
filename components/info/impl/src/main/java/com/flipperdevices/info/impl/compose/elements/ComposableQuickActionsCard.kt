@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flipperdevices.core.ui.ktx.clickableRipple
@@ -25,7 +26,6 @@ private val SignalCyan = Color(0xFF00E5FF)
 private val NeonPurple = Color(0xFFB46CFF)
 private val NeonAmber = Color(0xFFFFC14D)
 private val CyberBg = Color(0xFF0D131A)
-private val CyberFrame = Color(0xFF1B2A38)
 
 /**
  * Hızlı erişim ızgarası: Flipper/Momentum'un ana işlevlerine tek dokunuşla
@@ -45,82 +45,115 @@ fun ComposableQuickActionsCard(
     onOpenDeviceManagementQuick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    Column(modifier = modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
+        // 2 büyük "hero" operasyon kartı: en sık kullanılan iki akış.
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            HeroActionCard(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.REMOTE_SCREEN,
+                title = "CANLI EKRAN & KUMANDA",
+                subtitle = "D-Pad • Gerçek zamanlı yansıtma",
+                accent = NeonPurple,
+                onClick = onOpenScreenStreaming
+            )
+            HeroActionCard(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.INFRARED,
+                title = "EVRENSEL IR KUMANDA",
+                subtitle = "TV • Klima • Projeksiyon",
+                accent = TelemetryGreen,
+                onClick = onOpenInfraredQuick
+            )
+        }
+
+        // 4 kompakt taktik modül kartı (2x2 ızgara).
+        Row(
+            modifier = Modifier.padding(top = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            QuickActionButton(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.CYBER_TOOLS,
+                title = "SİBER ARAÇLAR",
+                subtitle = "BadUSB • Sub-GHz • NFC • Marauder",
+                accent = SignalCyan,
+                onClick = onOpenCyberToolsQuick
+            )
+            QuickActionButton(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.FILE_MANAGER,
+                title = "SD & .FAP",
+                subtitle = "/ext Dosya Gezgini • Uygulamalar",
+                accent = SignalCyan,
+                onClick = onOpenArchiveQuick
+            )
+        }
+        Row(
+            modifier = Modifier.padding(top = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            QuickActionButton(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.DEVICE_MANAGEMENT,
+                title = "CİHAZ YÖNETİMİ",
+                subtitle = "Donanım • Bellenim",
+                accent = TelemetryGreen,
+                onClick = onOpenDeviceManagementQuick
+            )
+            QuickActionButton(
+                modifier = Modifier.weight(1f),
+                icon = TacticalIcon.SETTINGS,
+                title = "AYARLAR",
+                subtitle = "HUD • Bildirim • Sistem",
+                accent = NeonAmber,
+                onClick = onOpenOptions
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeroActionCard(
+    icon: TacticalIcon,
+    title: String,
+    subtitle: String,
+    accent: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 14.dp),
+        modifier = modifier,
         shape = RoundedCornerShape(12.dp),
         backgroundColor = CyberBg,
-        border = BorderStroke(1.dp, CyberFrame)
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.5f))
     ) {
-        Column(Modifier.padding(14.dp)) {
+        Column(
+            modifier = Modifier
+                .clickableRipple(onClick = onClick)
+                .padding(vertical = 18.dp, horizontal = 10.dp)
+                .fillMaxWidth(),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+        ) {
+            ComposableTacticalIcon(icon = icon, color = accent, modifier = Modifier.size(30.dp))
             Text(
-                text = "HIZLI ERİŞİM",
-                color = TelemetryGreen.copy(alpha = 0.7f),
+                text = title,
+                color = accent,
                 fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(bottom = 10.dp)
+                fontSize = 13.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 8.dp)
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.INFRARED,
-                    title = "KIZILÖTESİ",
-                    subtitle = "Evrensel TV/Klima • Arşiv",
-                    accent = TelemetryGreen,
-                    onClick = onOpenInfraredQuick
-                )
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.CYBER_TOOLS,
-                    title = "SİBER ARAÇLAR",
-                    subtitle = "BadUSB • Marauder • RF",
-                    accent = SignalCyan,
-                    onClick = onOpenCyberToolsQuick
-                )
-            }
-            Row(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.REMOTE_SCREEN,
-                    title = "UZAKTAN KUMANDA",
-                    subtitle = "Canlı Ekran • D-Pad",
-                    accent = NeonPurple,
-                    onClick = onOpenScreenStreaming
-                )
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.SETTINGS,
-                    title = "AYARLAR",
-                    subtitle = "HUD • Bildirim • Sistem",
-                    accent = NeonAmber,
-                    onClick = onOpenOptions
-                )
-            }
-            Row(
-                modifier = Modifier.padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.FILE_MANAGER,
-                    title = "DOSYA YÖNETİCİSİ",
-                    subtitle = "/ext SD Kart • .fap Çalıştır",
-                    accent = SignalCyan,
-                    onClick = onOpenArchiveQuick
-                )
-                QuickActionButton(
-                    modifier = Modifier.weight(1f),
-                    icon = TacticalIcon.DEVICE_MANAGEMENT,
-                    title = "CİHAZ YÖNETİMİ",
-                    subtitle = "Donanım • Bellenim",
-                    accent = TelemetryGreen,
-                    onClick = onOpenDeviceManagementQuick
-                )
-            }
+            Text(
+                text = subtitle,
+                color = accent.copy(alpha = 0.6f),
+                fontSize = 10.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp)
+            )
         }
     }
 }
@@ -152,6 +185,8 @@ private fun QuickActionButton(
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 6.dp)
         )
         Text(
@@ -159,6 +194,8 @@ private fun QuickActionButton(
             color = accent.copy(alpha = 0.6f),
             fontSize = 10.sp,
             textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 2.dp)
         )
     }

@@ -12,6 +12,8 @@ import com.flipperdevices.bridge.connection.feature.provider.api.getSync
 import com.flipperdevices.bridge.connection.feature.emulate.api.model.EmulateConfig
 import com.flipperdevices.bridge.connection.feature.storage.api.FStorageFeatureApi
 import com.flipperdevices.bridge.connection.feature.storage.api.model.FileType
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.unit.dp
 import com.flipperdevices.bridge.dao.api.delegates.key.SimpleKeyApi
 import com.flipperdevices.bridge.dao.api.model.FlipperKey
 import com.flipperdevices.bridge.dao.api.model.FlipperKeyType
@@ -32,6 +34,8 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
     @Assisted private val componentContext: ComponentContext,
     @Assisted private val onBack: () -> Unit,
     @Assisted private val onOpenFileManager: () -> Unit,
+    @Assisted private val onOpenMfKey32: () -> Unit,
+    @Assisted private val onOpenRemoteControls: () -> Unit,
     private val fFeatureProvider: FFeatureProvider,
     private val simpleKeyApi: SimpleKeyApi,
     private val keyEmulateApi: KeyEmulateApi,
@@ -64,6 +68,8 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
         ComposableCyberToolsScreen(
             onBack = onBack,
             onOpenFileManager = onOpenFileManager,
+            onOpenMfKey32 = onOpenMfKey32,
+            onOpenRemoteControls = onOpenRemoteControls,
             onUploadScript = ::uploadScript,
             onLaunch = { appName, args ->
                 val api = fFeatureProvider.getSync<FAppStartFeatureApi>()
@@ -113,7 +119,7 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
     @Composable
     private fun emulateButtonFor(keyType: FlipperKeyType, key: FlipperKey) {
         keyEmulateApi.ComposableEmulateButton(
-            modifier = androidx.compose.ui.Modifier,
+            modifier = androidx.compose.ui.Modifier.widthIn(min = 96.dp, max = 150.dp),
             emulateConfig = EmulateConfig(
                 keyType = keyType,
                 keyPath = key.path
@@ -129,6 +135,8 @@ class CyberToolsScreenDecomposeComponentImpl @AssistedInject constructor(
             componentContext: ComponentContext,
             onBack: () -> Unit,
             onOpenFileManager: () -> Unit,
+            onOpenMfKey32: () -> Unit,
+            onOpenRemoteControls: () -> Unit,
         ): CyberToolsScreenDecomposeComponentImpl
     }
 }
