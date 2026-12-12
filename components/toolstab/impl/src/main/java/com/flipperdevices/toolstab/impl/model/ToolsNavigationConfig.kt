@@ -22,6 +22,10 @@ fun Deeplink.BottomBar.ToolsTab?.toConfigStack(): List<ToolsNavigationConfig> {
     val stack = mutableListOf<ToolsNavigationConfig>(ToolsNavigationConfig.Main)
     when (this) {
         is Deeplink.BottomBar.ToolsTab.OpenMfKey -> stack.add(ToolsNavigationConfig.MfKey32)
+        is Deeplink.BottomBar.ToolsTab.OpenRemoteControls ->
+            stack.add(ToolsNavigationConfig.RemoteControls)
+        is Deeplink.BottomBar.ToolsTab.OpenCyberTools ->
+            stack.add(ToolsNavigationConfig.CyberTools)
         null -> {}
     }
     return stack

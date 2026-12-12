@@ -143,7 +143,8 @@ class BottomBarDecomposeComponentImpl @AssistedInject constructor(
         is BottomBarTabConfig.Device -> deviceScreenFactory(
             componentContext = componentContext,
             deeplink = config.deeplink,
-            onBack = { navigation.popOr(onBack::invoke) }
+            onBack = { navigation.popOr(onBack::invoke) },
+            onDeeplink = ::handleDeeplink
         )
 
         is BottomBarTabConfig.Tools -> toolsScreenFactory(

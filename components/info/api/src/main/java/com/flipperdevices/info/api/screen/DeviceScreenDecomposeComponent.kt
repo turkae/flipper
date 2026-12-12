@@ -11,7 +11,8 @@ abstract class DeviceScreenDecomposeComponent<C : Any> : CompositeDecomposeCompo
         operator fun invoke(
             componentContext: ComponentContext,
             deeplink: Deeplink.BottomBar.DeviceTab?,
-            onBack: DecomposeOnBackParameter
+            onBack: DecomposeOnBackParameter,
+            onDeeplink: (Deeplink.BottomBar) -> Unit
         ): DeviceScreenDecomposeComponent<*>
     }
 }

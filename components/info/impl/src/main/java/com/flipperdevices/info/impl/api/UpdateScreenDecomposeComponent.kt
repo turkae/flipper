@@ -38,6 +38,7 @@ class UpdateScreenDecomposeComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted private val deeplink: Deeplink.BottomBar.DeviceTab.WebUpdate?,
     @Assisted private val navigator: StackNavigator<DeviceScreenNavigationConfig>,
+    @Assisted private val onDeeplink: (Deeplink.BottomBar) -> Unit,
     private val updaterCardApi: UpdaterCardApi,
     private val deviceStatusViewModelProvider: Provider<DeviceStatusViewModel>,
     private val connectViewModelProvider: Provider<ConnectViewModel>,
@@ -111,6 +112,12 @@ class UpdateScreenDecomposeComponent @AssistedInject constructor(
             onOpenRemoteControl = {
                 metricApi.reportSimpleEvent(SimpleEvent.EXPERIMENTAL_OPEN_SCREEN_STREAMING)
                 rootNavigation.push(RootScreenConfig.ScreenStreaming)
+            },
+            onOpenInfraredQuick = {
+                onDeeplink(Deeplink.BottomBar.ToolsTab.OpenRemoteControls)
+            },
+            onOpenCyberToolsQuick = {
+                onDeeplink(Deeplink.BottomBar.ToolsTab.OpenCyberTools)
             }
         )
     }
@@ -124,7 +131,8 @@ class UpdateScreenDecomposeComponent @AssistedInject constructor(
         operator fun invoke(
             componentContext: ComponentContext,
             deeplink: Deeplink.BottomBar.DeviceTab.WebUpdate?,
-            navigator: StackNavigator<DeviceScreenNavigationConfig>
+            navigator: StackNavigator<DeviceScreenNavigationConfig>,
+            onDeeplink: (Deeplink.BottomBar) -> Unit
         ): UpdateScreenDecomposeComponent
     }
 }

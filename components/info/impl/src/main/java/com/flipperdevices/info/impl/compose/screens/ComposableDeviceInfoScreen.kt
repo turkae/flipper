@@ -53,6 +53,8 @@ fun ComposableDeviceInfoScreen(
     alarmOnFlipper: () -> Unit,
     onOpenRemoteControl: () -> Unit,
     onStartUpdateRequest: (UpdateRequest) -> Unit,
+    onOpenInfraredQuick: () -> Unit,
+    onOpenCyberToolsQuick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var refreshRequested: Boolean by remember { mutableStateOf(false) }
@@ -71,6 +73,11 @@ fun ComposableDeviceInfoScreen(
                 .verticalScroll(scrollState)
         ) {
             ComposableDeviceBar(deviceStatus, hardwareColor)
+            com.flipperdevices.info.impl.compose.elements.ComposableQuickActionsCard(
+                modifier = Modifier.padding(top = 14.dp),
+                onOpenInfraredQuick = onOpenInfraredQuick,
+                onOpenCyberToolsQuick = onOpenCyberToolsQuick
+            )
             updaterCardApi.ComposableUpdaterCard(
                 modifier = Modifier.padding(top = 14.dp),
                 onStartUpdateRequest = onStartUpdateRequest,

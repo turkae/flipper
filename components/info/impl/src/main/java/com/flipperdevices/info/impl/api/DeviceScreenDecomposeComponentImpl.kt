@@ -25,6 +25,7 @@ class DeviceScreenDecomposeComponentImpl @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted deeplink: Deeplink.BottomBar.DeviceTab?,
     @Assisted private val onBack: DecomposeOnBackParameter,
+    @Assisted private val onDeeplink: (Deeplink.BottomBar) -> Unit,
     private val settingsFactory: SettingsDecomposeComponent.Factory,
     private val updateFactory: UpdateScreenDecomposeComponent.Factory,
     private val fullInfoDecomposeComponentFactory: FullInfoDecomposeComponent.Factory
@@ -50,7 +51,8 @@ class DeviceScreenDecomposeComponentImpl @AssistedInject constructor(
         is DeviceScreenNavigationConfig.Update -> updateFactory(
             componentContext,
             config.deeplink,
-            navigation
+            navigation,
+            onDeeplink
         )
 
         DeviceScreenNavigationConfig.FullInfo -> fullInfoDecomposeComponentFactory(

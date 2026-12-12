@@ -90,6 +90,12 @@ sealed interface Deeplink {
 
             @Serializable
             data object OpenMfKey : ToolsTab
+
+            @Serializable
+            data object OpenRemoteControls : ToolsTab
+
+            @Serializable
+            data object OpenCyberTools : ToolsTab
         }
     }
 }
