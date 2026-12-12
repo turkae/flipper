@@ -3,7 +3,10 @@ package com.flipperdevices.toolstab.impl.composable.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -32,11 +35,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioInputPull
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPin
 import com.flipperdevices.bridge.connection.feature.gpio.api.FGpioPinMode
@@ -56,6 +61,15 @@ private val NeonGreen = Color(0xFF39FF88)
 private val NeonCyan = Color(0xFF32E8FF)
 private val CyberBg = Color(0xFF0B0F10)
 private val CyberCard = Color(0xFF11181A)
+
+private enum class CyberToolsTab(val label: String) {
+    ALL("TÜMÜ"),
+    BADUSB("BADUSB / KB"),
+    SUB_GHZ("SUB-GHZ"),
+    NFC_RFID("NFC / RFID"),
+    MARAUDER("MARAUDER"),
+    GPIO_IBUTTON("GPIO & IBUTTON")
+}
 
 /**
  * Tek dokunuşla BadUSB (USB/BT) ve WiFi Marauder başlatma ekranı.
@@ -91,71 +105,213 @@ fun ComposableCyberToolsScreen(
     },
 ) {
     val rootNavigation = LocalRootNavigation.current
+    val onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+    var selectedTab by remember { mutableStateOf(CyberToolsTab.ALL) }
+
+    val iButtonKeys by iButtonKeysFlow.collectAsState(initial = emptyList())
+    val nfcKeys by nfcKeysFlow.collectAsState(initial = emptyList())
+    val rfidKeys by rfidKeysFlow.collectAsState(initial = emptyList())
+    val subGhzKeys by subGhzKeysFlow.collectAsState(initial = emptyList())
+
     Column(
         modifier = modifier
             .fillMaxWidth()
             .background(CyberBg)
             .statusBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
     ) {
-        CyberTopBar(onBack = onBack)
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+            CyberTopBar(onBack = onBack)
+        }
 
-        BadUsbSection(
-            onLaunch = onLaunch,
-            onOpenFileManager = onOpenFileManager,
-            onUploadScript = onUploadScript,
-            onListScripts = onListBadUsbScripts,
-            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+        CyberToolsTabRow(selectedTab = selectedTab, onTabSelected = { selectedTab = it })
+
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
+        ) {
+            when (selectedTab) {
+                CyberToolsTab.ALL -> CyberToolsOverview(
+                    subGhzCount = subGhzKeys.size,
+                    nfcRfidCount = nfcKeys.size + rfidKeys.size,
+                    iButtonCount = iButtonKeys.size,
+                    gpioAvailable = gpioApi != null,
+                    onSelectTab = { selectedTab = it }
+                )
+
+                CyberToolsTab.BADUSB -> BadUsbSection(
+                    onLaunch = onLaunch,
+                    onOpenFileManager = onOpenFileManager,
+                    onUploadScript = onUploadScript,
+                    onListScripts = onListBadUsbScripts,
+                    onShowFlipperScreen = onShowFlipperScreen
+                )
+
+                CyberToolsTab.MARAUDER -> MarauderSection(
+                    onLaunch = onLaunch,
+                    onShowFlipperScreen = onShowFlipperScreen
+                )
+
+                CyberToolsTab.SUB_GHZ -> SubGhzSection(
+                    onLaunch = onLaunch,
+                    keysFlow = subGhzKeysFlow,
+                    emulateButton = subGhzEmulateButton,
+                    onShowFlipperScreen = onShowFlipperScreen
+                )
+
+                CyberToolsTab.NFC_RFID -> Column {
+                    NfcRfidSection(
+                        title = "📶 NFC",
+                        readLaunchAppName = "NFC",
+                        onLaunch = onLaunch,
+                        keysFlow = nfcKeysFlow,
+                        emulateButton = nfcEmulateButton
+                    )
+                    Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+                    NfcRfidSection(
+                        title = "📶 RFID (125 kHz)",
+                        readLaunchAppName = "125 kHz RFID",
+                        onLaunch = onLaunch,
+                        keysFlow = rfidKeysFlow,
+                        emulateButton = rfidEmulateButton
+                    )
+                }
+
+                CyberToolsTab.GPIO_IBUTTON -> Column {
+                    IButtonSection(
+                        onLaunch = onLaunch,
+                        keysFlow = iButtonKeysFlow,
+                        emulateButton = iButtonEmulateButton
+                    )
+                    if (gpioApi != null) {
+                        Divider(
+                            color = NeonGreen.copy(alpha = 0.15f),
+                            modifier = Modifier.padding(vertical = 16.dp)
+                        )
+                        GpioSection(gpioApi = gpioApi)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CyberToolsTabRow(selectedTab: CyberToolsTab, onTabSelected: (CyberToolsTab) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        CyberToolsTab.entries.forEach { tab ->
+            val isSelected = tab == selectedTab
+            Box(
+                modifier = Modifier
+                    .background(
+                        if (isSelected) NeonGreen.copy(alpha = 0.15f) else CyberCard,
+                        RoundedCornerShape(6.dp)
+                    )
+                    .border(
+                        BorderStroke(1.dp, if (isSelected) NeonGreen else NeonCyan.copy(alpha = 0.2f)),
+                        RoundedCornerShape(6.dp)
+                    )
+                    .clickable { onTabSelected(tab) }
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = tab.label,
+                    color = if (isSelected) NeonGreen else NeonCyan.copy(alpha = 0.6f),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    softWrap = false
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CyberToolsOverview(
+    subGhzCount: Int,
+    nfcRfidCount: Int,
+    iButtonCount: Int,
+    gpioAvailable: Boolean,
+    onSelectTab: (CyberToolsTab) -> Unit
+) {
+    Column {
+        OverviewRow(
+            OverviewCardSpec("⚡ BADUSB / KB", "DuckyScript • Canlı Ekran", CyberToolsTab.BADUSB),
+            OverviewCardSpec("📡 MARAUDER", "ESP32 • Canlı HUD", CyberToolsTab.MARAUDER),
+            onSelectTab = onSelectTab
         )
-
-        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
-
-        MarauderSection(
-            onLaunch = onLaunch,
-            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+        OverviewRow(
+            OverviewCardSpec("📶 SUB-GHZ", "$subGhzCount kayıt", CyberToolsTab.SUB_GHZ),
+            OverviewCardSpec("📶 NFC / RFID", "$nfcRfidCount kayıt", CyberToolsTab.NFC_RFID),
+            onSelectTab = onSelectTab
         )
-
-        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
-
-        SubGhzSection(
-            onLaunch = onLaunch,
-            keysFlow = subGhzKeysFlow,
-            emulateButton = subGhzEmulateButton,
-            onShowFlipperScreen = { rootNavigation.push(RootScreenConfig.ScreenStreaming) }
+        OverviewRow(
+            OverviewCardSpec(
+                "🔧 GPIO & IBUTTON",
+                "$iButtonCount iButton" + if (gpioAvailable) " • 8 pin" else "",
+                CyberToolsTab.GPIO_IBUTTON
+            ),
+            null,
+            onSelectTab = onSelectTab
         )
+    }
+}
 
-        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
+private data class OverviewCardSpec(val title: String, val subtitle: String, val tab: CyberToolsTab)
 
-        NfcRfidSection(
-            title = "📶 NFC",
-            readLaunchAppName = "NFC",
-            onLaunch = onLaunch,
-            keysFlow = nfcKeysFlow,
-            emulateButton = nfcEmulateButton
-        )
+@Composable
+private fun OverviewRow(
+    first: OverviewCardSpec,
+    second: OverviewCardSpec?,
+    onSelectTab: (CyberToolsTab) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        OverviewCard(first, modifier = Modifier.weight(1f), onClick = { onSelectTab(first.tab) })
+        if (second != null) {
+            OverviewCard(second, modifier = Modifier.weight(1f), onClick = { onSelectTab(second.tab) })
+        } else {
+            Box(modifier = Modifier.weight(1f))
+        }
+    }
+}
 
-        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
-
-        NfcRfidSection(
-            title = "📶 RFID (125 kHz)",
-            readLaunchAppName = "125 kHz RFID",
-            onLaunch = onLaunch,
-            keysFlow = rfidKeysFlow,
-            emulateButton = rfidEmulateButton
-        )
-
-        Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
-
-        IButtonSection(
-            onLaunch = onLaunch,
-            keysFlow = iButtonKeysFlow,
-            emulateButton = iButtonEmulateButton
-        )
-
-        if (gpioApi != null) {
-            Divider(color = NeonGreen.copy(alpha = 0.15f), modifier = Modifier.padding(vertical = 16.dp))
-            GpioSection(gpioApi = gpioApi)
+@Composable
+private fun OverviewCard(spec: OverviewCardSpec, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Card(
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(10.dp),
+        backgroundColor = CyberCard,
+        border = BorderStroke(1.dp, NeonCyan.copy(alpha = 0.3f)),
+        elevation = 0.dp
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Text(
+                text = spec.title,
+                color = NeonGreen,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = spec.subtitle,
+                color = NeonCyan.copy(alpha = 0.6f),
+                fontSize = 11.sp,
+                modifier = Modifier.padding(top = 4.dp)
+            )
         }
     }
 }

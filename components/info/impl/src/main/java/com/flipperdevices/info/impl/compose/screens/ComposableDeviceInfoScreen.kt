@@ -4,6 +4,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.verticalScroll
@@ -11,6 +12,7 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.darkColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +34,7 @@ import com.flipperdevices.info.impl.compose.elements.ComposableConnectedDeviceAc
 import com.flipperdevices.info.impl.compose.elements.ComposableFirmwareUpdate
 import com.flipperdevices.info.impl.compose.elements.ComposablePairDeviceActionCard
 import com.flipperdevices.info.impl.compose.elements.ComposableQuickActionsCard
+import com.flipperdevices.info.impl.compose.elements.ComposableTerminalTicker
 import com.flipperdevices.info.impl.compose.info.ComposableInfoCard
 import com.flipperdevices.info.impl.model.DeviceStatus
 import com.flipperdevices.info.impl.model.FlipperBasicInfo
@@ -75,6 +78,7 @@ fun ComposableDeviceInfoScreen(
     modifier: Modifier = Modifier
 ) {
     var refreshRequested: Boolean by remember { mutableStateOf(false) }
+    val synchronizationState by connectViewModel.synchronizationState.collectAsState()
 
     val darkPallet = getThemedFlipperPallet(isLight = false)
     val darkPalletV2 = getThemedFlipperPalletV2(isLight = false)
@@ -84,63 +88,74 @@ fun ComposableDeviceInfoScreen(
         LocalPalletV2 provides darkPalletV2,
     ) {
         MaterialTheme(colors = darkColors()) {
-            SwipeRefresh(
+            Column(
                 modifier = modifier
                     .fillMaxSize()
                     .background(CyberBackground)
-                    .statusBarsPadding(),
-                onRefresh = { refreshRequested = true }
+                    .statusBarsPadding()
             ) {
-                Column(
+                SwipeRefresh(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .background(CyberBackground)
-                        .verticalScroll(scrollState)
+                        .fillMaxWidth()
+                        .weight(1f),
+                    onRefresh = { refreshRequested = true }
                 ) {
-                    ComposableCommandCenterHeader(deviceStatus, connectViewModel)
-                    ComposableQuickActionsCard(
-                        modifier = Modifier.padding(top = 14.dp),
-                        onOpenInfraredQuick = onOpenInfraredQuick,
-                        onOpenCyberToolsQuick = onOpenCyberToolsQuick,
-                        onOpenScreenStreaming = onOpenRemoteControl,
-                        onOpenOptions = onOpenOptions,
-                        onOpenArchiveQuick = onOpenArchiveQuick,
-                        onOpenDeviceManagementQuick = onOpenFullDeviceInfo
-                    )
-                    updaterCardApi.ComposableUpdaterCard(
-                        modifier = Modifier.padding(top = 14.dp),
-                        onStartUpdateRequest = onStartUpdateRequest,
-                        requestRefresh = refreshRequested,
-                        onRefreshRequestExecute = { refreshRequested = false },
-                        deeplink = deeplink,
-                        componentContext = componentContext
-                    )
-                    ComposableFirmwareUpdate(
-                        modifier = Modifier.padding(top = 14.dp),
-                        supportedState = supportedState
-                    )
-                    ComposableInfoCard(
-                        modifier = Modifier.padding(top = 14.dp),
-                        onOpenFullDeviceInfo = onOpenFullDeviceInfo,
-                        deviceStatus = deviceStatus,
-                        updateState = updateState,
-                        firmwareUpdateState = supportedState,
-                        deviceInfo = deviceInfo
-                    )
-                    ComposableConnectedDeviceActionCard(
-                        modifier = Modifier.padding(top = 14.dp),
-                        deviceStatus = deviceStatus,
-                        supportedState = supportedState,
-                        requestSynchronize = connectViewModel::requestSynchronize,
-                        alarmOnFlipper = alarmOnFlipper,
-                        hasAlarm = hasAlarm
-                    )
-                    ComposablePairDeviceActionCard(
-                        modifier = Modifier.padding(top = 14.dp, bottom = 14.dp),
-                        deviceStatus = deviceStatus,
-                        connectViewModel = connectViewModel
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(CyberBackground)
+                            .verticalScroll(scrollState)
+                    ) {
+                        ComposableCommandCenterHeader(deviceStatus, connectViewModel, deviceInfo)
+                        ComposableQuickActionsCard(
+                            modifier = Modifier.padding(top = 14.dp),
+                            onOpenInfraredQuick = onOpenInfraredQuick,
+                            onOpenCyberToolsQuick = onOpenCyberToolsQuick,
+                            onOpenScreenStreaming = onOpenRemoteControl,
+                            onOpenOptions = onOpenOptions,
+                            onOpenArchiveQuick = onOpenArchiveQuick,
+                            onOpenDeviceManagementQuick = onOpenFullDeviceInfo
+                        )
+                        updaterCardApi.ComposableUpdaterCard(
+                            modifier = Modifier.padding(top = 14.dp),
+                            onStartUpdateRequest = onStartUpdateRequest,
+                            requestRefresh = refreshRequested,
+                            onRefreshRequestExecute = { refreshRequested = false },
+                            deeplink = deeplink,
+                            componentContext = componentContext
+                        )
+                        ComposableFirmwareUpdate(
+                            modifier = Modifier.padding(top = 14.dp),
+                            supportedState = supportedState
+                        )
+                        ComposableInfoCard(
+                            modifier = Modifier.padding(top = 14.dp),
+                            onOpenFullDeviceInfo = onOpenFullDeviceInfo,
+                            deviceStatus = deviceStatus,
+                            updateState = updateState,
+                            firmwareUpdateState = supportedState,
+                            deviceInfo = deviceInfo
+                        )
+                        ComposableConnectedDeviceActionCard(
+                            modifier = Modifier.padding(top = 14.dp),
+                            deviceStatus = deviceStatus,
+                            supportedState = supportedState,
+                            requestSynchronize = connectViewModel::requestSynchronize,
+                            alarmOnFlipper = alarmOnFlipper,
+                            hasAlarm = hasAlarm
+                        )
+                        ComposablePairDeviceActionCard(
+                            modifier = Modifier.padding(top = 14.dp, bottom = 14.dp),
+                            deviceStatus = deviceStatus,
+                            connectViewModel = connectViewModel
+                        )
+                    }
                 }
+                ComposableTerminalTicker(
+                    deviceStatus = deviceStatus,
+                    synchronizationState = synchronizationState,
+                    deviceInfo = deviceInfo
+                )
             }
         }
     }

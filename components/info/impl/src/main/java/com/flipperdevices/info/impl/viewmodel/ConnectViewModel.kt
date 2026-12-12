@@ -3,10 +3,12 @@ package com.flipperdevices.info.impl.viewmodel
 import androidx.datastore.core.DataStore
 import com.flipperdevices.bridge.connection.service.api.FConnectionService
 import com.flipperdevices.bridge.synchronization.api.SynchronizationApi
+import com.flipperdevices.bridge.synchronization.api.SynchronizationState
 import com.flipperdevices.core.preference.pb.PairSettings
 import com.flipperdevices.core.ui.lifecycle.DecomposeViewModel
 import com.flipperdevices.info.impl.model.ConnectRequestState
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
@@ -17,6 +19,9 @@ class ConnectViewModel @Inject constructor(
     private val dataStoreFirstPair: DataStore<PairSettings>,
     private val fConnectionService: FConnectionService
 ) : DecomposeViewModel() {
+    val synchronizationState: StateFlow<SynchronizationState>
+        get() = synchronizationApi.getSynchronizationState()
+
     private val connectRequestState = MutableStateFlow(
         ConnectRequestState.NOT_REQUESTED
     )
